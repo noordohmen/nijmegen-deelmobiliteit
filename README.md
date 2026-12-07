@@ -1,6 +1,6 @@
 # Talis Deelmobiliteit Nijmegen
 
-Een interactieve projectwebsite over deelmobiliteit rond de Van Schaeck Mathonsingel en station Nijmegen.
+Deelmobiliteit Van Schaeck Mathonsingel: een interactieve projectwebsite rond Talis en station Nijmegen.
 
 ## Snel starten
 
