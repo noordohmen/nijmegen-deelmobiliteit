@@ -1,0 +1,13 @@
+{
+  "name": "talis-deelmobiliteit-nijmegen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactieve projectwebsite over deelmobiliteit rond Talis en station Nijmegen.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

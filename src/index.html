@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Verken de kansen voor deelmobiliteit rond Talis, het stationsgebied en de Van Schaeck Mathonsingel in Nijmegen." />
+    <meta name="theme-color" content="#162c27" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+    <title>Talis Deelmobiliteit | Nijmegen</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#verkenning">Direct naar de kaart</a>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="Talis Deelmobiliteit — naar boven">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span class="brand-copy"><strong>Talis</strong><small>deelmobiliteit</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="sr-only">Menu openen</span>
+        <span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Hoofdnavigatie">
+        <a href="#verkenning">Verken de kaart</a>
+        <a href="#samenwerking">Wie doen mee?</a>
+        <a href="#nu-straks">Nu / Straks</a>
+        <a class="nav-cta" href="#vervolg">Volg het project</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="verkenning" aria-labelledby="hero-title">
+        <img class="hero-image" src="./assets/nijmegen-luchtfoto.png" alt="3D-luchtbeeld van Nijmegen met het station links, de Van Schaeck Mathonsingel en het Keizer Karelplein rechts" />
+        <div class="hero-shade" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Van Schaeck Mathonsingel · Nijmegen</p>
+          <h1 id="hero-title">Ruimte delen.<br />Beter bewegen.</h1>
+          <p>Een verkenning naar deelmobiliteit die past bij de plek, de toekomstige bewoners en de stad.</p>
+          <button class="explore-button" type="button" data-explore>Ontdek de aandachtspunten</button>
+        </div>
+
+        <p class="map-label">Klik op een punt om meer te lezen</p>
+
+        <div class="map-points" aria-label="Aandachtspunten op de kaart">
+          <button class="map-marker is-active" style="--x: 53%; --y: 34%" type="button" data-point="talis" aria-pressed="true" aria-label="Talis">
+            <span class="marker-pulse"></span><span class="marker-core">T</span>
+          </button>
+          <button class="map-marker" style="--x: 66%; --y: 47%" type="button" data-point="gemeente" aria-pressed="false" aria-label="Gemeente Nijmegen">
+            <span class="marker-pulse"></span><span class="marker-core">G</span>
+          </button>
+          <button class="map-marker" style="--x: 56%; --y: 60%" type="button" data-point="bewoners" aria-pressed="false" aria-label="Bewoners">
+            <span class="marker-pulse"></span><span class="marker-core">B</span>
+          </button>
+          <button class="map-marker" style="--x: 79%; --y: 69%" type="button" data-point="aanbieders" aria-pressed="false" aria-label="Deelauto-aanbieders">
+            <span class="marker-pulse"></span><span class="marker-core">D</span>
+          </button>
+          <button class="map-marker" style="--x: 47%; --y: 79%" type="button" data-point="metterswane" aria-pressed="false" aria-label="Metterswane">
+            <span class="marker-pulse"></span><span class="marker-core">M</span>
+          </button>
+          <button class="map-marker" style="--x: 58%; --y: 18%" type="button" data-point="station" aria-pressed="false" aria-label="Stationsgebied">
+            <span class="marker-pulse"></span><span class="marker-core">S</span>
+          </button>
+        </div>
+
+        <aside class="info-panel" data-panel aria-live="polite" aria-label="Informatie over het geselecteerde aandachtspunt">
+          <button class="panel-close" type="button" data-close aria-label="Informatievenster sluiten">×</button>
+          <p class="panel-kicker" data-kicker>Woningcorporatie</p>
+          <h2 data-title>Talis</h2>
+          <p data-description>Onderzoekt hoe deelmobiliteit kan aansluiten bij het nieuwe wonen aan de singel en bij een bereikbare, leefbare buurt.</p>
+          <div class="panel-tags" data-tags><span>Wonen</span><span>Leefbaarheid</span></div>
+          <p class="panel-note">De punten tonen thema’s en betrokkenen; ze zijn geen officiële locatieaanduidingen.</p>
+        </aside>
+
+        <div class="scroll-hint" aria-hidden="true"><span></span>Meer over het project</div>
+      </section>
+
+      <section class="intro-section section" aria-labelledby="intro-title">
+        <div class="section-heading">
+          <p class="eyebrow dark"><span></span> De opgave</p>
+          <h2 id="intro-title">Niet méér vervoer.<br />Wel slimmer verbonden.</h2>
+        </div>
+        <div class="intro-content">
+          <p class="lead">Rond station Nijmegen komen wonen, reizen en ontmoeten bij elkaar. Dat maakt dit een logische plek om te onderzoeken welke vormen van gedeeld vervoer echt waarde toevoegen.</p>
+          <p>Deze eerste website brengt de omgeving en de belangrijkste perspectieven samen. Nog niet als eindplan, maar als uitnodiging om samen keuzes te maken die praktisch, toegankelijk en passend zijn.</p>
+          <div class="principles" aria-label="Drie uitgangspunten">
+            <div><strong>Dichtbij</strong><span>Goed bereikbaar vanuit huis en station</span></div>
+            <div><strong>Deelbaar</strong><span>Afgestemd op verschillende gebruikers</span></div>
+            <div><strong>Doordacht</strong><span>Passend bij de ruimte en de buurt</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stakeholders section" id="samenwerking" aria-labelledby="stakeholder-title">
+        <div class="section-heading compact">
+          <p class="eyebrow light"><span></span> Eén gebied, meerdere perspectieven</p>
+          <h2 id="stakeholder-title">Samen maken we<br />de beweging.</h2>
+        </div>
+        <div class="stakeholder-grid">
+          <article class="stakeholder-card featured">
+            <span class="card-label">Wonen</span>
+            <h3>Bewoners als vertrekpunt</h3>
+            <p>Welke ritten maken mensen, wanneer hebben ze vervoer nodig en wat moet delen eenvoudig genoeg maken om echt te gebruiken?</p>
+            <button type="button" data-open-point="bewoners">Bekijk op de kaart</button>
+          </article>
+          <article class="stakeholder-card">
+            <span class="card-label">Gebied</span>
+            <h3>Talis en gemeente</h3>
+            <p>Wonen, openbare ruimte en bereikbaarheid komen samen in één gebiedsopgave.</p>
+            <button type="button" data-open-point="gemeente">Bekijk het perspectief</button>
+          </article>
+          <article class="stakeholder-card">
+            <span class="card-label">Aanbod</span>
+            <h3>Deelmobiliteit</h3>
+            <p>Aanbieders kunnen helpen om passend aanbod, gebruiksgemak en een haalbare plek te onderzoeken.</p>
+            <button type="button" data-open-point="aanbieders">Bekijk het perspectief</button>
+          </article>
+          <article class="stakeholder-card location-card">
+            <span class="card-label">Omgeving</span>
+            <h3>Station & Metterswane</h3>
+            <p>De nabijheid van trein, bus, fiets en nieuwe ontwikkelingen maakt overstappen en combineren kansrijk.</p>
+            <button type="button" data-open-point="station">Bekijk de omgeving</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="comparison section" id="nu-straks" aria-labelledby="comparison-title">
+        <div class="comparison-copy">
+          <p class="eyebrow dark"><span></span> In voorbereiding</p>
+          <h2 id="comparison-title">Nu / Straks</h2>
+          <p>Later vergelijken we hier de huidige situatie met het toekomstige ontwerp. Het toekomstbeeld wordt pas toegevoegd zodra het definitieve, aangeleverde beeld beschikbaar is.</p>
+          <div class="status-pill"><span></span> Wacht op toekomstbeeld</div>
+        </div>
+        <div class="comparison-frame" aria-label="Gereserveerde ruimte voor de toekomstige vergelijking">
+          <div class="current-view">
+            <img src="./assets/nijmegen-luchtfoto.png" alt="Uitsnede van de huidige situatie rond de projectlocatie" />
+            <span>Nu</span>
+          </div>
+          <div class="future-view">
+            <span class="future-icon" aria-hidden="true">+</span>
+            <strong>Straks</strong>
+            <small>Toekomstbeeld volgt</small>
+          </div>
+          <div class="divider" aria-hidden="true"><span></span></div>
+        </div>
+      </section>
+
+      <section class="next-step section" id="vervolg" aria-labelledby="next-title">
+        <p class="eyebrow light"><span></span> Werk in ontwikkeling</p>
+        <h2 id="next-title">Van kaart naar<br />gedragen keuze.</h2>
+        <p>De komende stap is het aanvullen van onderzoek, reacties uit de omgeving en het toekomstige ontwerp. Zo groeit deze plek mee met het project.</p>
+        <a href="mailto:n.dohmen@student.han.nl?subject=Talis%20deelmobiliteit">Neem contact op</a>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">T</span><span class="brand-copy"><strong>Talis</strong><small>deelmobiliteit</small></span></a>
+      <p>Verkenning Van Schaeck Mathonsingel · Nijmegen</p>
+      <p class="footer-note">Eerste conceptwebsite · informatie wordt verder aangevuld</p>
+    </footer>
+  </body>
+</html>
