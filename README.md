@@ -21,6 +21,8 @@ De website heeft geen externe JavaScript-pakketten nodig. De broncode staat in `
 
 Bij iedere wijziging op de `main`-branch controleert en publiceert `.github/workflows/deploy-pages.yml` automatisch de website via GitHub Pages.
 
+De praktische afspraken voor branches en pull requests staan in `CONTRIBUTING.md`. GitHub toont bij ieder nieuw pull request automatisch de controlelijst uit `.github/pull_request_template.md`.
+
 ## Inhoud aanpassen
 
 - Teksten en paginavolgorde: `src/index.html`
