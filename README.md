@@ -25,7 +25,8 @@ De praktische afspraken voor branches en pull requests staan in `CONTRIBUTING.md
 
 ## Inhoud aanpassen
 
-- Teksten en paginavolgorde: `src/index.html`
+- Schermvullende kaart-home: `src/index.html`
+- Uitgebreide informatiepagina: `src/informatie.html`
 - Kleuren, lettertypes en responsive ontwerp: `src/styles.css`
 - Kaartpunten en interactie: `src/app.js`
 - Hoofdbeeld: `src/assets/nijmegen-luchtfoto.png`
