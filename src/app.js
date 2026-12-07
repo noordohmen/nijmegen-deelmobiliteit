@@ -7,11 +7,31 @@ const points = {
   station: { kicker: "Mobiliteitsknooppunt", title: "Stationsgebied", description: "Trein, bus, fiets en lopen komen hier samen. De nabijheid maakt combineren en overstappen een belangrijk onderdeel van de verkenning.", tags: ["OV", "Overstappen"] }
 };
 
+const carPoints = {
+  "greenwheels-station": { kicker: "Bestaande deelauto", title: "Greenwheels bij station Nijmegen", description: "Volgens Greenwheels staat bij station Nijmegen een deelauto. Exacte plek en beschikbaarheid kunnen veranderen; raadpleeg daarvoor de app van de aanbieder.", tags: ["Greenwheels", "Station", "Indicatief"] },
+  "deelauto-oldenbarnevelt": { kicker: "Bestaande deelauto's", title: "Van Oldenbarneveltstraat", description: "De gemeente Nijmegen noemde al aanwezige deelauto's in de Van Oldenbarneveltstraat. De stip geeft de straat ongeveer aan, niet de exacte parkeerplekken.", tags: ["Straat", "Indicatief"] }
+};
+let carMode = false;
+const carMarkers = [...document.querySelectorAll("[data-car-point]")];
+const carLayer = document.querySelector(".car-points");
+const mapLayer = document.querySelector(".map-points");
+const toggleCarButton = document.querySelector("[data-car-toggle]");
+const mapInstruction = document.querySelector("[data-map-instruction]");
+function setCarMode(next) {
+  carMode = next;
+  if (mapLayer) mapLayer.hidden = next;
+  if (carLayer) carLayer.hidden = !next;
+  toggleCarButton?.setAttribute("aria-pressed", String(next));
+  if (toggleCarButton) toggleCarButton.textContent = next ? "Terug naar de kaart" : "Locaties deelauto’s";
+  if (mapInstruction) mapInstruction.textContent = next ? "Klik op een deelautolocatie" : "Klik op een kaartpunt";
+  panel?.classList.remove("is-open");
+  document.querySelector(".map-home")?.classList.remove("panel-open");
+}
 const panel = document.querySelector("[data-panel]");
 const markers = [...document.querySelectorAll("[data-point]")];
 
-function showPoint(id, { focusPanel = false } = {}) {
-  const point = points[id];
+function showPoint(id, { focusPanel = false, isCar = false } = {}) {
+  const point = (isCar ? carPoints : points)[id];
   if (!point || !panel) return;
   panel.querySelector("[data-kicker]").textContent = point.kicker;
   panel.querySelector("[data-title]").textContent = point.title;
@@ -21,8 +41,8 @@ function showPoint(id, { focusPanel = false } = {}) {
     span.textContent = tag;
     return span;
   }));
-  markers.forEach((marker) => {
-    const active = marker.dataset.point === id;
+  [...markers, ...carMarkers].forEach((marker) => {
+    const active = (isCar ? marker.dataset.carPoint : marker.dataset.point) === id && (isCar ? !!marker.dataset.carPoint : !!marker.dataset.point);
     marker.classList.toggle("is-active", active);
     marker.setAttribute("aria-pressed", String(active));
   });
@@ -32,7 +52,10 @@ function showPoint(id, { focusPanel = false } = {}) {
 }
 
 markers.forEach((marker) => marker.addEventListener("click", () => showPoint(marker.dataset.point)));
+carMarkers.forEach((marker) => marker.addEventListener("click", () => showPoint(marker.dataset.carPoint, { isCar: true })));
+toggleCarButton?.addEventListener("click", () => setCarMode(!carMode));
 document.querySelectorAll("[data-explore]").forEach((button) => button.addEventListener("click", () => {
+  if (carMode) setCarMode(false);
   showPoint("talis");
   markers[0]?.focus({ preventScroll: true });
 }));

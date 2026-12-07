@@ -26,7 +26,7 @@ a { color:inherit; }
 .menu-toggle { display:none; }
 
 .map-home { position:relative; width:100%; height:100dvh; overflow:hidden; color:white; background:#19333a; }
-.map-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:left center; transform:scale(1.14); transform-origin:left center; }
+.map-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:55% center; transform:scale(1.30); transform-origin:60% center; }
 .map-shade { position:absolute; inset:0; background:linear-gradient(270deg,rgba(0,30,48,.86) 0%,rgba(0,43,60,.52) 36%,rgba(0,43,60,.05) 68%),linear-gradient(0deg,rgba(0,35,50,.45),transparent 38%,rgba(0,30,48,.2)); }
 .home-intro { position:absolute; z-index:6; right:6vw; top:50%; width:min(590px,43vw); text-align:center; transform:translateY(-45%); transition:opacity .2s ease,transform .2s ease; }
 .home-intro .eyebrow { justify-content:center; }
@@ -167,3 +167,10 @@ footer p { margin:0; color:rgba(255,255,255,.62); font-size:.82rem; }
 }
 
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
+
+/* Map view switcher and reduced station area */
+.map-points[hidden],.car-points[hidden] { display:none!important; }
+.car-points { position:absolute; inset:0; z-index:5; }
+.car-map-disclaimer { position:absolute; z-index:5; left:5vw; bottom:34px; max-width:440px; padding:10px 14px; border-radius:12px; background:rgba(7,38,53,.86); color:#fff; font-size:.75rem; line-height:1.45; }
+.main-nav [data-car-toggle][aria-pressed="true"] { color:#8be4e9; }
+@media (max-width:680px) { .map-image { object-position:54% center; transform:scale(1.12); transform-origin:65% center; } .car-map-disclaimer { left:12px; right:12px; bottom:85px; max-width:none; font-size:.7rem; } .map-marker[data-car-point] { width:44px; height:44px; } }
