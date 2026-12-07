@@ -17,15 +17,21 @@ const carLayer = document.querySelector(".car-points");
 const mapLayer = document.querySelector(".map-points");
 const toggleCarButton = document.querySelector("[data-car-toggle]");
 const mapInstruction = document.querySelector("[data-map-instruction]");
+const mapHome = document.querySelector(".map-home");
 function setCarMode(next) {
   carMode = next;
   if (mapLayer) mapLayer.hidden = next;
   if (carLayer) carLayer.hidden = !next;
+  mapHome?.classList.toggle("car-mode", next);
   toggleCarButton?.setAttribute("aria-pressed", String(next));
   if (toggleCarButton) toggleCarButton.textContent = next ? "Terug naar de kaart" : "Locaties deelauto’s";
   if (mapInstruction) mapInstruction.textContent = next ? "Klik op een deelautolocatie" : "Klik op een kaartpunt";
   panel?.classList.remove("is-open");
-  document.querySelector(".map-home")?.classList.remove("panel-open");
+  mapHome?.classList.remove("panel-open");
+  [...markers, ...carMarkers].forEach((marker) => {
+    marker.classList.remove("is-active");
+    marker.setAttribute("aria-pressed", "false");
+  });
 }
 const panel = document.querySelector("[data-panel]");
 const markers = [...document.querySelectorAll("[data-point]")];
@@ -36,6 +42,9 @@ function showPoint(id, { focusPanel = false, isCar = false } = {}) {
   panel.querySelector("[data-kicker]").textContent = point.kicker;
   panel.querySelector("[data-title]").textContent = point.title;
   panel.querySelector("[data-description]").textContent = point.description;
+  panel.querySelector("[data-note]").textContent = isCar
+    ? "De locaties zijn indicatief. Controleer de exacte parkeerplek en actuele beschikbaarheid altijd bij de aanbieder."
+    : "De punten tonen thema’s en betrokkenen; ze zijn geen officiële locatieaanduidingen.";
   panel.querySelector("[data-tags]").replaceChildren(...point.tags.map((tag) => {
     const span = document.createElement("span");
     span.textContent = tag;
@@ -47,7 +56,7 @@ function showPoint(id, { focusPanel = false, isCar = false } = {}) {
     marker.setAttribute("aria-pressed", String(active));
   });
   panel.classList.add("is-open");
-  document.querySelector(".map-home")?.classList.add("panel-open");
+  mapHome?.classList.add("panel-open");
   if (focusPanel) panel.focus({ preventScroll: true });
 }
 
@@ -61,7 +70,7 @@ document.querySelectorAll("[data-explore]").forEach((button) => button.addEventL
 }));
 document.querySelector("[data-close]")?.addEventListener("click", () => {
   panel?.classList.remove("is-open");
-  document.querySelector(".map-home")?.classList.remove("panel-open");
+  mapHome?.classList.remove("panel-open");
 });
 
 const hashPoint = location.hash.match(/^#punt-(.+)$/)?.[1];
