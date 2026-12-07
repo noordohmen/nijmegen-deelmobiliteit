@@ -27,6 +27,7 @@ function showPoint(id, { focusPanel = false } = {}) {
     marker.setAttribute("aria-pressed", String(active));
   });
   panel.classList.add("is-open");
+  document.querySelector(".map-home")?.classList.add("panel-open");
   if (focusPanel) panel.focus({ preventScroll: true });
 }
 
@@ -35,7 +36,10 @@ document.querySelectorAll("[data-explore]").forEach((button) => button.addEventL
   showPoint("talis");
   markers[0]?.focus({ preventScroll: true });
 }));
-document.querySelector("[data-close]")?.addEventListener("click", () => panel?.classList.remove("is-open"));
+document.querySelector("[data-close]")?.addEventListener("click", () => {
+  panel?.classList.remove("is-open");
+  document.querySelector(".map-home")?.classList.remove("panel-open");
+});
 
 const hashPoint = location.hash.match(/^#punt-(.+)$/)?.[1];
 if (hashPoint && points[hashPoint]) requestAnimationFrame(() => showPoint(hashPoint, { focusPanel: true }));
