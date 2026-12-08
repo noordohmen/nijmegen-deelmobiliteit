@@ -5,6 +5,10 @@ const root = process.cwd();
 const required = [
   "src/index.html",
   "src/informatie.html",
+  "src/deelautos.html",
+  "src/deelautos.js",
+  "src/aanbieders.html",
+  "src/buurtcooperaties.html",
   "src/styles.css",
   "src/app.js",
   "src/assets/nijmegen-luchtfoto.png",
@@ -16,12 +20,15 @@ for (const file of required) await access(resolve(root, file));
 
 const html = await readFile(resolve(root, "src/index.html"), "utf8");
 const info = await readFile(resolve(root, "src/informatie.html"), "utf8");
+const carMap = await readFile(resolve(root, "src/deelautos.html"), "utf8");
+const providers = await readFile(resolve(root, "src/aanbieders.html"), "utf8");
+const cooperatives = await readFile(resolve(root, "src/buurtcooperaties.html"), "utf8");
 const styles = await readFile(resolve(root, "src/styles.css"), "utf8");
 const markers = [...html.matchAll(/data-point="/g)].length;
-const carMarkers = [...html.matchAll(/data-car-point="/g)].length;
+const carMarkers = [...carMap.matchAll(/data-provider="/g)].length;
 if (markers !== 5) throw new Error(`Verwacht 5 kaartpunten, vond ${markers}.`);
-if (carMarkers < 2) throw new Error(`Verwacht minimaal 2 deelautolocaties, vond ${carMarkers}.`);
-if (!html.includes("data-car-toggle")) throw new Error("Knop voor deelautolocaties ontbreekt.");
+if (carMarkers < 22) throw new Error(`Verwacht minimaal 22 indicatieve deelautolocaties, vond ${carMarkers}.`);
+if (!html.includes('href="./deelautos.html"')) throw new Error("Link naar de deelautokaart ontbreekt.");
 if (html.includes('data-point="station"')) throw new Error("Kaartpunt Station moet verwijderd zijn.");
 if (!html.includes("Aanbieders deelauto’s")) throw new Error("Naam Aanbieders deelauto’s ontbreekt.");
 if (!html.includes("Deelmobiliteit<br />in Nijmegen")) throw new Error("Nieuwe hoofdtitel ontbreekt.");
@@ -31,5 +38,12 @@ if (!html.includes('style="--x:46.5%;--y:57%"')) throw new Error("Talis staat ni
 if (!html.includes('style="--x:52.5%;--y:37%"')) throw new Error("Gemeente staat niet op de afgesproken plek.");
 if (!styles.includes("--talis-red:#e30613")) throw new Error("De helderrode Talis-accentkleur ontbreekt.");
 if (styles.includes("#ee3b75")) throw new Error("De oude roze accentkleur is nog aanwezig.");
+for (const provider of ["Greenwheels", "MyWheels", "SnappCar"]) {
+  if (!providers.includes(provider)) throw new Error(`${provider} ontbreekt op de aanbiederspagina.`);
+}
+for (const cooperative of ["DEEL Nijmegen-West", "OnzeAuto Nijmegen", "ZoOost"]) {
+  if (!cooperatives.includes(cooperative)) throw new Error(`${cooperative} ontbreekt op de buurtcoöperatiepagina.`);
+}
+if (!styles.includes("linear-gradient(120deg,var(--mywheels),var(--snappcar))")) throw new Error("De groen-blauwe knop voor deelautolocaties ontbreekt.");
 
 console.log("Controle geslaagd: alle kernonderdelen zijn aanwezig.");
