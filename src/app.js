@@ -2,9 +2,8 @@ const points = {
   talis: { kicker: "Woningcorporatie", title: "Talis", description: "Onderzoekt hoe deelmobiliteit kan aansluiten bij het nieuwe wonen aan de singel en bij een bereikbare, leefbare buurt.", tags: ["Wonen", "Leefbaarheid"] },
   gemeente: { kicker: "Publieke ruimte", title: "Gemeente Nijmegen", description: "Kijkt vanuit bereikbaarheid, openbare ruimte en de verbinding met het bredere mobiliteitsnetwerk van de stad.", tags: ["Stad", "Bereikbaarheid"] },
   bewoners: { kicker: "Dagelijks gebruik", title: "Bewoners", description: "Hun dagelijkse ritten, wensen en drempels bepalen of een gedeelde auto, fiets of ander vervoermiddel werkelijk past.", tags: ["Gebruik", "Toegankelijkheid"] },
-  aanbieders: { kicker: "Mobiliteitsaanbod", title: "Deelauto-aanbieders", description: "Kunnen inzicht geven in kansrijke vormen van aanbod, een praktische locatie en de voorwaarden voor betrouwbaar gebruik.", tags: ["Aanbod", "Haalbaarheid"] },
-  metterswane: { kicker: "Gebiedsontwikkeling", title: "Metterswane", description: "Een ontwikkeling in de directe stationsomgeving die het gesprek over wonen, voorzieningen en mobiliteit in het gebied versterkt.", tags: ["Gebied", "Samenhang"] },
-  station: { kicker: "Mobiliteitsknooppunt", title: "Stationsgebied", description: "Trein, bus, fiets en lopen komen hier samen. De nabijheid maakt combineren en overstappen een belangrijk onderdeel van de verkenning.", tags: ["OV", "Overstappen"] }
+  aanbieders: { kicker: "Mobiliteitsaanbod", title: "Aanbieders deelauto’s", description: "Kunnen inzicht geven in kansrijke vormen van aanbod, een praktische locatie en de voorwaarden voor betrouwbaar gebruik.", tags: ["Aanbod", "Haalbaarheid"] },
+  metterswane: { kicker: "Gebiedsontwikkeling", title: "Metterswane", description: "Een ontwikkeling in de directe stationsomgeving die het gesprek over wonen, voorzieningen en mobiliteit in het gebied versterkt.", tags: ["Gebied", "Samenhang"] }
 };
 
 const carPoints = {
@@ -65,6 +64,7 @@ carMarkers.forEach((marker) => marker.addEventListener("click", () => showPoint(
 toggleCarButton?.addEventListener("click", () => setCarMode(!carMode));
 document.querySelectorAll("[data-explore]").forEach((button) => button.addEventListener("click", () => {
   if (carMode) setCarMode(false);
+  mapHome?.classList.add("explore-mode");
   showPoint("talis");
   markers[0]?.focus({ preventScroll: true });
 }));
@@ -74,7 +74,10 @@ document.querySelector("[data-close]")?.addEventListener("click", () => {
 });
 
 const hashPoint = location.hash.match(/^#punt-(.+)$/)?.[1];
-if (hashPoint && points[hashPoint]) requestAnimationFrame(() => showPoint(hashPoint, { focusPanel: true }));
+if (hashPoint && points[hashPoint]) requestAnimationFrame(() => {
+  mapHome?.classList.add("explore-mode");
+  showPoint(hashPoint, { focusPanel: true });
+});
 
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".main-nav");
