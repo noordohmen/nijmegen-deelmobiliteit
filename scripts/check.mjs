@@ -27,11 +27,13 @@ const styles = await readFile(resolve(root, "src/styles.css"), "utf8");
 const markers = [...html.matchAll(/data-point="/g)].length;
 const carMarkers = [...carMap.matchAll(/data-provider="/g)].length;
 if (markers !== 5) throw new Error(`Verwacht 5 kaartpunten, vond ${markers}.`);
-if (carMarkers < 22) throw new Error(`Verwacht minimaal 22 indicatieve deelautolocaties, vond ${carMarkers}.`);
+if (carMarkers !== 10) throw new Error(`Verwacht 10 getekende deelautolocaties, vond ${carMarkers}.`);
 if (!html.includes('href="./deelautos.html"')) throw new Error("Link naar de deelautokaart ontbreekt.");
 if (html.includes('data-point="station"')) throw new Error("Kaartpunt Station moet verwijderd zijn.");
 if (!html.includes("Aanbieders deelauto’s")) throw new Error("Naam Aanbieders deelauto’s ontbreekt.");
 if (!html.includes("Deelmobiliteit<br />in Nijmegen")) throw new Error("Nieuwe hoofdtitel ontbreekt.");
+if (!html.includes('<a class="primary-button" href="./informatie.html">Meer informatie</a>')) throw new Error("De homepageknop verwijst niet naar Meer informatie.");
+if (html.includes("Bekijk de kaartpunten")) throw new Error("De oude homepageknop is nog aanwezig.");
 if (!info.includes("Nu / Straks")) throw new Error("Nu / Straks-onderdeel ontbreekt op de informatiepagina.");
 if (!html.includes("nijmegen-luchtfoto-metterswane.png")) throw new Error("Hoofdbeeld met Metterswane ontbreekt.");
 if (!html.includes('style="--x:46.5%;--y:57%"')) throw new Error("Talis staat niet op de afgesproken plek.");
@@ -45,5 +47,6 @@ for (const cooperative of ["DEEL Nijmegen-West", "OnzeAuto Nijmegen", "ZoOost"])
   if (!cooperatives.includes(cooperative)) throw new Error(`${cooperative} ontbreekt op de buurtcoöperatiepagina.`);
 }
 if (!styles.includes("linear-gradient(120deg,var(--mywheels),var(--snappcar))")) throw new Error("De groen-blauwe knop voor deelautolocaties ontbreekt.");
+if (!styles.includes("car-map-zoom-out")) throw new Error("De uitzoomanimatie van de deelautokaart ontbreekt.");
 
 console.log("Controle geslaagd: alle kernonderdelen zijn aanwezig.");

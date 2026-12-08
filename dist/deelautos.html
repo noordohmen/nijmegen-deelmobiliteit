@@ -6,8 +6,8 @@
     <meta name="description" content="Indicatieve kaart met deelauto's van Greenwheels, MyWheels, SnappCar en buurtcoöperaties rond Bottendaal en station Nijmegen." />
     <meta name="theme-color" content="#0072b2" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261208-3" />
-    <script src="./deelautos.js?v=20261208-3" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261209-1" />
+    <script src="./deelautos.js?v=20261209-1" defer></script>
     <title>Locaties deelauto’s | Deelmobiliteit Nijmegen</title>
   </head>
   <body class="car-map-page">
@@ -24,8 +24,27 @@
     </header>
 
     <main class="car-map" id="deelautokaart">
-      <img class="map-image" src="./assets/nijmegen-luchtfoto-metterswane.png" alt="Luchtbeeld van Nijmegen rond station, Bottendaal en het Keizer Karelplein" />
-      <div class="car-map-shade" aria-hidden="true"></div>
+      <div class="car-map-canvas" data-map-canvas>
+        <img class="map-image" src="./assets/nijmegen-luchtfoto-metterswane.png" alt="Volledig luchtbeeld van Nijmegen rond station, Bottendaal en het Keizer Karelplein" />
+        <div class="car-map-shade" aria-hidden="true"></div>
+        <div class="map-scan" aria-hidden="true"></div>
+
+        <div class="car-location-points" aria-label="Door de gebruiker aangeduide locaties van deelauto's">
+          <button class="map-marker provider-marker mywheels" style="--x:31.2%;--y:7%" type="button" data-provider="mywheels" data-location="MyWheels-locatie 1" aria-label="MyWheels-locatie 1"><span class="marker-pulse"></span><span class="marker-core">M</span><span class="marker-label">MyWheels · locatie 1</span></button>
+          <button class="map-marker provider-marker mywheels" style="--x:25.1%;--y:51.6%" type="button" data-provider="mywheels" data-location="MyWheels-locatie 2" aria-label="MyWheels-locatie 2"><span class="marker-pulse"></span><span class="marker-core">M</span><span class="marker-label">MyWheels · locatie 2</span></button>
+          <button class="map-marker provider-marker mywheels" style="--x:88.4%;--y:45.7%" type="button" data-provider="mywheels" data-location="MyWheels-locatie 3" aria-label="MyWheels-locatie 3"><span class="marker-pulse"></span><span class="marker-core">M</span><span class="marker-label">MyWheels · locatie 3</span></button>
+          <button class="map-marker provider-marker mywheels" style="--x:88.1%;--y:56.7%" type="button" data-provider="mywheels" data-location="MyWheels-locatie 4" aria-label="MyWheels-locatie 4"><span class="marker-pulse"></span><span class="marker-core">M</span><span class="marker-label">MyWheels · locatie 4</span></button>
+
+          <button class="map-marker provider-marker greenwheels" style="--x:65.2%;--y:16.1%" type="button" data-provider="greenwheels" data-location="Greenwheels-locatie 1" aria-label="Greenwheels-locatie 1"><span class="marker-pulse"></span><span class="marker-core">G</span><span class="marker-label">Greenwheels · locatie 1</span></button>
+          <button class="map-marker provider-marker greenwheels" style="--x:22.6%;--y:50.1%" type="button" data-provider="greenwheels" data-location="Greenwheels-locatie 2" aria-label="Greenwheels-locatie 2"><span class="marker-pulse"></span><span class="marker-core">G</span><span class="marker-label">Greenwheels · locatie 2</span></button>
+          <button class="map-marker provider-marker greenwheels" style="--x:94.8%;--y:93%" type="button" data-provider="greenwheels" data-location="Greenwheels-locatie 3" aria-label="Greenwheels-locatie 3"><span class="marker-pulse"></span><span class="marker-core">G</span><span class="marker-label label-left">Greenwheels · locatie 3</span></button>
+
+          <button class="map-marker provider-marker snappcar" style="--x:97.2%;--y:57.9%" type="button" data-provider="snappcar" data-location="SnappCar-locatie 1" aria-label="SnappCar-locatie 1"><span class="marker-pulse"></span><span class="marker-core">S</span><span class="marker-label label-left">SnappCar · locatie 1</span></button>
+          <button class="map-marker provider-marker snappcar" style="--x:30.3%;--y:93%" type="button" data-provider="snappcar" data-location="SnappCar-locatie 2" aria-label="SnappCar-locatie 2"><span class="marker-pulse"></span><span class="marker-core">S</span><span class="marker-label">SnappCar · locatie 2</span></button>
+
+          <button class="map-marker provider-marker cooperative opportunity" style="--x:59.5%;--y:87.3%" type="button" data-provider="cooperative" data-location="Kans voor Bottendaal" aria-label="Mogelijke buurtcoöperatie in Bottendaal"><span class="marker-pulse"></span><span class="marker-core">B</span><span class="marker-label">Kans: coöperatie in Bottendaal</span></button>
+        </div>
+      </div>
 
       <section class="provider-dock" aria-label="Kies een type deelauto">
         <p>Bekijk per aanbieder</p>
@@ -39,34 +58,6 @@
 
       <p class="map-instruction car-instruction">Klik op een locatie voor uitleg</p>
 
-      <div class="car-location-points" aria-label="Indicatieve locaties van deelauto's">
-        <button class="map-marker provider-marker mywheels" style="--x:29%;--y:31%" type="button" data-provider="mywheels" data-location="Omgeving Kronenburgerpark" aria-label="MyWheels, omgeving Kronenburgerpark"><span class="marker-pulse"></span><span class="marker-core">M</span><span class="marker-label">MyWheels · Kronenburgerpark</span></button>
-        <button class="map-marker provider-marker mywheels" style="--x:18%;--y:46%" type="button" data-provider="mywheels" data-location="Westzijde station" aria-label="MyWheels, westzijde station"><span class="marker-pulse"></span><span class="marker-core">M</span><span class="marker-label">MyWheels · station</span></button>
-        <button class="map-marker provider-marker mywheels" style="--x:60%;--y:44%" type="button" data-provider="mywheels" data-location="Keizer Karelplein" aria-label="MyWheels, Keizer Karelplein"><span class="marker-pulse"></span><span class="marker-core">M</span><span class="marker-label">MyWheels · Keizer Karelplein</span></button>
-        <button class="map-marker provider-marker mywheels" style="--x:64%;--y:49%" type="button" data-provider="mywheels" data-location="Oranjesingel" aria-label="MyWheels, Oranjesingel"><span class="marker-pulse"></span><span class="marker-core">M</span><span class="marker-label">MyWheels · Oranjesingel</span></button>
-        <button class="map-marker provider-marker mywheels" style="--x:72%;--y:66%" type="button" data-provider="mywheels" data-location="Groesbeekseweg" aria-label="MyWheels, Groesbeekseweg"><span class="marker-pulse"></span><span class="marker-core">M</span><span class="marker-label">MyWheels · Groesbeekseweg</span></button>
-        <button class="map-marker provider-marker mywheels" style="--x:34%;--y:82%" type="button" data-provider="mywheels" data-location="Bottendaal-west" aria-label="MyWheels, Bottendaal-west"><span class="marker-pulse"></span><span class="marker-core">M</span><span class="marker-label">MyWheels · Bottendaal-west</span></button>
-        <button class="map-marker provider-marker mywheels" style="--x:58%;--y:84%" type="button" data-provider="mywheels" data-location="Bottendaal-oost" aria-label="MyWheels, Bottendaal-oost"><span class="marker-pulse"></span><span class="marker-core">M</span><span class="marker-label">MyWheels · Bottendaal-oost</span></button>
-        <button class="map-marker provider-marker mywheels" style="--x:13%;--y:91%" type="button" data-provider="mywheels" data-location="Bottendaal-zuidwest" aria-label="MyWheels, Bottendaal-zuidwest"><span class="marker-pulse"></span><span class="marker-core">M</span><span class="marker-label">MyWheels · Bottendaal-zuidwest</span></button>
-
-        <button class="map-marker provider-marker greenwheels" style="--x:7%;--y:32%" type="button" data-provider="greenwheels" data-location="Westzijde station" aria-label="Greenwheels, westzijde station"><span class="marker-pulse"></span><span class="marker-core">G</span><span class="marker-label">Greenwheels · station west</span></button>
-        <button class="map-marker provider-marker greenwheels" style="--x:47%;--y:32%" type="button" data-provider="greenwheels" data-location="Tunnelweg" aria-label="Greenwheels, Tunnelweg"><span class="marker-pulse"></span><span class="marker-core">G</span><span class="marker-label">Greenwheels · Tunnelweg</span></button>
-        <button class="map-marker provider-marker greenwheels" style="--x:27%;--y:40%" type="button" data-provider="greenwheels" data-location="Stationsomgeving" aria-label="Greenwheels, stationsomgeving"><span class="marker-pulse"></span><span class="marker-core">G</span><span class="marker-label">Greenwheels · station</span></button>
-        <button class="map-marker provider-marker greenwheels" style="--x:62%;--y:61%" type="button" data-provider="greenwheels" data-location="Ten zuiden van het Keizer Karelplein" aria-label="Greenwheels, ten zuiden van het Keizer Karelplein"><span class="marker-pulse"></span><span class="marker-core">G</span><span class="marker-label">Greenwheels · centrum</span></button>
-        <button class="map-marker provider-marker greenwheels" style="--x:57%;--y:74%" type="button" data-provider="greenwheels" data-location="Bottendaal-oost" aria-label="Greenwheels, Bottendaal-oost"><span class="marker-pulse"></span><span class="marker-core">G</span><span class="marker-label">Greenwheels · Bottendaal</span></button>
-        <button class="map-marker provider-marker greenwheels" style="--x:38%;--y:88%" type="button" data-provider="greenwheels" data-location="Bottendaal-zuid" aria-label="Greenwheels, Bottendaal-zuid"><span class="marker-pulse"></span><span class="marker-core">G</span><span class="marker-label">Greenwheels · Bottendaal-zuid</span></button>
-        <button class="map-marker provider-marker greenwheels" style="--x:90%;--y:72%" type="button" data-provider="greenwheels" data-location="Groesbeekseweg-oost" aria-label="Greenwheels, Groesbeekseweg-oost"><span class="marker-pulse"></span><span class="marker-core">G</span><span class="marker-label">Greenwheels · Groesbeekseweg-oost</span></button>
-
-        <button class="map-marker provider-marker snappcar" style="--x:46%;--y:29%" type="button" data-provider="snappcar" data-location="Kronenburgerpark" aria-label="SnappCar, Kronenburgerpark"><span class="marker-pulse"></span><span class="marker-core">S</span><span class="marker-label">SnappCar · Kronenburgerpark</span></button>
-        <button class="map-marker provider-marker snappcar" style="--x:60%;--y:32%" type="button" data-provider="snappcar" data-location="Centrum-west" aria-label="SnappCar, centrum-west"><span class="marker-pulse"></span><span class="marker-core">S</span><span class="marker-label">SnappCar · centrum-west</span></button>
-        <button class="map-marker provider-marker snappcar" style="--x:42%;--y:33%" type="button" data-provider="snappcar" data-location="Stationsomgeving noord" aria-label="SnappCar, stationsomgeving noord"><span class="marker-pulse"></span><span class="marker-core">S</span><span class="marker-label">SnappCar · station noord</span></button>
-        <button class="map-marker provider-marker snappcar" style="--x:67%;--y:36%" type="button" data-provider="snappcar" data-location="Centrum" aria-label="SnappCar, centrum"><span class="marker-pulse"></span><span class="marker-core">S</span><span class="marker-label">SnappCar · centrum</span></button>
-        <button class="map-marker provider-marker snappcar" style="--x:86%;--y:64%" type="button" data-provider="snappcar" data-location="Groesbeekseweg" aria-label="SnappCar, Groesbeekseweg"><span class="marker-pulse"></span><span class="marker-core">S</span><span class="marker-label">SnappCar · Groesbeekseweg</span></button>
-        <button class="map-marker provider-marker snappcar" style="--x:36%;--y:91%" type="button" data-provider="snappcar" data-location="Bottendaal-zuid" aria-label="SnappCar, Bottendaal-zuid"><span class="marker-pulse"></span><span class="marker-core">S</span><span class="marker-label">SnappCar · Bottendaal-zuid</span></button>
-
-        <button class="map-marker provider-marker cooperative opportunity" style="--x:47%;--y:75%" type="button" data-provider="cooperative" data-location="Kans voor Bottendaal" aria-label="Mogelijke buurtcoöperatie in Bottendaal"><span class="marker-pulse"></span><span class="marker-core">B</span><span class="marker-label">Kans: coöperatie in Bottendaal</span></button>
-      </div>
-
       <aside class="info-panel car-info-panel" data-car-panel aria-live="polite" aria-label="Informatie over de geselecteerde deelautolocatie" tabindex="-1">
         <button class="panel-close" type="button" data-car-close aria-label="Informatievenster sluiten">×</button>
         <p class="panel-kicker" data-car-kicker>Deelauto</p>
@@ -74,7 +65,7 @@
         <p data-car-description>Klik op een gekleurd punt voor informatie over de aanbieder.</p>
         <div class="panel-tags" data-car-tags></div>
         <a class="panel-link" data-car-link href="./aanbieders.html">Lees meer</a>
-        <p class="panel-note">De punten zijn overgenomen uit aangeleverde momentopnamen en zijn indicatief. Bekijk voor actuele locaties, prijzen en beschikbaarheid altijd de website of app van de aanbieder.</p>
+        <p class="panel-note">De punten zijn geplaatst op basis van de aangeleverde tekening. Bekijk voor actuele locaties, prijzen en beschikbaarheid altijd de website of app van de aanbieder.</p>
       </aside>
 
       <p class="car-map-disclaimer">Momentopname december 2026 · aanbieders kunnen locaties, auto’s en prijzen tussentijds wijzigen.</p>
