@@ -31,6 +31,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - name: Wacht tot het websitepakket beschikbaar is
+        run: sleep 10
       - name: Publiceer
         id: deployment
         uses: actions/deploy-pages@v4
