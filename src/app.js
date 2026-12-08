@@ -6,51 +6,24 @@ const points = {
   metterswane: { kicker: "Gebiedsontwikkeling", title: "Metterswane", description: "Een ontwikkeling in de directe stationsomgeving die het gesprek over wonen, voorzieningen en mobiliteit in het gebied versterkt.", tags: ["Gebied", "Samenhang"] }
 };
 
-const carPoints = {
-  "greenwheels-station": { kicker: "Bestaande deelauto", title: "Greenwheels bij station Nijmegen", description: "Volgens Greenwheels staat bij station Nijmegen een deelauto. Exacte plek en beschikbaarheid kunnen veranderen; raadpleeg daarvoor de app van de aanbieder.", tags: ["Greenwheels", "Station", "Indicatief"] },
-  "deelauto-oldenbarnevelt": { kicker: "Bestaande deelauto's", title: "Van Oldenbarneveltstraat", description: "De gemeente Nijmegen noemde al aanwezige deelauto's in de Van Oldenbarneveltstraat. De stip geeft de straat ongeveer aan, niet de exacte parkeerplekken.", tags: ["Straat", "Indicatief"] }
-};
-let carMode = false;
-const carMarkers = [...document.querySelectorAll("[data-car-point]")];
-const carLayer = document.querySelector(".car-points");
-const mapLayer = document.querySelector(".map-points");
-const toggleCarButton = document.querySelector("[data-car-toggle]");
-const mapInstruction = document.querySelector("[data-map-instruction]");
 const mapHome = document.querySelector(".map-home");
-function setCarMode(next) {
-  carMode = next;
-  if (mapLayer) mapLayer.hidden = next;
-  if (carLayer) carLayer.hidden = !next;
-  mapHome?.classList.toggle("car-mode", next);
-  toggleCarButton?.setAttribute("aria-pressed", String(next));
-  if (toggleCarButton) toggleCarButton.textContent = next ? "Terug naar de kaart" : "Locaties deelauto’s";
-  if (mapInstruction) mapInstruction.textContent = next ? "Klik op een deelautolocatie" : "Klik op een kaartpunt";
-  panel?.classList.remove("is-open");
-  mapHome?.classList.remove("panel-open");
-  [...markers, ...carMarkers].forEach((marker) => {
-    marker.classList.remove("is-active");
-    marker.setAttribute("aria-pressed", "false");
-  });
-}
 const panel = document.querySelector("[data-panel]");
 const markers = [...document.querySelectorAll("[data-point]")];
 
-function showPoint(id, { focusPanel = false, isCar = false } = {}) {
-  const point = (isCar ? carPoints : points)[id];
+function showPoint(id, { focusPanel = false } = {}) {
+  const point = points[id];
   if (!point || !panel) return;
   panel.querySelector("[data-kicker]").textContent = point.kicker;
   panel.querySelector("[data-title]").textContent = point.title;
   panel.querySelector("[data-description]").textContent = point.description;
-  panel.querySelector("[data-note]").textContent = isCar
-    ? "De locaties zijn indicatief. Controleer de exacte parkeerplek en actuele beschikbaarheid altijd bij de aanbieder."
-    : "De punten tonen thema’s en betrokkenen; ze zijn geen officiële locatieaanduidingen.";
+  panel.querySelector("[data-note]").textContent = "De punten tonen thema’s en betrokkenen; ze zijn geen officiële locatieaanduidingen.";
   panel.querySelector("[data-tags]").replaceChildren(...point.tags.map((tag) => {
     const span = document.createElement("span");
     span.textContent = tag;
     return span;
   }));
-  [...markers, ...carMarkers].forEach((marker) => {
-    const active = (isCar ? marker.dataset.carPoint : marker.dataset.point) === id && (isCar ? !!marker.dataset.carPoint : !!marker.dataset.point);
+  markers.forEach((marker) => {
+    const active = marker.dataset.point === id;
     marker.classList.toggle("is-active", active);
     marker.setAttribute("aria-pressed", String(active));
   });
@@ -60,10 +33,7 @@ function showPoint(id, { focusPanel = false, isCar = false } = {}) {
 }
 
 markers.forEach((marker) => marker.addEventListener("click", () => showPoint(marker.dataset.point)));
-carMarkers.forEach((marker) => marker.addEventListener("click", () => showPoint(marker.dataset.carPoint, { isCar: true })));
-toggleCarButton?.addEventListener("click", () => setCarMode(!carMode));
 document.querySelectorAll("[data-explore]").forEach((button) => button.addEventListener("click", () => {
-  if (carMode) setCarMode(false);
   mapHome?.classList.add("explore-mode");
   showPoint("talis");
   markers[0]?.focus({ preventScroll: true });

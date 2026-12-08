@@ -6,8 +6,8 @@
     <meta name="description" content="Interactieve kaart over deelmobiliteit rond Talis en station Nijmegen." />
     <meta name="theme-color" content="#0072b2" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261208-2" />
-    <script src="./app.js?v=20261208-2" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261208-3" />
+    <script src="./app.js?v=20261208-3" defer></script>
     <title>Deelmobiliteit in Nijmegen</title>
   </head>
   <body class="home">
@@ -23,7 +23,7 @@
       </button>
       <nav class="main-nav" id="main-nav" aria-label="Hoofdnavigatie">
         <button type="button" class="nav-map-button" data-explore>Verken de kaart</button>
-        <button type="button" class="nav-car-button" data-car-toggle aria-pressed="false">Locaties deelauto’s</button>
+        <a class="nav-car-link" href="./deelautos.html">Locaties deelauto’s</a>
         <a class="nav-cta" href="./informatie.html">Meer informatie</a>
       </nav>
     </header>
@@ -47,12 +47,6 @@
         <button class="map-marker" style="--x:19%;--y:78%" type="button" data-point="bewoners" aria-pressed="false" aria-label="Bewoners"><span class="marker-pulse"></span><span class="marker-core">B</span><span class="marker-label">Bewoners</span></button>
         <button class="map-marker" style="--x:38%;--y:82%" type="button" data-point="aanbieders" aria-pressed="false" aria-label="Aanbieders deelauto’s"><span class="marker-pulse"></span><span class="marker-core">D</span><span class="marker-label">Aanbieders deelauto’s</span></button>
         <button class="map-marker" style="--x:24%;--y:26%" type="button" data-point="metterswane" aria-pressed="false" aria-label="Metterswane"><span class="marker-pulse"></span><span class="marker-core">M</span><span class="marker-label">Metterswane</span></button>
-      </div>
-
-      <div class="car-points" aria-label="Deelauto's in de buurt" hidden>
-        <button class="map-marker" style="--x:19%;--y:33%" type="button" data-car-point="greenwheels-station" aria-label="Greenwheels bij het station"><span class="marker-pulse"></span><span class="marker-core">G</span><span class="marker-label">Greenwheels – station</span></button>
-        <button class="map-marker" style="--x:60%;--y:68%" type="button" data-car-point="deelauto-oldenbarnevelt" aria-label="Deelauto's Van Oldenbarneveltstraat"><span class="marker-pulse"></span><span class="marker-core">A</span><span class="marker-label">Van Oldenbarneveltstraat</span></button>
-        <p class="car-map-disclaimer">Indicatieve locaties op basis van interviews; controleer de actuele parkeerplekken en beschikbaarheid bij de aanbieders.</p>
       </div>
 
       <aside class="info-panel" data-panel aria-live="polite" aria-label="Informatie over het geselecteerde aandachtspunt" tabindex="-1">
