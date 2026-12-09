@@ -33,6 +33,7 @@ if (html.includes('data-point="station"')) throw new Error("Kaartpunt Station mo
 if (!html.includes("Aanbieders deelauto’s")) throw new Error("Naam Aanbieders deelauto’s ontbreekt.");
 if (!html.includes("Deelmobiliteit<br />in Nijmegen")) throw new Error("Nieuwe hoofdtitel ontbreekt.");
 if (!html.includes('<a class="primary-button" href="./informatie.html">Meer informatie</a>')) throw new Error("De homepageknop verwijst niet naar Meer informatie.");
+if (!html.includes("Illustratief beeld — deze kaart is geen exacte of officiële weergave van de toekomstige situatie.")) throw new Error("De illustratieve kaartmelding ontbreekt op de homepage.");
 if (html.includes("Bekijk de kaartpunten")) throw new Error("De oude homepageknop is nog aanwezig.");
 if (!info.includes("Nu / Straks")) throw new Error("Nu / Straks-onderdeel ontbreekt op de informatiepagina.");
 if (!html.includes("nijmegen-luchtfoto-metterswane.png")) throw new Error("Hoofdbeeld met Metterswane ontbreekt.");
