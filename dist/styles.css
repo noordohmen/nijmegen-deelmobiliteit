@@ -40,9 +40,10 @@ a { color:inherit; }
 .eyebrow.light { color:#a4edf1; }
 h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-spacing:-.045em; }
 .home-intro h1 { font-size:clamp(3.2rem,6vw,6.8rem); }
-.home-intro>p:not(.eyebrow) { max-width:520px; margin:24px 0; color:rgba(255,255,255,.84); font-size:clamp(1rem,1.5vw,1.2rem); }
+.home-intro>p:not(.eyebrow):not(.illustration-note) { max-width:520px; margin:24px 0; color:rgba(255,255,255,.84); font-size:clamp(1rem,1.5vw,1.2rem); }
 .primary-button { display:inline-block; padding:14px 19px; border:0; border-radius:11px; background:var(--talis-red); color:white; font-weight:700; text-decoration:none; box-shadow:0 12px 30px rgba(227,6,19,.3); }
 .primary-button:hover { background:#bd0010; }
+.home-intro .illustration-note { width:fit-content; max-width:520px; margin:18px auto 0; padding:8px 12px; border:1px solid rgba(255,255,255,.2); border-radius:10px; background:rgba(12,31,38,.68); color:rgba(255,255,255,.76); font-size:.72rem; line-height:1.45; backdrop-filter:blur(8px); }
 .map-instruction { position:absolute; z-index:6; left:5vw; top:112px; margin:0; padding:8px 13px; border-radius:999px; background:rgba(0,72,112,.82); font-size:.78rem; }
 .map-points { position:absolute; inset:0; z-index:5; }
 .map-marker { position:absolute; left:var(--x); top:var(--y); width:52px; height:52px; padding:0; border:0; border-radius:50%; color:var(--ink); background:transparent; transform:translate(-50%,-50%); }
@@ -236,7 +237,8 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .home-intro { top:94px; right:22px; left:22px; width:auto; transform:none; }
   .map-home.panel-open .home-intro { transform:translateY(-8px); }
   .home-intro h1 { font-size:clamp(2.75rem,13vw,4.2rem); }
-  .home-intro>p:not(.eyebrow) { max-width:95%; margin:16px 0; font-size:.96rem; }
+  .home-intro>p:not(.eyebrow):not(.illustration-note) { max-width:95%; margin:16px 0; font-size:.96rem; }
+  .home-intro .illustration-note { max-width:95%; margin-top:12px; padding:7px 10px; font-size:.67rem; }
   .home-intro .eyebrow { margin-bottom:10px; }
   .primary-button { padding:12px 16px; }
   .map-points { opacity:0; pointer-events:none; transition:opacity .2s ease; }
