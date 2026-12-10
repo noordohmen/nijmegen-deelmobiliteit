@@ -6,7 +6,7 @@
     <meta name="description" content="Interactieve kaart over deelmobiliteit rond Talis en station Nijmegen." />
     <meta name="theme-color" content="#0072b2" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261210-2" />
+    <link rel="stylesheet" href="./styles.css?v=20261210-3" />
     <script src="./app.js?v=20261209-1" defer></script>
     <title>Deelmobiliteit in Nijmegen</title>
   </head>
@@ -14,10 +14,6 @@
     <a class="skip-link" href="#kaart">Direct naar de kaart</a>
 
     <header class="site-header" data-header>
-      <a class="project-name" href="./index.html" aria-label="Deelmobiliteit Nijmegen — naar de homepagina">
-        <strong>Deelmobiliteit Nijmegen</strong>
-        <small>Van Schaeck Mathonsingel</small>
-      </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
         <span class="sr-only">Menu openen</span><span></span><span></span>
       </button>
@@ -36,13 +32,15 @@
         <p class="eyebrow"><span></span> Van Schaeck Mathonsingel</p>
         <h1 id="page-title">Deelmobiliteit<br />in Nijmegen</h1>
         <p>Ontdek de plek, de betrokken partijen en de kansen voor gedeeld vervoer rond het stationsgebied.</p>
-        <p class="illustration-note" role="note">Illustratief beeld: deze kaart is geen officiële weergave van de toekomstige en huidige situatie.</p>
+        <a class="primary-button" href="./informatie.html">Meer informatie</a>
       </section>
+
+      <p class="illustration-note" role="note">Illustratief beeld: Deze kaart is geen officiële weergave van de toekomstige en huidige situatie.</p>
 
       <p class="map-instruction" data-map-instruction>Klik op een kaartpunt</p>
 
       <div class="map-points" aria-label="Aandachtspunten op de kaart">
-        <button class="map-marker is-active" style="--x:46.5%;--y:57%" type="button" data-point="talis" aria-pressed="true" aria-label="Talis"><span class="marker-pulse"></span><span class="marker-core">T</span><span class="marker-label">Talis</span></button>
+        <button class="map-marker is-active" style="--x:43.5%;--y:57%" type="button" data-point="talis" aria-pressed="true" aria-label="Talis"><span class="marker-pulse"></span><span class="marker-core">T</span><span class="marker-label">Talis</span></button>
         <button class="map-marker" style="--x:52.5%;--y:37%" type="button" data-point="gemeente" aria-pressed="false" aria-label="Gemeente Nijmegen"><span class="marker-pulse"></span><span class="marker-core">G</span><span class="marker-label">Gemeente</span></button>
         <button class="map-marker" style="--x:19%;--y:78%" type="button" data-point="bewoners" aria-pressed="false" aria-label="Bewoners"><span class="marker-pulse"></span><span class="marker-core">B</span><span class="marker-label">Bewoners</span></button>
         <button class="map-marker" style="--x:38%;--y:82%" type="button" data-point="aanbieders" aria-pressed="false" aria-label="Aanbieders deelauto’s"><span class="marker-pulse"></span><span class="marker-core">D</span><span class="marker-label">Aanbieders deelauto’s</span></button>

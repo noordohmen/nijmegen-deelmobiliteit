@@ -16,7 +16,7 @@ a { color:inherit; }
 
 .site-header { position:fixed; inset:20px 4vw auto; z-index:30; display:flex; align-items:center; justify-content:space-between; min-height:66px; padding:10px 12px 10px 20px; color:white; border:1px solid rgba(255,255,255,.26); border-radius:18px; background:rgba(20,20,20,.62); box-shadow:0 12px 40px rgba(0,20,30,.14); backdrop-filter:blur(18px); transition:background .25s ease; }
 .site-header.is-scrolled,.info-header { background:rgba(20,20,20,.94); }
-.home .site-header { padding-right:0; border:0; background:transparent; box-shadow:none; backdrop-filter:none; }
+.home .site-header { justify-content:flex-end; padding-right:0; border:0; background:transparent; box-shadow:none; backdrop-filter:none; }
 .home .project-name { text-shadow:0 2px 14px rgba(0,25,40,.72); }
 .project-name { display:grid; gap:2px; text-decoration:none; line-height:1.2; }
 .project-name strong { font-family:Manrope,sans-serif; font-size:.96rem; letter-spacing:.01em; }
@@ -48,7 +48,8 @@ h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-sp
 .home-intro>p:not(.eyebrow):not(.illustration-note) { max-width:520px; margin:24px 0; color:rgba(255,255,255,.84); font-size:clamp(1rem,1.5vw,1.2rem); }
 .primary-button { display:inline-block; padding:14px 20px; border:0; border-radius:999px; background:var(--talis-red); color:white; font-weight:700; text-decoration:none; box-shadow:0 12px 30px rgba(227,6,19,.3); }
 .primary-button:hover { background:#bd0010; }
-.home-intro .illustration-note { width:fit-content; max-width:520px; margin:18px auto 0; padding:8px 12px; border:1px solid rgba(255,255,255,.2); border-radius:10px; background:rgba(12,31,38,.68); color:rgba(255,255,255,.76); font-size:.72rem; line-height:1.45; backdrop-filter:blur(8px); }
+.illustration-note { position:absolute; z-index:6; right:4vw; bottom:24px; width:fit-content; max-width:520px; margin:0; padding:9px 16px; border:1px solid rgba(255,255,255,.25); border-radius:999px; background:rgba(12,31,38,.68); color:rgba(255,255,255,.82); font-size:.72rem; line-height:1.45; text-align:center; backdrop-filter:blur(8px); transition:opacity .2s ease; }
+.map-home.panel-open .illustration-note { opacity:0; pointer-events:none; }
 .map-instruction { position:absolute; z-index:6; left:5vw; top:112px; margin:0; padding:8px 13px; border-radius:999px; background:rgba(0,72,112,.82); font-size:.78rem; }
 .map-points { position:absolute; inset:0; z-index:5; }
 .map-marker { position:absolute; left:var(--x); top:var(--y); width:52px; height:52px; padding:0; border:0; border-radius:50%; color:var(--ink); background:transparent; transform:translate(-50%,-50%); }
@@ -272,7 +273,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .map-home.panel-open .home-intro { transform:translateY(-8px); }
   .home-intro h1 { font-size:clamp(2.75rem,13vw,4.2rem); }
   .home-intro>p:not(.eyebrow):not(.illustration-note) { max-width:95%; margin:16px 0; font-size:.96rem; }
-  .home-intro .illustration-note { max-width:95%; margin-top:12px; padding:7px 10px; font-size:.67rem; }
+  .illustration-note { right:22px; bottom:18px; width:calc(100% - 44px); max-width:none; padding:8px 12px; font-size:.67rem; }
   .home-intro .eyebrow { margin-bottom:10px; }
   .primary-button { padding:12px 16px; }
   .map-points { opacity:1; pointer-events:auto; transition:opacity .2s ease; }
