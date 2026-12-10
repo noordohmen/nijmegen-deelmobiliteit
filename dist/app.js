@@ -68,3 +68,15 @@ if (header && !document.body.classList.contains("home")) {
   window.addEventListener("scroll", updateHeader, { passive: true });
   updateHeader();
 }
+
+document.querySelectorAll("[data-comparison]").forEach((comparison) => {
+  const range = comparison.querySelector("[data-comparison-range]");
+  if (!range) return;
+  const updateComparison = () => {
+    const position = Number(range.value);
+    comparison.style.setProperty("--comparison-position", `${position}%`);
+    range.setAttribute("aria-valuetext", `${position}% huidige situatie, ${100 - position}% maquette`);
+  };
+  range.addEventListener("input", updateComparison);
+  updateComparison();
+});

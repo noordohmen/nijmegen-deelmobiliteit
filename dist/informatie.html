@@ -6,8 +6,8 @@
     <meta name="description" content="Meer informatie over het onderzoek naar deelmobiliteit rond de Van Schaeck Mathonsingel in Nijmegen." />
     <meta name="theme-color" content="#0072b2" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261209-1" />
-    <script src="./app.js?v=20261209-1" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261210-1" />
+    <script src="./app.js?v=20261210-1" defer></script>
     <title>Meer informatie | Deelmobiliteit Nijmegen</title>
   </head>
   <body class="information-page">
@@ -51,8 +51,15 @@
       </section>
 
       <section class="comparison info-section" id="nu-straks" aria-labelledby="comparison-title">
-        <div class="comparison-copy"><p class="eyebrow dark"><span></span> In voorbereiding</p><h2 id="comparison-title">Nu / Straks</h2><p>Later vergelijken we hier de huidige situatie met het toekomstige ontwerp. Het toekomstbeeld wordt pas toegevoegd zodra het definitieve, aangeleverde beeld beschikbaar is.</p><div class="status-pill"><span></span> Wacht op toekomstbeeld</div></div>
-        <div class="comparison-frame" aria-label="Gereserveerde ruimte voor de toekomstige vergelijking"><div class="current-view"><img src="./assets/nijmegen-luchtfoto.png" alt="Uitsnede van de huidige situatie" /><span>Nu</span></div><div class="future-view"><span class="future-icon" aria-hidden="true">+</span><strong>Straks</strong><small>Toekomstbeeld volgt</small></div><div class="divider" aria-hidden="true"><span></span></div></div>
+        <div class="comparison-copy"><p class="eyebrow dark"><span></span> Concept in beeld</p><h2 id="comparison-title">Nu / Straks</h2><p>Schuif over het beeld om de huidige situatie te vergelijken met de witte maquette. De maquette laat de voorlopige bouwmassa zien en is geen definitief ontwerp.</p><div class="status-pill"><span></span> Maquette · indicatief</div></div>
+        <div class="comparison-frame" data-comparison role="group" aria-label="Vergelijk de huidige situatie met de indicatieve maquette">
+          <img class="comparison-image" src="./assets/nijmegen-luchtfoto.png" alt="Huidige situatie van het projectgebied naast station Nijmegen" />
+          <div class="comparison-after"><img class="comparison-image" src="./assets/talis-maquette-straks.png" alt="Indicatieve toekomstige situatie met de witte maquette op het projectgebied" /></div>
+          <span class="comparison-label comparison-label-now">Nu</span>
+          <span class="comparison-label comparison-label-future">Straks · maquette</span>
+          <input class="comparison-range" type="range" min="0" max="100" value="50" data-comparison-range aria-label="Schuif tussen de huidige situatie en de maquette voor straks" />
+          <div class="comparison-divider" aria-hidden="true"><span class="comparison-handle"><i></i><i></i></span></div>
+        </div>
       </section>
 
       <section class="next-step info-section" aria-labelledby="next-title"><p class="eyebrow light"><span></span> Werk in ontwikkeling</p><h2 id="next-title">Van kaart naar gedragen keuze.</h2><p>De volgende stap is het aanvullen van onderzoek, reacties uit de omgeving en het toekomstige ontwerp. Zo groeit de website mee met het project.</p><a href="mailto:n.dohmen@student.han.nl?subject=Deelmobiliteit%20Nijmegen">Neem contact op</a></section>

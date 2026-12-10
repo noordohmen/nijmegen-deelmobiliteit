@@ -13,6 +13,7 @@ const required = [
   "src/app.js",
   "src/assets/nijmegen-luchtfoto.png",
   "src/assets/nijmegen-luchtfoto-metterswane.png",
+  "src/assets/talis-maquette-straks.png",
   ".openai/hosting.json"
 ];
 
@@ -36,6 +37,9 @@ if (!html.includes('<a class="primary-button" href="./informatie.html">Meer info
 if (!html.includes("Illustratief beeld — deze kaart is geen exacte of officiële weergave van de toekomstige situatie.")) throw new Error("De illustratieve kaartmelding ontbreekt op de homepage.");
 if (html.includes("Bekijk de kaartpunten")) throw new Error("De oude homepageknop is nog aanwezig.");
 if (!info.includes("Nu / Straks")) throw new Error("Nu / Straks-onderdeel ontbreekt op de informatiepagina.");
+if (!info.includes("data-comparison-range")) throw new Error("De interactieve Nu/Straks-schuifregelaar ontbreekt.");
+if (!info.includes("talis-maquette-straks.png")) throw new Error("Het maquettebeeld ontbreekt in de Nu/Straks-vergelijking.");
+if (!styles.includes("--comparison-position")) throw new Error("De visuele Nu/Straks-schuifregelaar ontbreekt.");
 if (!html.includes("nijmegen-luchtfoto-metterswane.png")) throw new Error("Hoofdbeeld met Metterswane ontbreekt.");
 if (!html.includes('style="--x:46.5%;--y:57%"')) throw new Error("Talis staat niet op de afgesproken plek.");
 if (!html.includes('style="--x:52.5%;--y:37%"')) throw new Error("Gemeente staat niet op de afgesproken plek.");
