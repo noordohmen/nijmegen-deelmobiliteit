@@ -6,8 +6,9 @@
     <meta name="description" content="Interactieve kaart over deelmobiliteit rond Talis en station Nijmegen." />
     <meta name="theme-color" content="#0072b2" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261210-4" />
+    <link rel="stylesheet" href="./styles.css?v=20261210-5" />
     <script src="./app.js?v=20261209-1" defer></script>
+    <script type="module" src="./cms.js?v=20261210-1"></script>
     <title>Deelmobiliteit in Nijmegen</title>
   </head>
   <body class="home">
@@ -25,17 +26,17 @@
     </header>
 
     <main class="map-home" id="kaart">
-      <img class="map-image" src="./assets/nijmegen-luchtfoto-metterswane.png" alt="Illustratief 3D-luchtbeeld van Nijmegen met Metterswane bij station Nijmegen" />
+      <img class="map-image" src="./assets/nijmegen-luchtfoto-metterswane.png" data-cms-key="home_background_image" data-cms-attr="src" alt="Illustratief 3D-luchtbeeld van Nijmegen met Metterswane bij station Nijmegen" />
       <div class="map-shade" aria-hidden="true"></div>
 
       <section class="home-intro" aria-labelledby="page-title">
-        <p class="eyebrow"><span></span> Van Schaeck Mathonsingel</p>
-        <h1 id="page-title">Deelmobiliteit<br />in Nijmegen</h1>
-        <p>Ontdek de plek, de betrokken partijen en de kansen voor gedeeld vervoer rond het stationsgebied.</p>
+        <p class="eyebrow"><span></span> <span data-cms-key="home_eyebrow">Van Schaeck Mathonsingel</span></p>
+        <h1 id="page-title"><span class="cms-preline" data-cms-key="home_title">Deelmobiliteit<br />in Nijmegen</span></h1>
+        <p data-cms-key="home_intro">Ontdek de plek, de betrokken partijen en de kansen voor gedeeld vervoer rond het stationsgebied.</p>
         <a class="primary-button" href="./informatie.html">Meer informatie</a>
       </section>
 
-      <p class="illustration-note" role="note"><span>Illustratief beeld: Deze kaart is geen officiële</span><span>weergave van de toekomstige en huidige situatie.</span></p>
+      <p class="illustration-note" role="note"><span data-cms-key="home_disclaimer_line_1">Illustratief beeld: Deze kaart is geen officiële</span><span data-cms-key="home_disclaimer_line_2">weergave van de toekomstige en huidige situatie.</span></p>
 
       <p class="map-instruction" data-map-instruction>Klik op een kaartpunt</p>
 

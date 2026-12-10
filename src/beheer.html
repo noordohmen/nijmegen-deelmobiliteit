@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#063552" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./beheer.css?v=20261210-1" />
+    <script type="module" src="./beheer.js?v=20261210-1"></script>
+    <title>Beheer | Deelmobiliteit Nijmegen</title>
+  </head>
+  <body>
+    <header class="admin-header">
+      <a href="./index.html"><strong>Deelmobiliteit Nijmegen</strong><span>Websitebeheer</span></a>
+      <button class="ghost-button" type="button" data-sign-out hidden>Uitloggen</button>
+    </header>
+
+    <main>
+      <section class="login-view" data-login-view>
+        <div class="login-copy">
+          <p class="admin-eyebrow">Beveiligd beheer</p>
+          <h1>Teksten, beelden en bestanden beheren.</h1>
+          <p>Alleen vooraf toegestane beheerders kunnen wijzigingen opslaan. De openbare website houdt altijd zijn vaste inhoud als de beheeromgeving tijdelijk niet bereikbaar is.</p>
+        </div>
+        <form class="login-card" data-auth-form>
+          <div>
+            <p class="admin-eyebrow" data-auth-kicker>Inloggen</p>
+            <h2 data-auth-title>Welkom terug</h2>
+          </div>
+          <label>E-mailadres<input type="email" name="email" autocomplete="email" required /></label>
+          <label>Wachtwoord<input type="password" name="password" autocomplete="current-password" minlength="8" required /></label>
+          <p class="form-message" data-auth-message aria-live="polite"></p>
+          <button class="primary-admin-button" type="submit" data-auth-submit>Inloggen</button>
+          <button class="text-button" type="button" data-auth-toggle>Eerste keer? Account aanmaken</button>
+        </form>
+      </section>
+
+      <section class="dashboard" data-dashboard hidden>
+        <div class="dashboard-intro">
+          <div><p class="admin-eyebrow">Beheeromgeving</p><h1>Website-inhoud</h1><p data-user-label></p></div>
+          <a class="view-site-button" href="./index.html" target="_blank" rel="noopener">Bekijk website</a>
+        </div>
+
+        <div class="notice"><strong>Automatische terugval</strong><span>Als Supabase pauzeert, blijft de vaste versie van de website zichtbaar.</span></div>
+
+        <form class="content-editor" data-content-form>
+          <div class="editor-heading"><div><p class="admin-eyebrow">Teksten en afbeeldingen</p><h2>Inhoud aanpassen</h2></div><button class="primary-admin-button" type="submit">Alle wijzigingen opslaan</button></div>
+          <p class="form-message" data-content-message aria-live="polite"></p>
+          <div data-content-groups></div>
+        </form>
+
+        <section class="file-manager">
+          <div class="editor-heading"><div><p class="admin-eyebrow">Documenten</p><h2>Bestanden en transcripties</h2></div></div>
+          <p>Upload bijvoorbeeld een pdf, Word-bestand, afbeelding of transcriptie. Een bestand is openbaar zodra de link op de website wordt gedeeld.</p>
+          <form class="upload-row" data-file-form>
+            <label class="file-picker"><span>Kies bestand</span><input type="file" name="file" required /></label>
+            <button class="primary-admin-button" type="submit">Bestand uploaden</button>
+          </form>
+          <p class="form-message" data-file-message aria-live="polite"></p>
+          <div class="file-list" data-file-list></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
+

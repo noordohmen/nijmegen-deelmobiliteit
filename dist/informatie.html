@@ -8,6 +8,7 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css?v=20261210-2" />
     <script src="./app.js?v=20261210-1" defer></script>
+    <script type="module" src="./cms.js?v=20261210-1"></script>
     <title>Meer informatie | Deelmobiliteit Nijmegen</title>
   </head>
   <body class="information-page">
@@ -25,17 +26,17 @@
       <section class="info-hero">
         <div>
           <p class="eyebrow light"><span></span> Meer informatie</p>
-          <h1>Deelmobiliteit begint bij de plek.</h1>
-          <p>Rond station Nijmegen komen wonen, reizen en ontmoeten bij elkaar. Deze pagina brengt de opgave, de betrokken perspectieven en de vervolgstappen samen.</p>
+          <h1 class="cms-preline" data-cms-key="info_hero_title">Deelmobiliteit begint bij de plek.</h1>
+          <p data-cms-key="info_hero_intro">Rond station Nijmegen komen wonen, reizen en ontmoeten bij elkaar. Deze pagina brengt de opgave, de betrokken perspectieven en de vervolgstappen samen.</p>
         </div>
-        <figure><img src="./assets/nijmegen-luchtfoto.png" alt="Luchtbeeld van het projectgebied tussen station Nijmegen en het Keizer Karelplein" /><figcaption>Projectgebied Van Schaeck Mathonsingel</figcaption></figure>
+        <figure><img src="./assets/nijmegen-luchtfoto.png" data-cms-key="info_hero_image" data-cms-attr="src" alt="Luchtbeeld van het projectgebied tussen station Nijmegen en het Keizer Karelplein" /><figcaption>Projectgebied Van Schaeck Mathonsingel</figcaption></figure>
       </section>
 
       <section class="info-section intro-section" aria-labelledby="opgave-title">
-        <div class="section-heading"><p class="eyebrow dark"><span></span> De opgave</p><h2 id="opgave-title">Niet méér vervoer.<br />Wel slimmer verbonden.</h2></div>
+        <div class="section-heading"><p class="eyebrow dark"><span></span> De opgave</p><h2 id="opgave-title"><span class="cms-preline" data-cms-key="info_opgave_title">Niet méér vervoer.<br />Wel slimmer verbonden.</span></h2></div>
         <div class="intro-content">
-          <p class="lead">De nabijheid van trein, bus, fiets en lopen maakt dit een logische plek om te onderzoeken welke vormen van gedeeld vervoer waarde toevoegen.</p>
-          <p>De website is geen definitief mobiliteitsplan. Het is een toegankelijke verkenning die de omgeving en de belangrijkste perspectieven samenbrengt, zodat keuzes later met betere informatie kunnen worden gemaakt.</p>
+          <p class="lead" data-cms-key="info_opgave_lead">De nabijheid van trein, bus, fiets en lopen maakt dit een logische plek om te onderzoeken welke vormen van gedeeld vervoer waarde toevoegen.</p>
+          <p data-cms-key="info_opgave_body">De website is geen definitief mobiliteitsplan. Het is een toegankelijke verkenning die de omgeving en de belangrijkste perspectieven samenbrengt, zodat keuzes later met betere informatie kunnen worden gemaakt.</p>
           <div class="principles" aria-label="Drie uitgangspunten"><div><strong>Dichtbij</strong><span>Bereikbaar vanuit huis en station</span></div><div><strong>Deelbaar</strong><span>Afgestemd op verschillende gebruikers</span></div><div><strong>Doordacht</strong><span>Passend bij de ruimte en de buurt</span></div></div>
         </div>
       </section>
@@ -51,10 +52,10 @@
       </section>
 
       <section class="comparison info-section" id="nu-straks" aria-labelledby="comparison-title">
-        <div class="comparison-copy"><p class="eyebrow dark"><span></span> Concept in beeld</p><h2 id="comparison-title">Nu / Straks</h2><p>Schuif over het beeld om de huidige situatie te vergelijken met de witte maquette. De maquette laat de voorlopige bouwmassa zien en is geen definitief ontwerp.</p><div class="status-pill"><span></span> Maquette · indicatief</div></div>
+        <div class="comparison-copy"><p class="eyebrow dark"><span></span> Concept in beeld</p><h2 id="comparison-title" data-cms-key="comparison_title">Nu / Straks</h2><p data-cms-key="comparison_intro">Schuif over het beeld om de huidige situatie te vergelijken met de witte maquette. De maquette laat de voorlopige bouwmassa zien en is geen definitief ontwerp.</p><div class="status-pill"><span></span> Maquette · indicatief</div></div>
         <div class="comparison-frame" data-comparison role="group" aria-label="Vergelijk de huidige situatie met de indicatieve maquette">
-          <img class="comparison-image" src="./assets/nijmegen-luchtfoto.png" alt="Huidige situatie van het projectgebied naast station Nijmegen" />
-          <div class="comparison-after"><img class="comparison-image" src="./assets/talis-maquette-straks.png" alt="Indicatieve toekomstige situatie met de witte maquette op het projectgebied" /></div>
+          <img class="comparison-image" src="./assets/nijmegen-luchtfoto.png" data-cms-key="comparison_now_image" data-cms-attr="src" alt="Huidige situatie van het projectgebied naast station Nijmegen" />
+          <div class="comparison-after"><img class="comparison-image" src="./assets/talis-maquette-straks.png" data-cms-key="comparison_future_image" data-cms-attr="src" alt="Indicatieve toekomstige situatie met de witte maquette op het projectgebied" /></div>
           <span class="comparison-label comparison-label-now">Nu</span>
           <span class="comparison-label comparison-label-future">Straks · maquette</span>
           <input class="comparison-range" type="range" min="0" max="100" value="50" data-comparison-range aria-label="Schuif tussen de huidige situatie en de maquette voor straks" />
@@ -62,7 +63,7 @@
         </div>
       </section>
 
-      <section class="next-step info-section" aria-labelledby="next-title"><p class="eyebrow light"><span></span> Werk in ontwikkeling</p><h2 id="next-title">Van kaart naar gedragen keuze.</h2><p>De volgende stap is het aanvullen van onderzoek, reacties uit de omgeving en het toekomstige ontwerp. Zo groeit de website mee met het project.</p><a href="mailto:n.dohmen@student.han.nl?subject=Deelmobiliteit%20Nijmegen">Neem contact op</a></section>
+      <section class="next-step info-section" aria-labelledby="next-title"><p class="eyebrow light"><span></span> Werk in ontwikkeling</p><h2 id="next-title" data-cms-key="info_next_title">Van kaart naar gedragen keuze.</h2><p data-cms-key="info_next_body">De volgende stap is het aanvullen van onderzoek, reacties uit de omgeving en het toekomstige ontwerp. Zo groeit de website mee met het project.</p><a href="mailto:n.dohmen@student.han.nl?subject=Deelmobiliteit%20Nijmegen">Neem contact op</a></section>
     </main>
 
     <footer><a class="project-name" href="./index.html"><strong>Deelmobiliteit Nijmegen</strong><small>Van Schaeck Mathonsingel</small></a><p>Eerste conceptwebsite · informatie wordt verder aangevuld</p></footer>
