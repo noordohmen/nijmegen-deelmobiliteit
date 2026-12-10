@@ -6,7 +6,7 @@
     <meta name="description" content="Praktisch advies over deelmobiliteit rond de Van Schaeck Mathonsingel en station Nijmegen." />
     <meta name="theme-color" content="#009eac" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261210-7" />
+    <link rel="stylesheet" href="./styles.css?v=20261210-9" />
     <script src="./app.js?v=20261209-1" defer></script>
     <script type="module" src="./cms.js?v=20261210-1"></script>
     <title>Advies | Deelmobiliteit Nijmegen</title>
@@ -21,9 +21,8 @@
         <a href="./index.html">Projectkaart</a>
         <a href="./vormen.html">Vormen</a>
         <a href="./onderzoek.html">Onderzoek</a>
-        <a href="./deelautos.html">Locaties deelauto’s</a>
         <a class="nav-advice-link" href="./advies.html" aria-current="page">Advies</a>
-        <a class="nav-cta" href="./informatie.html">Meer informatie</a>
+        <a href="#bronnen">Bronnen</a>
       </nav>
     </header>
 
@@ -31,37 +30,92 @@
       <section class="advice-hero">
         <div>
           <p class="eyebrow light"><span></span> Advies</p>
-          <h1 class="cms-preline" data-cms-key="advice_title">Kies vervoer dat past bij je rit.</h1>
-          <p data-cms-key="advice_intro">Niet iedere reis vraagt om een eigen auto. Vergelijk eerst je bestemming, reistijd en hoe vaak je vervoer nodig hebt. Zo wordt delen een praktische keuze in plaats van een doel op zich.</p>
-          <a class="light-button" href="#keuzehulp">Bekijk de keuzehulp</a>
+          <h1 class="cms-preline" data-cms-key="advice_hero_title">Klein beginnen, openbaar organiseren en gericht opschalen.</h1>
+          <p data-cms-key="advice_hero_intro">De meest kansrijke richting voor Talis is een professioneel beheerde, openbare deelmobiliteitsoplossing voor bewoners én de omgeving. Het definitieve startaanbod volgt pas na de bewonersenquête, een businesscase met aanbieders en afspraken met de gemeente.</p>
+          <a class="light-button" href="#vergelijking">Bekijk de vergelijking</a>
         </div>
         <aside class="advice-summary" aria-label="Kort advies">
-          <span>Start hier</span>
-          <strong>Loop, fiets of openbaar vervoer waar het kan.</strong>
-          <p>Kies een deelauto wanneer afstand, bagage, tijdstip of reisgezelschap daarom vraagt.</p>
+          <span>Voorlopige voorkeursrichting</span>
+          <strong>Een gebiedsgerichte pilot, niet direct een vast aantal van 18 deelauto’s.</strong>
+          <p>Laat een aanbieder het wagenpark en dagelijks beheer verzorgen. Maak uitbreiding afhankelijk van werkelijk gebruik, betaalbaarheid en beschikbaarheid.</p>
         </aside>
       </section>
 
-      <section class="advice-section" id="keuzehulp" aria-labelledby="advice-title">
+      <section class="advice-section advice-comparison" id="vergelijking" aria-labelledby="comparison-title">
         <div class="section-heading compact">
-          <p class="eyebrow dark"><span></span> Praktische keuzehulp</p>
-          <h2 id="advice-title">Vier vragen voor vertrek.</h2>
-          <p>Gebruik deze vragen als eerste verkenning. Beschikbaarheid, prijzen en voorwaarden verschillen per aanbieder en kunnen veranderen.</p>
+          <p class="eyebrow dark"><span></span> Vergelijking van oplossingen</p>
+          <h2 id="comparison-title" data-cms-key="advice_comparison_title">Vier routes voor Talis.</h2>
+          <p data-cms-key="advice_comparison_intro">De vergelijking is kwalitatief. Exacte bedragen, voertuigaantallen en garanties kunnen pas worden vastgesteld met actuele offertes, de definitieve parkeeropgave en de resultaten van de bewonersraadpleging.</p>
+          <span class="source-citation" tabindex="0" data-source="Synthese van interviews met Deelmobiliteit Nederland, Woonin, MyWheels, Greenwheels, gemeente Nijmegen en gemeente Utrecht. Volledige transcripten zijn later beschikbaar na inloggen.">(Dohmen &amp; Heijneman, 2026; persoonlijke communicatie, oktober–december 2026)</span>
         </div>
-        <div class="advice-grid">
-          <article class="advice-card"><span>Afstand</span><h3>Kan de reis lopend of met de fiets?</h3><p>Voor korte ritten zijn lopen en fietsen vaak het eenvoudigst. Voor een langere route kan trein of bus logisch zijn.</p></article>
-          <article class="advice-card"><span>Moment</span><h3>Wanneer heb je vervoer nodig?</h3><p>Controleer vooraf of een deelauto beschikbaar is en of je hem op dezelfde plek moet terugbrengen.</p></article>
-          <article class="advice-card"><span>Gebruik</span><h3>Hoe vaak maak je deze rit?</h3><p>Vergelijk bij regelmatig gebruik meerdere aanbieders en bekijk ook of delen met buren bij de wijk past.</p></article>
-          <article class="advice-card"><span>Voorwaarden</span><h3>Wat is inbegrepen?</h3><p>Let op kilometerkosten, tijd, verzekering, laad- of brandstofbeleid en eventuele abonnementskosten.</p></article>
+        <div class="advice-table-wrap" tabindex="0" aria-label="Vergelijking van oplossingen; op een klein scherm horizontaal te verschuiven">
+          <table class="advice-table">
+            <thead><tr><th>Oplossing</th><th>Kosten voor Talis</th><th>Beschikbaarheid</th><th>Beheer</th><th>Draagvlak</th><th>Haalbaarheid</th></tr></thead>
+            <tbody>
+              <tr><th>Openbare deelauto via aanbieder <span class="recommendation-badge">Voorkeur</span></th><td>Laag tot middel; mogelijk opstart- of garantiebijdrage</td><td>Open voor bewoners en omgeving; geen exclusieve garantie</td><td>Aanbieder regelt reservering, verzekering, onderhoud en schade</td><td>Kansrijk bij een betaalbaar tarief, zichtbare plek en goede introductie</td><td><strong>Hoog als kleinschalige, schaalbare pilot</strong></td></tr>
+              <tr><th>Groepsauto of buurtcoöperatie</th><td>Middel; vaste kosten moeten door deelnemers of ondersteuning worden gedekt</td><td>Voor de vaste groep, afhankelijk van onderlinge reserveringen</td><td>Groep zelf of een ondersteunende organisatie</td><td>Vraagt een actieve kerngroep en heldere afspraken</td><td><strong>Middel; kansrijk als bewoners dit zelf willen dragen</strong></td></tr>
+              <tr><th>Onderling autodelen via platform</th><td>Laag; Talis hoeft geen wagenpark te financieren</td><td>Wisselend per eigenaar, moment en voertuig</td><td>Eigenaar en platform</td><td>Laagdrempelig als aanvulling, maar vertrouwen is belangrijk</td><td><strong>Middel als aanvulling, laag als enige oplossing</strong></td></tr>
+              <tr><th>Eigen wagenpark van Talis</th><td>Hoog; aanschaf, verzekering, onderhoud en bezettingsrisico</td><td>Gericht op bewoners, mits voldoende voertuigen beschikbaar zijn</td><td>Veel verantwoordelijkheid bij Talis of een ingehuurde beheerder</td><td>Onzeker zolang vraag en betaalbereidheid niet zijn vastgesteld</td><td><strong>Laag; past minder goed bij de kernrol van Talis</strong></td></tr>
+            </tbody>
+          </table>
         </div>
+        <p class="table-note">De termen laag, middel en hoog zijn relatieve beoordelingen en geen prijsopgave. De uiteindelijke aanbieder wordt niet op deze pagina gekozen.</p>
+      </section>
+
+      <section class="recommendation-section" aria-labelledby="recommendation-title">
+        <div class="recommendation-copy">
+          <p class="eyebrow light"><span></span> Ons advies aan Talis</p>
+          <h2 id="recommendation-title" data-cms-key="advice_recommendation_title">Kies voor een openbare pilot die met de vraag kan meegroeien.</h2>
+          <p data-cms-key="advice_recommendation_body">Organiseer deelauto’s niet als een afgesloten voorziening voor één gebouw, maar als onderdeel van een breder mobiliteitsaanbod rond de Van Schaeck Mathonsingel en het stationsgebied. Daarmee groeit de potentiële gebruikersgroep en ligt het dagelijkse beheer bij een professionele partij.</p>
+          <p data-cms-key="advice_recommendation_caution">Leg het eerder genoemde aantal van 18 deelauto’s niet vooraf vast. Bepaal het startaanbod samen met aanbieders op basis van de definitieve woningmix, parkeeropgave, enquête, verwachte bezetting en financiële afspraken. Schaal alleen op wanneer gebruik en beschikbaarheid dat onderbouwen.</p>
+          <div class="citation-row"><span class="source-citation source-citation-light" tabindex="0" data-source="Interviews met gemeente Nijmegen, MyWheels en Greenwheels. Volledige transcripten zijn later beschikbaar na inloggen.">(S. van Altena, persoonlijke communicatie, 14 oktober 2026; T. Bontje, persoonlijke communicatie, 9 december 2026; F. Koolen, persoonlijke communicatie, 3 december 2026)</span><span class="source-citation source-citation-light" tabindex="0" data-source="Interviews met Woonin en Kondor Wessels Projecten. Volledige transcripten zijn later beschikbaar na inloggen.">(M. Greuters &amp; K. Koot, persoonlijke communicatie, 26 november 2026; G. Bult, persoonlijke communicatie, 16 november 2026)</span></div>
+        </div>
+        <div class="recommendation-principles">
+          <article><span>Openbaar</span><h3>Bewoners én omgeving</h3><p>Een bredere gebruikersgroep kan het gebruik en daarmee de exploitatie ondersteunen.</p></article>
+          <article><span>Professioneel</span><h3>Beheer bij de aanbieder</h3><p>Leg reservering, onderhoud, verzekering, pechhulp en schadeafhandeling contractueel vast.</p></article>
+          <article><span>Flexibel</span><h3>Start klein en schaal</h3><p>Maak uitbreiding, aanpassing of afbouw mogelijk op basis van gemeten gebruik.</p></article>
+          <article><span>Compleet</span><h3>Meer dan deelauto’s</h3><p>Combineer de auto met goede fietsvoorzieningen, openbaar vervoer, een deelbakfiets en eventueel mobiliteitstegoed.</p></article>
+        </div>
+      </section>
+
+      <section class="advice-section implementation-section" aria-labelledby="implementation-title">
+        <div class="section-heading compact"><p class="eyebrow dark"><span></span> Concrete vervolgstappen</p><h2 id="implementation-title" data-cms-key="advice_steps_title">Van onderzoek naar een beheerste pilot.</h2><p data-cms-key="advice_steps_intro">De oplossing wordt pas uitvoerbaar wanneer vraag, locatie, kosten en verantwoordelijkheden tegelijk zijn geregeld.</p></div>
+        <div class="implementation-grid">
+          <article><span>Voorbereiden</span><h3>Maak de vraag aantoonbaar</h3><ul><li>Rond de enquête af en splits relevante uitkomsten naar reisgedrag, budget en gebruiksintentie.</li><li>Werk de definitieve parkeeropgave en woningmix uit.</li><li>Vraag meerdere aanbieders om een schaalbare businesscase en scenario’s.</li></ul></article>
+          <article><span>Afspreken</span><h3>Leg de pilot vooraf vast</h3><ul><li>Kies zichtbare en toegankelijke standplaatsen dicht bij de bewoners.</li><li>Maak met gemeente en aanbieder afspraken over vergunningen, laden, kosten en risicoverdeling.</li><li>Regel één herkenbaar aanspreekpunt en duidelijke bewonerscommunicatie.</li></ul></article>
+          <article><span>Leren</span><h3>Meet en stuur bij</h3><ul><li>Volg ritten, bezettingsgraad, misgrijpen, kosten, storingen en tevredenheid.</li><li>Evalueer na zes en twaalf maanden met bewoners, aanbieder en gemeente.</li><li>Breid uit, pas aan of bouw af wanneer de gegevens daar aanleiding toe geven.</li></ul></article>
+        </div>
+      </section>
+
+      <section class="risk-section" aria-labelledby="risk-title">
+        <div class="section-heading compact"><p class="eyebrow dark"><span></span> Risico’s en beheersing</p><h2 id="risk-title" data-cms-key="advice_risks_title">Maak onzekerheden onderdeel van de afspraken.</h2></div>
+        <div class="risk-grid">
+          <article><h3>Te weinig gebruik</h3><p>Beperk vaste garanties, start gefaseerd en spreek af hoe voertuigen kunnen worden verplaatst of afgeschaald.</p></article>
+          <article><h3>Geen auto beschikbaar</h3><p>Monitor misgrijpen en piekmomenten. Leg vast wanneer extra capaciteit nodig is en hoe snel die kan worden toegevoegd.</p></article>
+          <article><h3>Te hoge kosten voor bewoners</h3><p>Vergelijk totale ritkosten, vermijd onduidelijke abonnementen en onderzoek een tijdelijk proef- of mobiliteitstegoed.</p></article>
+          <article><h3>Onduidelijk beheer</h3><p>Wijs verantwoordelijkheden voor onderhoud, schoonmaak, schade, klachten en communicatie vooraf toe.</p></article>
+          <article><h3>Onvoldoende draagvlak</h3><p>Informeer bewoners vóór verhuur eerlijk over parkeren en bied uitleg, proefritten en persoonlijke ondersteuning.</p></article>
+          <article><h3>Parkeerreductie zonder bewijs</h3><p>Behandel deelmobiliteit niet als automatische vervanging van parkeerplaatsen; onderbouw de uiteindelijke reductie met beleid, vraag en exploitatie.</p></article>
+        </div>
+        <span class="source-citation" tabindex="0" data-source="Interviews met Talis, Woonin, gemeente Utrecht, bewoners van Iewan en Kastanjehof, MyWheels en Greenwheels. Volledige uitwerkingen zijn later beschikbaar na inloggen.">(K. Kerckhoffs, persoonlijke communicatie, 30 november 2026; M. Greuters &amp; K. Koot, persoonlijke communicatie, 26 november 2026; P. Dorrestein, persoonlijke communicatie, 15 oktober 2026; M. Jaspers &amp; T. van Stekelenburg, persoonlijke communicatie, 2 december 2026)</span>
       </section>
 
       <section class="advice-next" aria-labelledby="next-advice-title">
-        <div><p class="eyebrow light"><span></span> Verder vergelijken</p><h2 id="next-advice-title">Bekijk het aanbod in de buurt.</h2><p>De kaart geeft een indicatief overzicht. Controleer actuele beschikbaarheid altijd rechtstreeks bij de aanbieder.</p></div>
-        <div class="advice-actions"><a class="light-button" href="./deelautos.html">Locaties bekijken</a><a class="outline-button" href="./informatie.html">Over het project</a></div>
+        <div><p class="eyebrow light"><span></span> Conclusie</p><h2 id="next-advice-title" data-cms-key="advice_conclusion_title">Een voorkeursrichting, nog geen definitieve aanbesteding.</h2><p data-cms-key="advice_conclusion_body">Een openbare, professioneel beheerde en schaalbare gebiedsoplossing sluit op dit moment het beste aan bij de onderzoeksinzichten. Het definitieve aantal voertuigen, de aanbieder, tarieven en eventuele financiële bijdrage kunnen pas na de enquête en een uitgewerkte businesscase worden besloten.</p></div>
+        <div class="advice-actions"><a class="light-button" href="./onderzoek.html">Bekijk de onderbouwing</a><a class="outline-button" href="./vormen.html">Bekijk de vormen</a></div>
+      </section>
+
+      <section class="info-section project-sources advice-sources" id="bronnen" aria-labelledby="advice-sources-title">
+        <div class="section-heading compact"><p class="eyebrow dark"><span></span> Bronnen en bijlagen</p><h2 id="advice-sources-title">Onderbouwing van dit advies.</h2></div>
+        <div class="sources-layout">
+          <div><h3>Documenten</h3><ol><li>De Haan, F., Visch, M., &amp; Kuiper, L. (2026, 15 september). <em>Parkeeradvies Van Schaeck Mathonsingel: Parkeermogelijkheden bij nieuwbouwwoningen</em> (conceptversie). KeyPoint Consultancy B.V.</li><li>Dohmen, N., &amp; Heijneman, F. (2026). <em>Onderzoeksbevindingen deelmobiliteit – Talis</em> [Ongepubliceerde onderzoeksynthese].</li><li>Dohmen, N., &amp; Heijneman, F. (2026). <em>Projectpaper Talis</em> [Ongepubliceerd projectplan]. HAN University of Applied Sciences.</li></ol></div>
+          <div><h3>Belangrijkste gesprekken</h3><ul><li>Bontje, T. (2026, 9 december). <em>Interview over deelauto’s bij gebieds- en projectontwikkelingen</em>. MyWheels [Transcript na inloggen].</li><li>Dorrestein, P. (2026, 15 oktober). <em>Interview over gemeentelijk deelmobiliteitsbeleid</em>. Gemeente Utrecht [Transcript na inloggen].</li><li>Greuters, M., &amp; Koot, K. (2026, 26 november). <em>Interview over deelmobiliteit bij sociale woningbouw</em>. Woonin [Transcript na inloggen].</li><li>Koolen, F. (2026, 3 december). <em>Interview over commerciële deelauto’s</em>. Greenwheels [Transcript na inloggen].</li><li>Van Altena, S. (2026, 14 oktober). <em>Interview over deelmobiliteit en parkeren in Nijmegen</em>. Gemeente Nijmegen [Transcript na inloggen].</li><li>Van Westing, H.-P. (2026, 18 november). <em>Interview over vormen en organisatie van deelmobiliteit</em>. Deelmobiliteit Nederland [Transcript na inloggen].</li></ul></div>
+        </div>
+        <aside class="protected-sources"><div><strong>Volledige bijlagen zijn niet openbaar</strong><p>De transcripten en interne onderzoeksdocumenten bevatten persoonsgegevens en worden later alleen in een aparte beveiligde bronnenomgeving beschikbaar gesteld.</p></div><a class="dark-button" href="./onderzoek.html#bronnen">Bekijk alle openbare bronverwijzingen</a></aside>
+        <p class="apa-note">Persoonlijke communicatie wordt volgens APA 7 in de lopende tekst aangehaald en normaal niet in de openbare literatuurlijst opgenomen. De gesprekken zijn hier aanvullend vermeld om de gebruikte projectbronnen transparant te maken.</p>
       </section>
     </main>
 
-    <footer><a class="project-name" href="./index.html"><strong>Deelmobiliteit Nijmegen</strong><small>Van Schaeck Mathonsingel</small></a><p>Advies ter oriëntatie · controleer actuele voorwaarden bij de aanbieder</p></footer>
+    <footer><a class="project-name" href="./index.html"><strong>Deelmobiliteit Nijmegen</strong><small>Van Schaeck Mathonsingel</small></a><p>Voorlopig advies · definitieve keuze volgt na enquête en businesscase</p></footer>
   </body>
 </html>
