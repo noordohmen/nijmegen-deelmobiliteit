@@ -37,6 +37,7 @@ const adminScript = await readFile(resolve(root, "src/beheer.js"), "utf8");
 const cmsScript = await readFile(resolve(root, "src/cms.js"), "utf8");
 const supabaseConfig = await readFile(resolve(root, "src/supabase-config.js"), "utf8");
 const carMap = await readFile(resolve(root, "src/deelautos.html"), "utf8");
+const carMapScript = await readFile(resolve(root, "src/deelautos.js"), "utf8");
 const providers = await readFile(resolve(root, "src/aanbieders.html"), "utf8");
 const cooperatives = await readFile(resolve(root, "src/buurtcooperaties.html"), "utf8");
 const styles = await readFile(resolve(root, "src/styles.css"), "utf8");
@@ -62,6 +63,12 @@ if (!supabaseConfig.includes("sb_publishable_") || supabaseConfig.includes("sb_s
 if (html.includes("Bekijk de kaartpunten")) throw new Error("De oude homepageknop is nog aanwezig.");
 if (!info.includes("Nu / Straks")) throw new Error("Nu / Straks-onderdeel ontbreekt op de informatiepagina.");
 if (!types.includes("Drie hoofdvormen van autodelen") || !types.includes("Onderling autodelen")) throw new Error("De inhoud van de pagina Vormen van deelmobiliteit ontbreekt.");
+for (const provider of ["Greenwheels", "MyWheels", "SnappCar"]) {
+  if (!types.includes(provider)) throw new Error(`${provider} ontbreekt op de pagina Vormen van deelmobiliteit.`);
+}
+if (types.includes('href="./aanbieders.html')) throw new Error("De Vormen-pagina verwijst nog naar de vervallen aanbiederspagina.");
+if (!providers.includes('url=./vormen.html#aanbieders')) throw new Error("De oude aanbiederspagina stuurt niet door naar de samengevoegde informatie.");
+if ([carMap, carMapScript, cooperatives].some((source) => source.includes("aanbieders.html"))) throw new Error("Een zichtbare route verwijst nog naar de vervallen aanbiederspagina.");
 if (types.includes("Ons onderzoek en de resultaten") || types.includes("Wordt als volgende pagina toegevoegd")) throw new Error("Het verwijderde vervolgblok staat nog op de Vormen-pagina.");
 if (!research.includes("Vier bronnen, één samenhangende analyse") || !research.includes("Zes patronen keren steeds terug")) throw new Error("De kerninhoud van de onderzoekspagina ontbreekt.");
 if (!research.includes("Geen onderzoeksuitkomst") || !research.includes("Nog geen definitieve openbare percentages")) throw new Error("De voorbeeldgrafieken zijn niet duidelijk als voorlopig gemarkeerd.");
