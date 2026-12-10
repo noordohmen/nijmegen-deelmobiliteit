@@ -4,6 +4,10 @@
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; color:var(--ink); background:var(--paper); font-family:"DM Sans",Arial,sans-serif; font-size:16px; line-height:1.6; }
+.redirect-page { display:grid; align-content:center; min-height:100vh; padding:8vw; }
+.redirect-page h1 { max-width:900px; font-size:clamp(2.6rem,6vw,6rem); }
+.redirect-page>p:not(.eyebrow) { max-width:680px; color:#5d6d70; font-size:1.15rem; }
+.redirect-page .primary-button { justify-self:start; margin-top:18px; }
 body.home { height:100dvh; overflow:hidden; }
 button,a { font:inherit; }
 button { cursor:pointer; }
@@ -335,6 +339,12 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .dark-example { border-left-color:#a4edf1; background:rgba(255,255,255,.1); }
 .dark-example p { color:rgba(255,255,255,.76); }
 .dark-example a { color:white; background:transparent; border-bottom-color:#a4edf1; }
+.providers-within-types { padding:clamp(80px,10vw,145px) 7vw; background:#edf2f2; scroll-margin-top:90px; }
+.providers-within-types .section-heading>p:not(.eyebrow) { max-width:760px; color:#5d6d70; }
+.providers-within-types .section-heading h2 { font-size:clamp(2.7rem,5vw,5.7rem); }
+.providers-within-types .live-data-note { margin:0 -7vw; }
+.embedded-providers { padding-right:0; padding-bottom:0; padding-left:0; }
+.embedded-providers .provider-detail { max-width:none; }
 .other-mobility,.types-comparison,.types-conditions { padding:clamp(80px,10vw,145px) 7vw; }
 .other-mobility { background:white; }
 .other-mobility .section-heading>p:not(.eyebrow) { max-width:760px; color:#5e6e71; }
@@ -540,6 +550,9 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .types-hero h1 { font-size:clamp(2.8rem,14vw,4.5rem); }
   .types-hero-summary { padding:24px; border-radius:24px; }
   .types-intro,.type-section,.other-mobility,.types-comparison,.types-conditions { padding:72px 22px; }
+  .providers-within-types { padding:72px 22px; }
+  .providers-within-types .section-heading h2 { font-size:clamp(2.35rem,11vw,4rem); }
+  .providers-within-types .live-data-note { margin:0 -22px; }
   .types-intro { gap:42px; }
   .types-intro h2,.type-section h2,.other-mobility h2,.types-comparison h2,.types-conditions h2 { font-size:clamp(2.35rem,11vw,4rem); }
   .type-section { grid-template-columns:1fr; gap:24px; }
