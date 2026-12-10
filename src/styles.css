@@ -16,16 +16,21 @@ a { color:inherit; }
 
 .site-header { position:fixed; inset:20px 4vw auto; z-index:30; display:flex; align-items:center; justify-content:space-between; min-height:66px; padding:10px 12px 10px 20px; color:white; border:1px solid rgba(255,255,255,.26); border-radius:18px; background:rgba(20,20,20,.62); box-shadow:0 12px 40px rgba(0,20,30,.14); backdrop-filter:blur(18px); transition:background .25s ease; }
 .site-header.is-scrolled,.info-header { background:rgba(20,20,20,.94); }
+.home .site-header { padding-right:0; border:0; background:transparent; box-shadow:none; backdrop-filter:none; }
+.home .project-name { text-shadow:0 2px 14px rgba(0,25,40,.72); }
 .project-name { display:grid; gap:2px; text-decoration:none; line-height:1.2; }
 .project-name strong { font-family:Manrope,sans-serif; font-size:.96rem; letter-spacing:.01em; }
 .project-name small { color:rgba(255,255,255,.68); font-size:.72rem; }
 .main-nav { display:flex; align-items:center; gap:12px; }
-.main-nav a,.main-nav button { border:0; background:transparent; color:white; font-size:.91rem; font-weight:700; text-decoration:none; }
-.main-nav a:not(.nav-cta):hover,.main-nav button:hover { color:#8be4e9; }
-.main-nav .nav-cta { padding:11px 17px; border-radius:11px; background:var(--talis-red); }
-.main-nav .nav-car-link { padding:10px 15px; border-radius:11px; background:linear-gradient(120deg,var(--mywheels),var(--snappcar)); box-shadow:0 8px 24px rgba(0,133,145,.26); }
+.main-nav a,.main-nav button { padding:10px 15px; border:0; border-radius:999px; background:transparent; color:white; font-size:.91rem; font-weight:700; text-decoration:none; transition:background .2s,color .2s,filter .2s,transform .2s; }
+.main-nav a:not(.nav-cta):not(.nav-car-link):not(.nav-advice-link):hover,.main-nav button:hover { color:#8be4e9; background:rgba(255,255,255,.08); }
+.main-nav .nav-cta { padding:11px 18px; border-radius:999px; background:var(--talis-red); }
+.main-nav .nav-car-link { padding:11px 18px; border-radius:999px; background:linear-gradient(120deg,var(--mywheels),var(--snappcar)); box-shadow:0 8px 24px rgba(0,133,145,.26); }
 .main-nav .nav-car-link:hover { color:white; filter:brightness(1.08); }
-.main-nav .nav-coop-link { padding:9px 13px; border:1px solid rgba(242,169,0,.7); border-radius:10px; }
+.main-nav .nav-advice-link { padding:10px 18px; border:1px solid rgba(255,255,255,.55); background:rgba(255,255,255,.12); color:white; }
+.main-nav .nav-advice-link:hover,.main-nav .nav-advice-link[aria-current="page"] { background:white; color:var(--talis-blue); }
+.main-nav .nav-coop-link { padding:10px 16px; border:1px solid rgba(242,169,0,.7); border-radius:999px; }
+.home .main-nav a { box-shadow:0 10px 28px rgba(0,25,40,.16); }
 .menu-toggle { display:none; }
 
 .map-home { position:relative; width:100%; height:100dvh; overflow:hidden; color:white; background:#19333a; }
@@ -41,7 +46,7 @@ a { color:inherit; }
 h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-spacing:-.045em; }
 .home-intro h1 { font-size:clamp(3.2rem,6vw,6.8rem); }
 .home-intro>p:not(.eyebrow):not(.illustration-note) { max-width:520px; margin:24px 0; color:rgba(255,255,255,.84); font-size:clamp(1rem,1.5vw,1.2rem); }
-.primary-button { display:inline-block; padding:14px 19px; border:0; border-radius:11px; background:var(--talis-red); color:white; font-weight:700; text-decoration:none; box-shadow:0 12px 30px rgba(227,6,19,.3); }
+.primary-button { display:inline-block; padding:14px 20px; border:0; border-radius:999px; background:var(--talis-red); color:white; font-weight:700; text-decoration:none; box-shadow:0 12px 30px rgba(227,6,19,.3); }
 .primary-button:hover { background:#bd0010; }
 .home-intro .illustration-note { width:fit-content; max-width:520px; margin:18px auto 0; padding:8px 12px; border:1px solid rgba(255,255,255,.2); border-radius:10px; background:rgba(12,31,38,.68); color:rgba(255,255,255,.76); font-size:.72rem; line-height:1.45; backdrop-filter:blur(8px); }
 .map-instruction { position:absolute; z-index:6; left:5vw; top:112px; margin:0; padding:8px 13px; border-radius:999px; background:rgba(0,72,112,.82); font-size:.78rem; }
@@ -113,9 +118,33 @@ h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-sp
 .comparison-range:focus-visible~.comparison-divider .comparison-handle { outline:3px solid var(--talis-blue); outline-offset:4px; }
 .next-step { text-align:center; color:white; background:var(--talis-teal); }
 .next-step>p:not(.eyebrow) { max-width:680px; margin:26px auto; color:rgba(255,255,255,.84); font-size:1.1rem; }
-.next-step>a { display:inline-block; padding:14px 20px; border-radius:11px; background:white; color:var(--talis-blue); font-weight:700; text-decoration:none; }
+.next-step>a { display:inline-block; padding:14px 20px; border-radius:999px; background:white; color:var(--talis-blue); font-weight:700; text-decoration:none; }
 footer { display:flex; align-items:center; justify-content:space-between; gap:30px; padding:34px 5vw; color:white; background:var(--ink); }
 footer p { margin:0; color:rgba(255,255,255,.62); font-size:.82rem; }
+
+/* Advies */
+.advice-hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(320px,.65fr); align-items:end; gap:8vw; min-height:76vh; padding:160px 7vw 95px; color:white; background:radial-gradient(circle at 82% 18%,rgba(0,158,172,.92),transparent 34%),linear-gradient(125deg,#063552,#0072b2 58%,#006873); }
+.advice-hero>div { max-width:860px; }
+.advice-hero h1 { font-size:clamp(3.2rem,7vw,7.2rem); }
+.advice-hero>div>p:not(.eyebrow) { max-width:700px; margin:26px 0; color:rgba(255,255,255,.82); font-size:1.15rem; }
+.advice-summary { padding:34px; border:1px solid rgba(255,255,255,.35); border-radius:32px; background:rgba(255,255,255,.12); box-shadow:0 24px 70px rgba(0,30,48,.2); backdrop-filter:blur(16px); }
+.advice-summary span { display:block; margin-bottom:22px; color:#b8f5f7; font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.advice-summary strong { display:block; font:700 clamp(1.6rem,2.4vw,2.5rem)/1.15 Manrope,sans-serif; }
+.advice-summary p { margin:18px 0 0; color:rgba(255,255,255,.76); }
+.advice-section { padding:clamp(80px,10vw,145px) 7vw; }
+.advice-section .section-heading>p:not(.eyebrow) { max-width:740px; color:#627174; }
+.advice-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:55px; }
+.advice-card { min-height:300px; padding:34px; border:1px solid var(--line); border-radius:30px; background:white; box-shadow:0 16px 48px rgba(0,40,60,.07); }
+.advice-card span { color:var(--talis-teal); font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.advice-card h3 { max-width:580px; margin-top:38px; font-size:clamp(1.8rem,3vw,3rem); }
+.advice-card p { max-width:620px; color:#5f6f72; }
+.advice-next { display:flex; align-items:flex-end; justify-content:space-between; gap:60px; padding:clamp(75px,9vw,120px) 7vw; color:white; background:var(--talis-teal); }
+.advice-next>div:first-child { max-width:760px; }
+.advice-next h2 { font-size:clamp(2.6rem,5vw,5.4rem); }
+.advice-next p:not(.eyebrow) { color:rgba(255,255,255,.8); }
+.advice-actions { display:flex; gap:12px; flex-wrap:wrap; }
+.light-button,.outline-button { display:inline-block; padding:13px 20px; border-radius:999px; font-weight:800; text-decoration:none; }
+.outline-button { border:1px solid rgba(255,255,255,.62); color:white; }
 
 /* Interactieve kaart met deelautolocaties */
 body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
@@ -173,7 +202,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .mobility-hero>div { max-width:820px; }
 .mobility-hero h1 { max-width:780px; font-size:clamp(3.2rem,7vw,7.2rem); }
 .mobility-hero>div>p:not(.eyebrow) { max-width:680px; margin:25px 0; color:rgba(255,255,255,.82); font-size:1.15rem; }
-.light-button { display:inline-block; padding:13px 18px; border-radius:11px; background:white; color:#063552; font-weight:800; text-decoration:none; }
+.light-button { display:inline-block; padding:13px 20px; border-radius:999px; background:white; color:#063552; font-weight:800; text-decoration:none; }
 .live-data-note { display:grid; grid-template-columns:180px 1fr; gap:32px; padding:30px 7vw; color:white; background:#182326; }
 .live-data-note strong { font-family:Manrope,sans-serif; font-size:1.1rem; }
 .live-data-note p { max-width:850px; margin:0; color:rgba(255,255,255,.72); }
@@ -204,7 +233,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .cooperative-card.zooost { background:#006f88; }
 .cooperative-card h3 { margin-top:26px; font-size:clamp(1.8rem,3vw,3rem); }
 .cooperative-card p:not(.card-label) { color:rgba(255,255,255,.76); }
-.cooperative-card a { position:absolute; right:34px; bottom:32px; left:34px; padding:11px 13px; border-radius:10px; background:white; color:#203122; font-weight:800; text-align:center; text-decoration:none; }
+.cooperative-card a { position:absolute; right:34px; bottom:32px; left:34px; padding:11px 13px; border-radius:999px; background:white; color:#203122; font-weight:800; text-align:center; text-decoration:none; }
 .commercial-promo { background:linear-gradient(115deg,var(--talis-blue),#00527f); }
 
 @media (max-width:980px) {
@@ -212,6 +241,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .menu-toggle { display:grid; place-content:center; gap:6px; width:44px; height:44px; border:0; border-radius:11px; background:white; }
   .menu-toggle span:not(.sr-only) { width:20px; height:2px; background:var(--ink); }
   .main-nav { position:absolute; top:calc(100% + 10px); right:0; left:0; display:none; align-items:stretch; padding:14px; border-radius:16px; background:rgba(20,20,20,.97); box-shadow:var(--shadow); }
+  .home .main-nav { padding:0; background:transparent; box-shadow:none; backdrop-filter:none; }
   .main-nav.is-open { display:grid; }
   .main-nav a,.main-nav button { padding:12px; text-align:left; }
   .main-nav .nav-cta { text-align:center; }
@@ -219,6 +249,9 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .map-instruction { display:none; }
   .info-panel { right:20px; bottom:20px; width:min(390px,46vw); }
   .info-hero,.intro-section,.comparison { grid-template-columns:1fr; }
+  .advice-hero { grid-template-columns:1fr; gap:48px; }
+  .advice-grid { grid-template-columns:1fr; }
+  .advice-next { align-items:flex-start; flex-direction:column; }
   .info-hero { gap:48px; }
   .info-hero figure img { height:390px; }
   .comparison-frame { min-height:0; }
@@ -242,7 +275,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .home-intro .illustration-note { max-width:95%; margin-top:12px; padding:7px 10px; font-size:.67rem; }
   .home-intro .eyebrow { margin-bottom:10px; }
   .primary-button { padding:12px 16px; }
-  .map-points { opacity:0; pointer-events:none; transition:opacity .2s ease; }
+  .map-points { opacity:1; pointer-events:auto; transition:opacity .2s ease; }
   .map-home.explore-mode .map-points { opacity:1; pointer-events:auto; }
   .map-marker { width:44px; height:44px; }
   .marker-label { display:none; }
@@ -250,6 +283,13 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .info-shortcut { right:22px; bottom:18px; }
   .info-shortcut small { display:none; }
   .info-hero { min-height:auto; padding:120px 22px 70px; }
+  .advice-hero { min-height:auto; padding:125px 22px 70px; }
+  .advice-hero h1 { font-size:clamp(2.8rem,14vw,4.5rem); }
+  .advice-summary { padding:28px; border-radius:26px; }
+  .advice-section { padding:76px 22px; }
+  .advice-grid { margin-top:42px; }
+  .advice-card { min-height:280px; padding:28px; }
+  .advice-next { gap:28px; padding:72px 22px; }
   .info-hero h1 { font-size:clamp(2.8rem,14vw,4.4rem); }
   .info-hero figure img { height:260px; }
   .info-section { padding:76px 22px; }

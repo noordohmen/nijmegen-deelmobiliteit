@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 const root = process.cwd();
 const required = [
   "src/index.html",
+  "src/advies.html",
   "src/informatie.html",
   "src/deelautos.html",
   "src/deelautos.js",
@@ -21,6 +22,7 @@ for (const file of required) await access(resolve(root, file));
 
 const html = await readFile(resolve(root, "src/index.html"), "utf8");
 const info = await readFile(resolve(root, "src/informatie.html"), "utf8");
+const advice = await readFile(resolve(root, "src/advies.html"), "utf8");
 const carMap = await readFile(resolve(root, "src/deelautos.html"), "utf8");
 const providers = await readFile(resolve(root, "src/aanbieders.html"), "utf8");
 const cooperatives = await readFile(resolve(root, "src/buurtcooperaties.html"), "utf8");
@@ -33,8 +35,12 @@ if (!html.includes('href="./deelautos.html"')) throw new Error("Link naar de dee
 if (html.includes('data-point="station"')) throw new Error("Kaartpunt Station moet verwijderd zijn.");
 if (!html.includes("Aanbieders deelauto’s")) throw new Error("Naam Aanbieders deelauto’s ontbreekt.");
 if (!html.includes("Deelmobiliteit<br />in Nijmegen")) throw new Error("Nieuwe hoofdtitel ontbreekt.");
-if (!html.includes('<a class="primary-button" href="./informatie.html">Meer informatie</a>')) throw new Error("De homepageknop verwijst niet naar Meer informatie.");
-if (!html.includes("Illustratief beeld — deze kaart is geen exacte of officiële weergave van de toekomstige situatie.")) throw new Error("De illustratieve kaartmelding ontbreekt op de homepage.");
+if (html.includes('class="primary-button"')) throw new Error("De dubbele knop Meer informatie staat nog op de homepage.");
+if (html.includes('class="info-shortcut"')) throw new Error("De onderste dubbele knop Meer informatie staat nog op de homepage.");
+if (!html.includes("Illustratief beeld: deze kaart is geen officiële weergave van de toekomstige en huidige situatie.")) throw new Error("De nieuwe illustratieve kaartmelding ontbreekt op de homepage.");
+if (html.includes("Verken de kaart")) throw new Error("De knop Verken de kaart staat nog op de homepage.");
+if (!html.includes('href="./advies.html"')) throw new Error("De Advies-knop ontbreekt op de homepage.");
+if (!advice.includes("Vier vragen voor vertrek.")) throw new Error("De inhoud van de Advies-pagina ontbreekt.");
 if (html.includes("Bekijk de kaartpunten")) throw new Error("De oude homepageknop is nog aanwezig.");
 if (!info.includes("Nu / Straks")) throw new Error("Nu / Straks-onderdeel ontbreekt op de informatiepagina.");
 if (!info.includes("data-comparison-range")) throw new Error("De interactieve Nu/Straks-schuifregelaar ontbreekt.");
