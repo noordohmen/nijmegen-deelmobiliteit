@@ -36,6 +36,8 @@ a { color:inherit; }
 .main-nav .nav-advice-link:hover,.main-nav .nav-advice-link[aria-current="page"] { background:white; color:var(--talis-blue); }
 .main-nav .nav-coop-link { padding:10px 16px; border:1px solid rgba(242,169,0,.7); border-radius:999px; }
 .home .main-nav a { box-shadow:0 10px 28px rgba(0,25,40,.16); }
+.home .main-nav .nav-section-link { padding:10px 18px; border:1px solid rgba(255,255,255,.55); background:rgba(255,255,255,.1); }
+.home .main-nav .nav-section-link:hover { color:var(--talis-blue); background:white; }
 .menu-toggle { display:none; }
 
 .map-home { position:relative; width:100%; height:100dvh; overflow:hidden; color:white; background:#19333a; }
@@ -201,6 +203,39 @@ footer p { margin:0; color:rgba(255,255,255,.62); font-size:.82rem; }
 .advice-actions { display:flex; gap:12px; flex-wrap:wrap; }
 .light-button,.outline-button { display:inline-block; padding:13px 20px; border-radius:999px; font-weight:800; text-decoration:none; }
 .outline-button { border:1px solid rgba(255,255,255,.62); color:white; }
+.advice-comparison { background:#f4f7f7; }
+.advice-table-wrap { margin-top:52px; overflow-x:auto; border-radius:28px; background:white; box-shadow:0 18px 55px rgba(0,40,60,.08); }
+.advice-table { width:100%; min-width:1120px; border-collapse:collapse; }
+.advice-table th,.advice-table td { padding:22px 20px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+.advice-table thead th { color:white; background:#102f3c; font-size:.82rem; letter-spacing:.04em; }
+.advice-table tbody th { width:210px; color:#163541; background:#edf5f5; font:700 1rem/1.35 Manrope,sans-serif; }
+.advice-table tbody td { min-width:175px; color:#526467; font-size:.92rem; }
+.advice-table tbody tr:last-child th,.advice-table tbody tr:last-child td { border-bottom:0; }
+.recommendation-badge { display:inline-block; margin-top:10px; padding:5px 9px; border-radius:999px; color:white; background:var(--talis-teal); font-size:.66rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
+.table-note { margin:18px 0 0; color:#69787b; font-size:.82rem; }
+.recommendation-section { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(380px,.92fr); gap:8vw; padding:clamp(85px,10vw,145px) 7vw; color:white; background:linear-gradient(130deg,#0b2530,#0a5364 62%,#007f8a); }
+.recommendation-copy h2 { max-width:790px; font-size:clamp(2.8rem,5.5vw,5.8rem); }
+.recommendation-copy>p:not(.eyebrow) { max-width:760px; color:rgba(255,255,255,.8); font-size:1.05rem; }
+.recommendation-copy .citation-row { margin-top:30px; }
+.recommendation-principles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-self:start; }
+.recommendation-principles article { min-height:250px; padding:28px; border:1px solid rgba(255,255,255,.2); border-radius:26px; background:rgba(255,255,255,.1); }
+.recommendation-principles span { color:#a4edf1; font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+.recommendation-principles h3 { margin-top:48px; font-size:1.4rem; }
+.recommendation-principles p { color:rgba(255,255,255,.72); font-size:.9rem; }
+.implementation-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:52px; }
+.implementation-grid article { min-height:430px; padding:32px; border:1px solid var(--line); border-radius:28px; background:white; box-shadow:0 16px 48px rgba(0,40,60,.06); }
+.implementation-grid article>span { display:inline-block; padding:7px 11px; border-radius:999px; color:#006d77; background:#dff5f5; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.implementation-grid h3 { margin:48px 0 22px; font-size:clamp(1.7rem,2.4vw,2.5rem); }
+.implementation-grid ul { display:grid; gap:14px; margin:0; padding-left:20px; color:#56676a; }
+.risk-section { padding:clamp(80px,10vw,140px) 7vw; background:#e4edef; }
+.risk-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:52px 0 30px; }
+.risk-grid article { min-height:210px; padding:28px; border-radius:24px; background:white; }
+.risk-grid h3 { font-size:1.35rem; }
+.risk-grid p { color:#5c6e71; }
+.advice-sources { background:#eef3f3; }
+.protected-sources { display:flex; align-items:center; justify-content:space-between; gap:32px; margin-top:30px; padding:26px 28px; border-radius:24px; color:white; background:#102f3c; }
+.protected-sources p { max-width:760px; margin:6px 0 0; color:rgba(255,255,255,.72); }
+.dark-button { flex:0 0 auto; display:inline-block; padding:13px 19px; border-radius:999px; color:#102f3c; background:white; font-weight:800; text-decoration:none; }
 
 /* Interactieve kaart met deelautolocaties */
 body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
@@ -446,6 +481,8 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .project-stakeholder-grid .stakeholder-card .source-citation { position:relative; right:auto; bottom:auto; left:auto; margin-top:14px; }
   .advice-hero { grid-template-columns:1fr; gap:48px; }
   .advice-grid { grid-template-columns:1fr; }
+  .recommendation-section { grid-template-columns:1fr; }
+  .implementation-grid,.risk-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .advice-next { align-items:flex-start; flex-direction:column; }
   .info-hero { gap:48px; }
   .info-hero figure img { height:390px; }
@@ -498,6 +535,13 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .advice-grid { margin-top:42px; }
   .advice-card { min-height:280px; padding:28px; }
   .advice-next { gap:28px; padding:72px 22px; }
+  .advice-table-wrap { margin-right:-22px; border-radius:22px 0 0 22px; }
+  .recommendation-section,.risk-section { padding:72px 22px; }
+  .recommendation-copy h2 { font-size:clamp(2.35rem,11vw,4rem); }
+  .recommendation-principles,.implementation-grid,.risk-grid { grid-template-columns:1fr; }
+  .recommendation-principles article,.implementation-grid article,.risk-grid article { min-height:auto; padding:24px; }
+  .recommendation-principles h3,.implementation-grid h3 { margin-top:34px; }
+  .protected-sources { align-items:flex-start; flex-direction:column; }
   .info-hero h1 { font-size:clamp(2.8rem,14vw,4.4rem); }
   .info-hero figure img { height:260px; }
   .info-section { padding:76px 22px; }
