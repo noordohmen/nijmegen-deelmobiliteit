@@ -3,6 +3,7 @@ import { DEFAULT_CMS_FIELDS } from "./cms-fields.js";
 
 const SESSION_KEY = "deelmobiliteit-admin-session-v1";
 const ALLOWED_EMAILS = new Set(["n.dohmen@student.han.nl", "fi.heijneman@student.han.nl"]);
+const HIDDEN_LEGACY_CONTENT_KEYS = new Set(["types_next_title", "types_next_body"]);
 const loginView = document.querySelector("[data-login-view]");
 const dashboard = document.querySelector("[data-dashboard]");
 const authForm = document.querySelector("[data-auth-form]");
@@ -120,7 +121,7 @@ async function loadContent() {
   const remoteByKey = new Map(remoteRows.map((row) => [row.key, row]));
   const defaults = DEFAULT_CMS_FIELDS.map((field) => remoteByKey.get(field.key) || { ...field, is_default: true });
   const defaultKeys = new Set(DEFAULT_CMS_FIELDS.map((field) => field.key));
-  const extraRemoteRows = remoteRows.filter((row) => !defaultKeys.has(row.key));
+  const extraRemoteRows = remoteRows.filter((row) => !defaultKeys.has(row.key) && !HIDDEN_LEGACY_CONTENT_KEYS.has(row.key));
   contentRows = [...defaults, ...extraRemoteRows].sort((a, b) => a.page.localeCompare(b.page, "nl") || (a.sort_order || 0) - (b.sort_order || 0));
   renderContent();
 }
