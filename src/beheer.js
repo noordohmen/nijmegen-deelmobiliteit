@@ -1,4 +1,5 @@
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./supabase-config.js";
+import { DEFAULT_CMS_FIELDS } from "./cms-fields.js";
 
 const SESSION_KEY = "deelmobiliteit-admin-session-v1";
 const ALLOWED_EMAILS = new Set(["n.dohmen@student.han.nl", "fi.heijneman@student.han.nl"]);
@@ -115,7 +116,12 @@ async function showDashboard() {
 }
 
 async function loadContent() {
-  contentRows = await api("/rest/v1/site_content?select=*&order=page.asc,sort_order.asc", {}, true);
+  const remoteRows = await api("/rest/v1/site_content?select=*&order=page.asc,sort_order.asc", {}, true);
+  const remoteByKey = new Map(remoteRows.map((row) => [row.key, row]));
+  const defaults = DEFAULT_CMS_FIELDS.map((field) => remoteByKey.get(field.key) || { ...field, is_default: true });
+  const defaultKeys = new Set(DEFAULT_CMS_FIELDS.map((field) => field.key));
+  const extraRemoteRows = remoteRows.filter((row) => !defaultKeys.has(row.key));
+  contentRows = [...defaults, ...extraRemoteRows].sort((a, b) => a.page.localeCompare(b.page, "nl") || (a.sort_order || 0) - (b.sort_order || 0));
   renderContent();
 }
 
@@ -195,10 +201,10 @@ async function saveContent(event) {
         value = input.value.trim();
       }
       if (value === row.value) continue;
-      await api(`/rest/v1/site_content?key=eq.${encodeURIComponent(row.key)}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify({ value, updated_at: new Date().toISOString(), updated_by: session.user.email }),
+      await api("/rest/v1/site_content?on_conflict=key", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({ key: row.key, page: row.page, label: row.label, value, content_type: row.content_type, sort_order: row.sort_order || 0, updated_at: new Date().toISOString(), updated_by: session.user.email }),
       }, true);
       row.value = value;
     }
