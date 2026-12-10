@@ -4,6 +4,11 @@ import { resolve } from "node:path";
 const root = process.cwd();
 const required = [
   "src/index.html",
+  "src/beheer.html",
+  "src/beheer.css",
+  "src/beheer.js",
+  "src/cms.js",
+  "src/supabase-config.js",
   "src/advies.html",
   "src/informatie.html",
   "src/deelautos.html",
@@ -23,6 +28,10 @@ for (const file of required) await access(resolve(root, file));
 const html = await readFile(resolve(root, "src/index.html"), "utf8");
 const info = await readFile(resolve(root, "src/informatie.html"), "utf8");
 const advice = await readFile(resolve(root, "src/advies.html"), "utf8");
+const admin = await readFile(resolve(root, "src/beheer.html"), "utf8");
+const adminScript = await readFile(resolve(root, "src/beheer.js"), "utf8");
+const cmsScript = await readFile(resolve(root, "src/cms.js"), "utf8");
+const supabaseConfig = await readFile(resolve(root, "src/supabase-config.js"), "utf8");
 const carMap = await readFile(resolve(root, "src/deelautos.html"), "utf8");
 const providers = await readFile(resolve(root, "src/aanbieders.html"), "utf8");
 const cooperatives = await readFile(resolve(root, "src/buurtcooperaties.html"), "utf8");
@@ -37,11 +46,15 @@ if (!html.includes("Aanbieders deelauto’s")) throw new Error("Naam Aanbieders 
 if (!html.includes("Deelmobiliteit<br />in Nijmegen")) throw new Error("Nieuwe hoofdtitel ontbreekt.");
 if (!html.includes('<a class="primary-button" href="./informatie.html">Meer informatie</a>')) throw new Error("De rode knop Meer informatie ontbreekt onder de hoofdtekst.");
 if (html.includes('class="info-shortcut"')) throw new Error("De onderste dubbele knop Meer informatie staat nog op de homepage.");
-if (!html.includes("Illustratief beeld: Deze kaart is geen officiële</span><span>weergave van de toekomstige en huidige situatie.")) throw new Error("De nieuwe illustratieve kaartmelding ontbreekt op de homepage.");
+if (!html.includes("Illustratief beeld: Deze kaart is geen officiële") || !html.includes("weergave van de toekomstige en huidige situatie.")) throw new Error("De nieuwe illustratieve kaartmelding ontbreekt op de homepage.");
 if (html.includes('class="project-name"')) throw new Error("De projectnaam linksboven staat nog op de homepage.");
 if (html.includes("Verken de kaart")) throw new Error("De knop Verken de kaart staat nog op de homepage.");
 if (!html.includes('href="./advies.html"')) throw new Error("De Advies-knop ontbreekt op de homepage.");
 if (!advice.includes("Vier vragen voor vertrek.")) throw new Error("De inhoud van de Advies-pagina ontbreekt.");
+if (!admin.includes("Beveiligd beheer") || !admin.includes("noindex, nofollow")) throw new Error("De beveiligde beheerpagina ontbreekt.");
+if (!adminScript.includes("ALLOWED_EMAILS") || !adminScript.includes("site-assets")) throw new Error("De beheerfuncties voor toegang en bestanden ontbreken.");
+if (!cmsScript.includes("De vaste HTML-inhoud blijft zichtbaar")) throw new Error("De terugval voor een gepauzeerd Supabase-project ontbreekt.");
+if (!supabaseConfig.includes("sb_publishable_") || supabaseConfig.includes("sb_secret_")) throw new Error("De Supabase-configuratie bevat geen veilige publishable key of bevat een geheime key.");
 if (html.includes("Bekijk de kaartpunten")) throw new Error("De oude homepageknop is nog aanwezig.");
 if (!info.includes("Nu / Straks")) throw new Error("Nu / Straks-onderdeel ontbreekt op de informatiepagina.");
 if (!info.includes("data-comparison-range")) throw new Error("De interactieve Nu/Straks-schuifregelaar ontbreekt.");
