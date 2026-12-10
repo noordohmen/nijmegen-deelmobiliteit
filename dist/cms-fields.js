@@ -48,4 +48,58 @@ export const DEFAULT_CMS_FIELDS = [
   field("project_stakeholder_area", "Het project · Stakeholders", "Buurt en ontwikkelingen", "Huidige huurders, bewonersorganisaties, omwonenden en ontwikkelingen zoals Metterswane zijn belangrijk voor draagvlak en samenwerking.", "textarea", 320),
   field("project_next_title", "Het project", "Titel vervolg", "Welke vormen van deelmobiliteit zijn mogelijk?", "textarea", 330),
   field("project_next_body", "Het project", "Tekst vervolg", "Bekijk hoe commerciële deelauto’s, buurtcoöperaties en andere deelvormen werken en wat hun belangrijkste voor- en nadelen zijn.", "textarea", 340),
+  field("types_hero_title", "Vormen van deelmobiliteit", "Hoofdtitel", "Delen kan op verschillende manieren.", "textarea", 400),
+  field("types_hero_intro", "Vormen van deelmobiliteit", "Introductie", "Niet iedere deelauto werkt hetzelfde. Het verschil zit vooral in wie het voertuig bezit, wie het beheert, wie het mag gebruiken en hoe de kosten worden verdeeld.", "textarea", 410),
+  field("types_intro_title", "Vormen · Onderscheid", "Titel", "Drie hoofdvormen van autodelen.", "textarea", 420),
+  field("types_intro_lead", "Vormen · Onderscheid", "Eerste alinea", "Deelmobiliteit Nederland onderscheidt openbare deelauto’s, groepsauto’s en het delen van een privéauto. Deze vormen kunnen naast elkaar bestaan en verschillende ritten of gebruikers bedienen.", "textarea", 430),
+  field("types_intro_body", "Vormen · Onderscheid", "Tweede alinea", "Voor de Van Schaeck Mathonsingel is dit onderscheid belangrijk. Een openbaar voertuig kan door de hele wijk worden gebruikt, een groepsauto vraagt om een vaste groep deelnemers en bij onderling autodelen bepaalt een particuliere eigenaar wanneer de auto beschikbaar is.", "textarea", 440),
+  field("types_public_title", "Vormen · Openbare deelauto", "Titel", "Een professioneel beheerde auto voor alle gebruikers.", "textarea", 450),
+  field("types_public_intro", "Vormen · Openbare deelauto", "Werking", "Een aanbieder plaatst en beheert de auto. Gebruikers maken een account aan, reserveren via een app en betalen voor het gebruik. De auto staat op een vaste plek of wordt binnen een aangegeven zone teruggebracht.", "textarea", 460),
+  ...[
+    "De aanbieder regelt reservering, verzekering, onderhoud, schoonmaak en pechhulp.",
+    "Openbaar gebruik door bewoners én de omgeving vergroot de potentiële vraag.",
+    "Het aantal auto’s kan op basis van werkelijk gebruik worden uitgebreid."
+  ].map((value, index) => field(`types_public_pro_${index + 1}`, "Vormen · Openbare deelauto", `Voordeel ${index + 1}`, value, "textarea", 470 + index)),
+  ...[
+    "Bewoners hebben geen voorrang; een auto kan op het gewenste moment bezet zijn.",
+    "De prijs kan voor sociale huurders een belangrijke drempel zijn.",
+    "Een harde beschikbaarheidsgarantie kost geld; zonder garantie kan een aanbieder een slecht gebruikte auto verplaatsen."
+  ].map((value, index) => field(`types_public_con_${index + 1}`, "Vormen · Openbare deelauto", `Aandachtspunt ${index + 1}`, value, "textarea", 480 + index)),
+  field("types_group_title", "Vormen · Groepsauto", "Titel", "Een vaste groep deelt één of meer auto’s.", "textarea", 490),
+  field("types_group_intro", "Vormen · Groepsauto", "Werking", "Bewoners vormen samen een groep en delen één of meer voertuigen. De groep kan zelf eigenaar zijn of ondersteuning krijgen van een organisatie die de auto, app, verzekering en het onderhoud regelt.", "textarea", 500),
+  ...[
+    "De deelnemers kennen elkaar en kunnen samen afspraken maken over gebruik en voertuigkeuze.",
+    "Betrokkenheid bij de auto kan zorgvuldig gebruik en draagvlak stimuleren.",
+    "De oplossing kan aansluiten bij de buurt en later met nieuwe deelnemers meegroeien."
+  ].map((value, index) => field(`types_group_pro_${index + 1}`, "Vormen · Groepsauto", `Voordeel ${index + 1}`, value, "textarea", 510 + index)),
+  ...[
+    "Er is vooraf een voldoende grote en actieve groep deelnemers nodig.",
+    "Bestuur, afspraken, beheer en het oplossen van problemen moeten duidelijk worden georganiseerd.",
+    "Ook een groepsauto heeft vaste kosten en kan in de opstartfase financiële ondersteuning nodig hebben."
+  ].map((value, index) => field(`types_group_con_${index + 1}`, "Vormen · Groepsauto", `Aandachtspunt ${index + 1}`, value, "textarea", 520 + index)),
+  field("types_peer_title", "Vormen · Onderling autodelen", "Titel", "Een privéauto wordt beschikbaar voor anderen.", "textarea", 530),
+  field("types_peer_intro", "Vormen · Onderling autodelen", "Werking", "Een bewoner of buurtgenoot deelt een eigen auto met anderen. Dat kan binnen een bekende kring of via een platform dat boeking, betaling en verzekering ondersteunt. De eigenaar bepaalt wanneer de auto beschikbaar is.", "textarea", 540),
+  ...[
+    "Er wordt gebruikgemaakt van auto’s die al in de buurt aanwezig zijn.",
+    "Talis hoeft zelf geen wagenpark aan te schaffen of te beheren.",
+    "Verschillende voertuigen, zoals een kleine auto of busje, kunnen beschikbaar zijn."
+  ].map((value, index) => field(`types_peer_pro_${index + 1}`, "Vormen · Onderling autodelen", `Voordeel ${index + 1}`, value, "textarea", 550 + index)),
+  ...[
+    "Beschikbaarheid, prijs en voertuigkwaliteit verschillen per eigenaar.",
+    "Het aanbod is moeilijker vooraf te garanderen of als vast onderdeel van een mobiliteitsplan op te nemen.",
+    "Vertrouwen, duidelijke afspraken en passende verzekering zijn noodzakelijk."
+  ].map((value, index) => field(`types_peer_con_${index + 1}`, "Vormen · Onderling autodelen", `Aandachtspunt ${index + 1}`, value, "textarea", 560 + index)),
+  field("types_other_title", "Vormen · Andere mobiliteit", "Titel", "Andere vormen vullen de deelauto aan.", "textarea", 570),
+  field("types_other_intro", "Vormen · Andere mobiliteit", "Introductie", "Een deelauto is vooral logisch voor incidentele ritten waarvoor lopen, fiets of openbaar vervoer niet volstaan. Voor andere ritten kunnen lichtere en vaak goedkopere vormen beter passen.", "textarea", 580),
+  field("types_bike_body", "Vormen · Andere mobiliteit", "Deelfiets of e-bike", "Geschikt voor de eerste of laatste kilometers, een bezoek in de stad of een rit vanaf het station.", "textarea", 590),
+  field("types_cargo_body", "Vormen · Andere mobiliteit", "Deelbakfiets", "Handig voor boodschappen, bagage of het vervoeren van kinderen zonder daarvoor een auto te gebruiken.", "textarea", 600),
+  field("types_scooter_body", "Vormen · Andere mobiliteit", "Deelscooter", "Kan een korte of middellange stadsrit aanvullen, afhankelijk van lokaal aanbod, regels en betaalbaarheid.", "textarea", 610),
+  field("types_transit_body", "Vormen · Andere mobiliteit", "Mobiliteitspas of OV-tegoed", "Een tegoed of pas kan bewoners helpen om trein, bus en andere vormen te combineren zonder eigen auto.", "textarea", 620),
+  field("types_conditions_title", "Vormen · Randvoorwaarden", "Titel", "Een voertuig alleen is nog geen werkende oplossing.", "textarea", 630),
+  field("types_condition_1", "Vormen · Randvoorwaarden", "Zichtbare locatie", "Zichtbare locatie. Een voertuig op straat en dicht bij de gebruikers wordt eerder gezien en gebruikt dan een voertuig in een afgesloten garage.", "textarea", 640),
+  field("types_condition_2", "Vormen · Randvoorwaarden", "Betaalbaarheid", "Betaalbaarheid. Tarieven, abonnementen en mogelijke tegoeden moeten passen bij bewoners met een beperkt budget.", "textarea", 650),
+  field("types_condition_3", "Vormen · Randvoorwaarden", "Heldere uitleg", "Heldere uitleg. Bewoners moeten weten hoe registratie, reservering, betaling, schade en terugbrengen werken.", "textarea", 660),
+  field("types_condition_4", "Vormen · Randvoorwaarden", "Groeimogelijkheid", "Groeimogelijkheid. Starten met een realistisch aantal en op basis van gebruik uitbreiden voorkomt leegstand én structureel misgrijpen.", "textarea", 670),
+  field("types_next_title", "Vormen van deelmobiliteit", "Titel vervolg", "Ons onderzoek en de resultaten.", "textarea", 680),
+  field("types_next_body", "Vormen van deelmobiliteit", "Tekst vervolg", "Bekijk in het volgende hoofdstuk hoe het onderzoek is uitgevoerd, welke partijen zijn gesproken en welke patronen uit de interviews en bewonersraadpleging naar voren komen.", "textarea", 690),
 ];
