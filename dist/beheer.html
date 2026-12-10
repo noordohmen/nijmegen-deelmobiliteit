@@ -6,8 +6,8 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#063552" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./beheer.css?v=20261210-1" />
-    <script type="module" src="./beheer.js?v=20261210-1"></script>
+    <link rel="stylesheet" href="./beheer.css?v=20261210-2" />
+    <script type="module" src="./beheer.js?v=20261210-2"></script>
     <title>Beheer | Deelmobiliteit Nijmegen</title>
   </head>
   <body>
@@ -44,6 +44,12 @@
 
         <div class="notice"><strong>Automatische terugval</strong><span>Als Supabase pauzeert, blijft de vaste versie van de website zichtbaar.</span></div>
 
+        <section class="admin-guide" aria-labelledby="guide-title">
+          <div><p class="admin-eyebrow">Zo werkt het</p><h2 id="guide-title">Zelf inhoud aanpassen</h2></div>
+          <ol><li>Kies hieronder het onderdeel dat je wilt aanpassen.</li><li>Wijzig de tekst of kies bij een afbeelding een nieuw bestand.</li><li>Klik bovenaan het blok op <strong>Alle wijzigingen opslaan</strong>.</li><li>Open daarna de website opnieuw. De nieuwe inhoud staat meestal direct online.</li></ol>
+          <p>De vaste onderdelen en vormgeving van een pagina blijven staan. Voor een volledig nieuw hoofdstuk of een nieuw paginablok is eerst een uitbreiding van de website nodig.</p>
+        </section>
+
         <form class="content-editor" data-content-form>
           <div class="editor-heading"><div><p class="admin-eyebrow">Teksten en afbeeldingen</p><h2>Inhoud aanpassen</h2></div><button class="primary-admin-button" type="submit">Alle wijzigingen opslaan</button></div>
           <p class="form-message" data-content-message aria-live="polite"></p>
@@ -52,7 +58,7 @@
 
         <section class="file-manager">
           <div class="editor-heading"><div><p class="admin-eyebrow">Documenten</p><h2>Bestanden en transcripties</h2></div></div>
-          <p>Upload bijvoorbeeld een pdf, Word-bestand, afbeelding of transcriptie. Een bestand is openbaar zodra de link op de website wordt gedeeld.</p>
+          <p>Upload hier alleen bestanden die openbaar mogen zijn, zoals een openbare pdf of afbeelding. Volledige transcripties komen later in de aparte beveiligde bronnenomgeving en horen niet in deze openbare bestandsmap.</p>
           <form class="upload-row" data-file-form>
             <label class="file-picker"><span>Kies bestand</span><input type="file" name="file" required /></label>
             <button class="primary-admin-button" type="submit">Bestand uploaden</button>
