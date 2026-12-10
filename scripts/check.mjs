@@ -37,7 +37,7 @@ if (!html.includes("Aanbieders deelauto’s")) throw new Error("Naam Aanbieders 
 if (!html.includes("Deelmobiliteit<br />in Nijmegen")) throw new Error("Nieuwe hoofdtitel ontbreekt.");
 if (!html.includes('<a class="primary-button" href="./informatie.html">Meer informatie</a>')) throw new Error("De rode knop Meer informatie ontbreekt onder de hoofdtekst.");
 if (html.includes('class="info-shortcut"')) throw new Error("De onderste dubbele knop Meer informatie staat nog op de homepage.");
-if (!html.includes("Illustratief beeld: Deze kaart is geen officiële weergave van de toekomstige en huidige situatie.")) throw new Error("De nieuwe illustratieve kaartmelding ontbreekt op de homepage.");
+if (!html.includes("Illustratief beeld: Deze kaart is geen officiële</span><span>weergave van de toekomstige en huidige situatie.")) throw new Error("De nieuwe illustratieve kaartmelding ontbreekt op de homepage.");
 if (html.includes('class="project-name"')) throw new Error("De projectnaam linksboven staat nog op de homepage.");
 if (html.includes("Verken de kaart")) throw new Error("De knop Verken de kaart staat nog op de homepage.");
 if (!html.includes('href="./advies.html"')) throw new Error("De Advies-knop ontbreekt op de homepage.");
