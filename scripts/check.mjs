@@ -11,6 +11,7 @@ const required = [
   "src/supabase-config.js",
   "src/advies.html",
   "src/informatie.html",
+  "src/vormen.html",
   "src/deelautos.html",
   "src/deelautos.js",
   "src/aanbieders.html",
@@ -27,6 +28,7 @@ for (const file of required) await access(resolve(root, file));
 
 const html = await readFile(resolve(root, "src/index.html"), "utf8");
 const info = await readFile(resolve(root, "src/informatie.html"), "utf8");
+const types = await readFile(resolve(root, "src/vormen.html"), "utf8");
 const advice = await readFile(resolve(root, "src/advies.html"), "utf8");
 const admin = await readFile(resolve(root, "src/beheer.html"), "utf8");
 const adminScript = await readFile(resolve(root, "src/beheer.js"), "utf8");
@@ -57,6 +59,7 @@ if (!cmsScript.includes("De vaste HTML-inhoud blijft zichtbaar")) throw new Erro
 if (!supabaseConfig.includes("sb_publishable_") || supabaseConfig.includes("sb_secret_")) throw new Error("De Supabase-configuratie bevat geen veilige publishable key of bevat een geheime key.");
 if (html.includes("Bekijk de kaartpunten")) throw new Error("De oude homepageknop is nog aanwezig.");
 if (!info.includes("Nu / Straks")) throw new Error("Nu / Straks-onderdeel ontbreekt op de informatiepagina.");
+if (!types.includes("Drie hoofdvormen van autodelen") || !types.includes("Onderling autodelen")) throw new Error("De inhoud van de pagina Vormen van deelmobiliteit ontbreekt.");
 if (!info.includes("data-comparison-range")) throw new Error("De interactieve Nu/Straks-schuifregelaar ontbreekt.");
 if (!info.includes("talis-maquette-straks.png")) throw new Error("Het maquettebeeld ontbreekt in de Nu/Straks-vergelijking.");
 if (!styles.includes("--comparison-position")) throw new Error("De visuele Nu/Straks-schuifregelaar ontbreekt.");
