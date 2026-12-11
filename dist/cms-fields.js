@@ -142,4 +142,43 @@ export const DEFAULT_CMS_FIELDS = [
   field("advice_risks_title", "Advies · Risico’s", "Titel", "Maak onzekerheden onderdeel van de afspraken.", "textarea", 1090),
   field("advice_conclusion_title", "Advies · Conclusie", "Titel", "Een voorkeursrichting, nog geen definitieve aanbesteding.", "textarea", 1100),
   field("advice_conclusion_body", "Advies · Conclusie", "Toelichting", "Een openbare, professioneel beheerde en schaalbare gebiedsoplossing sluit op dit moment het beste aan bij de onderzoeksinzichten. Het definitieve aantal voertuigen, de aanbieder, tarieven en eventuele financiële bijdrage kunnen pas na de enquête en een uitgewerkte businesscase worden besloten.", "textarea", 1110),
+  field("advice_summary_label", "Advies · Samenvatting", "Bovenlabel", "Voorlopige voorkeursrichting", "text", 1120),
+  field("advice_summary_title", "Advies · Samenvatting", "Kernadvies", "Een gebiedsgerichte pilot, niet direct een vast aantal van 18 deelauto’s.", "textarea", 1130),
+  field("advice_summary_body", "Advies · Samenvatting", "Toelichting", "Laat een aanbieder het wagenpark en dagelijks beheer verzorgen. Maak uitbreiding afhankelijk van werkelijk gebruik, betaalbaarheid en beschikbaarheid.", "textarea", 1140),
+  ...[
+    ["solution", "Oplossing"],
+    ["costs", "Kosten voor Talis"],
+    ["availability", "Beschikbaarheid"],
+    ["management", "Beheer"],
+    ["support", "Draagvlak"],
+    ["feasibility", "Haalbaarheid"]
+  ].map(([key, value], index) => field(`advice_table_heading_${key}`, "Advies · Vergelijking", `Kolom ${index + 1}`, value, "text", 1150 + index)),
+  ...[
+    { key: "public", page: "Advies · Vergelijking · Openbare deelauto", values: ["Openbare deelauto via aanbieder", "Laag tot middel; mogelijk opstart- of garantiebijdrage", "Open voor bewoners en omgeving; geen exclusieve garantie", "Aanbieder regelt reservering, verzekering, onderhoud en schade", "Kansrijk bij een betaalbaar tarief, zichtbare plek en goede introductie", "Hoog als kleinschalige, schaalbare pilot"] },
+    { key: "group", page: "Advies · Vergelijking · Groepsauto", values: ["Groepsauto of buurtcoöperatie", "Middel; vaste kosten moeten door deelnemers of ondersteuning worden gedekt", "Voor de vaste groep, afhankelijk van onderlinge reserveringen", "Groep zelf of een ondersteunende organisatie", "Vraagt een actieve kerngroep en heldere afspraken", "Middel; kansrijk als bewoners dit zelf willen dragen"] },
+    { key: "peer", page: "Advies · Vergelijking · Onderling delen", values: ["Onderling autodelen via platform", "Laag; Talis hoeft geen wagenpark te financieren", "Wisselend per eigenaar, moment en voertuig", "Eigenaar en platform", "Laagdrempelig als aanvulling, maar vertrouwen is belangrijk", "Middel als aanvulling, laag als enige oplossing"] },
+    { key: "own", page: "Advies · Vergelijking · Eigen wagenpark", values: ["Eigen wagenpark van Talis", "Hoog; aanschaf, verzekering, onderhoud en bezettingsrisico", "Gericht op bewoners, mits voldoende voertuigen beschikbaar zijn", "Veel verantwoordelijkheid bij Talis of een ingehuurde beheerder", "Onzeker zolang vraag en betaalbereidheid niet zijn vastgesteld", "Laag; past minder goed bij de kernrol van Talis"] }
+  ].flatMap((row, rowIndex) => ["name", "costs", "availability", "management", "support", "feasibility"].map((part, partIndex) => field(`advice_${row.key}_${part}`, row.page, ["Naam", "Kosten", "Beschikbaarheid", "Beheer", "Draagvlak", "Haalbaarheid"][partIndex], row.values[partIndex], "textarea", 1170 + rowIndex * 10 + partIndex))),
+  field("advice_table_note", "Advies · Vergelijking", "Toelichting onder tabel", "De termen laag, middel en hoog zijn relatieve beoordelingen en geen prijsopgave. De uiteindelijke aanbieder wordt niet op deze pagina gekozen.", "textarea", 1210),
+  ...[
+    { key: "public", page: "Advies · Principe openbaar", values: ["Openbaar", "Bewoners én omgeving", "Een bredere gebruikersgroep kan het gebruik en daarmee de exploitatie ondersteunen."] },
+    { key: "professional", page: "Advies · Principe professioneel", values: ["Professioneel", "Beheer bij de aanbieder", "Leg reservering, onderhoud, verzekering, pechhulp en schadeafhandeling contractueel vast."] },
+    { key: "flexible", page: "Advies · Principe flexibel", values: ["Flexibel", "Start klein en schaal", "Maak uitbreiding, aanpassing of afbouw mogelijk op basis van gemeten gebruik."] },
+    { key: "complete", page: "Advies · Principe compleet", values: ["Compleet", "Meer dan deelauto’s", "Combineer de auto met goede fietsvoorzieningen, openbaar vervoer, een deelbakfiets en eventueel mobiliteitstegoed."] }
+  ].flatMap((item, itemIndex) => ["label", "title", "body"].map((part, partIndex) => field(`advice_principle_${item.key}_${part}`, item.page, ["Bovenlabel", "Titel", "Toelichting"][partIndex], item.values[partIndex], part === "label" ? "text" : "textarea", 1220 + itemIndex * 10 + partIndex))),
+  ...[
+    { key: "prepare", page: "Advies · Stap voorbereiden", values: ["Voorbereiden", "Maak de vraag aantoonbaar", "Rond de enquête af en splits relevante uitkomsten naar reisgedrag, budget en gebruiksintentie.", "Werk de definitieve parkeeropgave en woningmix uit.", "Vraag meerdere aanbieders om een schaalbare businesscase en scenario’s."] },
+    { key: "agree", page: "Advies · Stap afspreken", values: ["Afspreken", "Leg de pilot vooraf vast", "Kies zichtbare en toegankelijke standplaatsen dicht bij de bewoners.", "Maak met gemeente en aanbieder afspraken over vergunningen, laden, kosten en risicoverdeling.", "Regel één herkenbaar aanspreekpunt en duidelijke bewonerscommunicatie."] },
+    { key: "learn", page: "Advies · Stap leren", values: ["Leren", "Meet en stuur bij", "Volg ritten, bezettingsgraad, misgrijpen, kosten, storingen en tevredenheid.", "Evalueer na zes en twaalf maanden met bewoners, aanbieder en gemeente.", "Breid uit, pas aan of bouw af wanneer de gegevens daar aanleiding toe geven."] }
+  ].flatMap((item, itemIndex) => ["label", "title", "1", "2", "3"].map((part, partIndex) => field(`advice_phase_${item.key}_${part}`, item.page, ["Bovenlabel", "Titel", "Actie 1", "Actie 2", "Actie 3"][partIndex], item.values[partIndex], part === "label" ? "text" : "textarea", 1260 + itemIndex * 10 + partIndex))),
+  ...[
+    { key: "usage", page: "Advies · Risico gebruik", values: ["Te weinig gebruik", "Beperk vaste garanties, start gefaseerd en spreek af hoe voertuigen kunnen worden verplaatst of afgeschaald."] },
+    { key: "availability", page: "Advies · Risico beschikbaarheid", values: ["Geen auto beschikbaar", "Monitor misgrijpen en piekmomenten. Leg vast wanneer extra capaciteit nodig is en hoe snel die kan worden toegevoegd."] },
+    { key: "costs", page: "Advies · Risico kosten", values: ["Te hoge kosten voor bewoners", "Vergelijk totale ritkosten, vermijd onduidelijke abonnementen en onderzoek een tijdelijk proef- of mobiliteitstegoed."] },
+    { key: "management", page: "Advies · Risico beheer", values: ["Onduidelijk beheer", "Wijs verantwoordelijkheden voor onderhoud, schoonmaak, schade, klachten en communicatie vooraf toe."] },
+    { key: "support", page: "Advies · Risico draagvlak", values: ["Onvoldoende draagvlak", "Informeer bewoners vóór verhuur eerlijk over parkeren en bied uitleg, proefritten en persoonlijke ondersteuning."] },
+    { key: "parking", page: "Advies · Risico parkeren", values: ["Parkeerreductie zonder bewijs", "Behandel deelmobiliteit niet als automatische vervanging van parkeerplaatsen; onderbouw de uiteindelijke reductie met beleid, vraag en exploitatie."] }
+  ].flatMap((item, itemIndex) => ["title", "body"].map((part, partIndex) => field(`advice_risk_${item.key}_${part}`, item.page, part === "title" ? "Titel" : "Beheersmaatregel", item.values[partIndex], "textarea", 1300 + itemIndex * 10 + partIndex))),
+  field("advice_sources_private_title", "Advies · Bronnen", "Titel beveiligde bijlagen", "Volledige bijlagen zijn niet openbaar", "textarea", 1360),
+  field("advice_sources_private_body", "Advies · Bronnen", "Toelichting beveiligde bijlagen", "De transcripten en interne onderzoeksdocumenten bevatten persoonsgegevens en worden later alleen in een aparte beveiligde bronnenomgeving beschikbaar gesteld.", "textarea", 1370),
 ];
