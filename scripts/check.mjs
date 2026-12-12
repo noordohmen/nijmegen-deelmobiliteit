@@ -10,6 +10,7 @@ const required = [
   "src/bronnen.html",
   "src/bronnen.css",
   "src/bronnen.js",
+  "src/docx-viewer.js",
   "src/cms.js",
   "src/cms-auto.js",
   "src/supabase-config.js",
@@ -40,6 +41,7 @@ const admin = await readFile(resolve(root, "src/beheer.html"), "utf8");
 const adminScript = await readFile(resolve(root, "src/beheer.js"), "utf8");
 const sourcesPage = await readFile(resolve(root, "src/bronnen.html"), "utf8");
 const sourcesScript = await readFile(resolve(root, "src/bronnen.js"), "utf8");
+const docxViewerScript = await readFile(resolve(root, "src/docx-viewer.js"), "utf8");
 const cmsScript = await readFile(resolve(root, "src/cms.js"), "utf8");
 const cmsAutoScript = await readFile(resolve(root, "src/cms-auto.js"), "utf8");
 const supabaseConfig = await readFile(resolve(root, "src/supabase-config.js"), "utf8");
@@ -71,6 +73,7 @@ if (!adminScript.includes("ALLOWED_EMAILS") || !adminScript.includes("site-asset
 if (!sourcesPage.includes("noindex, nofollow, noarchive") || !sourcesPage.includes("Volledige transcripten")) throw new Error("De afgeschermde bronnenpagina ontbreekt.");
 if (!sourcesPage.includes('data-cms-key="sources_login_title"') || !sourcesPage.includes("./cms.js")) throw new Error("De teksten van de bronnenpagina zijn niet aan Beheer gekoppeld.");
 if (!sourcesScript.includes('const BUCKET = "transcripten"') || !sourcesScript.includes("expiresIn: 120")) throw new Error("De beveiligde transcriptlinks ontbreken.");
+if (!sourcesPage.includes("data-transcript-modal") || !sourcesScript.includes("renderDocx") || !docxViewerScript.includes('word/document.xml')) throw new Error("De ingebouwde transcriptlezer ontbreekt.");
 if (!sourcesScript.includes("n.dohmen@student.han.nl") || !sourcesScript.includes("fi.heijneman@student.han.nl")) throw new Error("De toegestane projectleden ontbreken.");
 if (!advice.includes('href="./bronnen.html"')) throw new Error("De Advies-pagina verwijst niet naar de beveiligde transcripten.");
 if (!cmsScript.includes("De vaste HTML-inhoud blijft zichtbaar")) throw new Error("De terugval voor een gepauzeerd Supabase-project ontbreekt.");

@@ -6,9 +6,9 @@
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="theme-color" content="#063552" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./bronnen.css?v=20261211-1" />
+    <link rel="stylesheet" href="./bronnen.css?v=20261212-2" />
     <script type="module" src="./cms.js?v=20261212-1"></script>
-    <script type="module" src="./bronnen.js?v=20261211-1"></script>
+    <script type="module" src="./bronnen.js?v=20261212-2"></script>
     <title>Beveiligde bronnen | Deelmobiliteit Nijmegen</title>
   </head>
   <body>
@@ -45,5 +45,24 @@
         <div class="transcript-grid" data-transcript-list></div>
       </section>
     </main>
+
+    <div class="transcript-modal" data-transcript-modal hidden>
+      <button class="transcript-backdrop" type="button" aria-label="Document sluiten" data-transcript-close></button>
+      <section class="transcript-reader" role="dialog" aria-modal="true" aria-labelledby="transcript-reader-title">
+        <header class="transcript-reader-header">
+          <div>
+            <p class="eyebrow dark">Beveiligde documentlezer</p>
+            <h2 id="transcript-reader-title" data-transcript-modal-title></h2>
+            <p data-transcript-modal-meta></p>
+          </div>
+          <button class="reader-close" type="button" data-transcript-close>Sluiten</button>
+        </header>
+        <div class="transcript-reader-scroll">
+          <div class="reader-loading" data-transcript-loading><span></span><strong>Transcript wordt geladen…</strong></div>
+          <p class="reader-error" data-transcript-error hidden></p>
+          <article class="transcript-document" data-transcript-document hidden></article>
+        </div>
+      </section>
+    </div>
   </body>
 </html>

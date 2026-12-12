@@ -1,4 +1,5 @@
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./supabase-config.js";
+import { renderDocx } from "./docx-viewer.js";
 
 const SESSION_KEY = "deelmobiliteit-admin-session-v1";
 const BUCKET = "transcripten";
@@ -27,8 +28,15 @@ const authMessage = document.querySelector("[data-auth-message]");
 const signOutButton = document.querySelector("[data-sign-out]");
 const transcriptList = document.querySelector("[data-transcript-list]");
 const archiveStatus = document.querySelector("[data-archive-status]");
+const transcriptModal = document.querySelector("[data-transcript-modal]");
+const transcriptModalTitle = document.querySelector("[data-transcript-modal-title]");
+const transcriptModalMeta = document.querySelector("[data-transcript-modal-meta]");
+const transcriptDocument = document.querySelector("[data-transcript-document]");
+const transcriptLoading = document.querySelector("[data-transcript-loading]");
+const transcriptError = document.querySelector("[data-transcript-error]");
 let authMode = "login";
 let session = readSession();
+let lastFocusedElement = null;
 
 function readSession() {
   try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { return null; }
@@ -145,8 +153,9 @@ async function showArchive() {
 
 async function openTranscript(transcript, button) {
   button.disabled = true;
-  button.textContent = "Beveiligde link maken…";
+  button.textContent = "Document openen…";
   setMessage(archiveStatus, "");
+  openTranscriptModal(transcript, button);
   try {
     const path = encodeURIComponent(transcript.path).replace(/%2F/g, "/");
     const result = await api(`/storage/v1/object/sign/${BUCKET}/${path}`, {
@@ -157,15 +166,53 @@ async function openTranscript(transcript, button) {
     const signedPath = result?.signedURL || result?.signedUrl;
     if (!signedPath) throw new Error("De beveiligde link kon niet worden gemaakt.");
     const url = signedPath.startsWith("http") ? signedPath : `${SUPABASE_URL}/storage/v1${signedPath}`;
-    window.open(url, "_blank", "noopener");
-    setMessage(archiveStatus, "Het transcript is geopend. De beveiligde link verloopt over twee minuten.");
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Het transcript kon niet worden opgehaald.");
+    await renderDocx(await response.arrayBuffer(), transcriptDocument);
+    transcriptLoading.hidden = true;
+    transcriptDocument.hidden = false;
+    setMessage(archiveStatus, "Het transcript is geopend in de beveiligde documentlezer.");
   } catch (error) {
-    setMessage(archiveStatus, error.message === "Object not found" ? "Dit transcript is nog niet geüpload." : error.message, true);
+    const message = error.message === "Object not found" ? "Dit transcript is nog niet geüpload." : error.message;
+    transcriptLoading.hidden = true;
+    transcriptError.hidden = false;
+    transcriptError.textContent = message;
+    setMessage(archiveStatus, message, true);
   } finally {
     button.disabled = false;
     button.textContent = cmsText("sources_transcript_open", "Open transcript");
   }
 }
+
+function openTranscriptModal(transcript, trigger) {
+  lastFocusedElement = trigger;
+  transcriptModalTitle.textContent = transcript.title;
+  transcriptModalMeta.textContent = `${transcript.type} · ${transcript.meta}`;
+  transcriptDocument.replaceChildren();
+  transcriptDocument.hidden = true;
+  transcriptError.hidden = true;
+  transcriptError.textContent = "";
+  transcriptLoading.hidden = false;
+  transcriptModal.hidden = false;
+  document.body.classList.add("has-open-transcript");
+  transcriptModal.querySelector("[data-transcript-close]").focus();
+}
+
+function closeTranscriptModal() {
+  transcriptModal.hidden = true;
+  document.body.classList.remove("has-open-transcript");
+  transcriptDocument.replaceChildren();
+  lastFocusedElement?.focus();
+  lastFocusedElement = null;
+}
+
+for (const closeButton of document.querySelectorAll("[data-transcript-close]")) {
+  closeButton.addEventListener("click", closeTranscriptModal);
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !transcriptModal.hidden) closeTranscriptModal();
+});
 
 authToggle.addEventListener("click", () => setAuthMode(authMode === "login" ? "register" : "login"));
 authForm.addEventListener("submit", async (event) => {
