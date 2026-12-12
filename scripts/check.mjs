@@ -112,8 +112,13 @@ for (const cooperative of ["DEEL Nijmegen-West", "OnzeAuto Nijmegen", "ZoOost"])
   if (!cooperatives.includes(cooperative)) throw new Error(`${cooperative} ontbreekt op de buurtcoöperatiepagina.`);
 }
 if (!styles.includes("linear-gradient(120deg,var(--mywheels),var(--snappcar))")) throw new Error("De groen-blauwe knop voor deelautolocaties ontbreekt.");
-if (!["--home-yellow", "--home-pink", "--home-orange"].every((color) => styles.includes(color))) throw new Error("De drie gekleurde homepageknoppen ontbreken.");
-if (!styles.includes(".car-map-page .site-header") || !styles.includes("background:transparent")) throw new Error("De zwarte balk is niet van de deelautokaart verwijderd.");
+for (const page of [html, info, types, research, advice, carMap, providers, cooperatives]) {
+  for (const linkClass of ["nav-forms-link", "nav-research-link", "nav-car-link", "nav-advice-link", "nav-cta"]) {
+    if (!page.includes(linkClass)) throw new Error(`De vaste navigatieknop ${linkClass} ontbreekt op een openbare pagina.`);
+  }
+}
+if (!styles.includes(".site-header>.project-name { display:none; }") || !styles.includes(".site-header.is-scrolled,.info-header { background:transparent; }")) throw new Error("De zwarte navigatiebalk is niet van alle openbare pagina’s verwijderd.");
+if (!styles.includes(".eyebrow>span:first-child")) throw new Error("De uitlijning van Van Schaeck Mathonsingel is niet hersteld.");
 if (!styles.includes("car-map-zoom-out")) throw new Error("De uitzoomanimatie van de deelautokaart ontbreekt.");
 
 console.log("Controle geslaagd: alle kernonderdelen zijn aanwezig.");
