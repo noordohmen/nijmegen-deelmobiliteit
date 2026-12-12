@@ -29,23 +29,28 @@ const providerDetails = {
   }
 };
 
+const cmsText = (key, fallback) => window.siteCms?.get(key, fallback) ?? fallback;
+
 const carPanel = document.querySelector("[data-car-panel]");
 const carMarkers = [...document.querySelectorAll("[data-provider]")];
 
 function showCarLocation(marker) {
   const provider = providerDetails[marker.dataset.provider];
   if (!provider || !carPanel) return;
-  carPanel.querySelector("[data-car-kicker]").textContent = provider.kicker;
-  carPanel.querySelector("[data-car-title]").textContent = marker.dataset.location;
-  carPanel.querySelector("[data-car-description]").textContent = `${provider.name}: ${provider.description}`;
-  carPanel.querySelector("[data-car-tags]").replaceChildren(...provider.tags.map((tag) => {
+  const prefix = `car_provider_${marker.dataset.provider}`;
+  const providerName = cmsText(`${prefix}_name`, provider.name);
+  carPanel.querySelector("[data-car-kicker]").textContent = cmsText(`${prefix}_kicker`, provider.kicker);
+  carPanel.querySelector("[data-car-title]").textContent = marker.querySelector(".marker-label")?.textContent || marker.dataset.location;
+  carPanel.querySelector("[data-car-description]").textContent = `${providerName}: ${cmsText(`${prefix}_description`, provider.description)}`;
+  carPanel.querySelector("[data-car-tags]").replaceChildren(...provider.tags.map((tag, index) => {
     const span = document.createElement("span");
-    span.textContent = tag;
+    span.textContent = cmsText(`${prefix}_tag_${index + 1}`, tag);
     return span;
   }));
   const link = carPanel.querySelector("[data-car-link]");
   link.href = provider.href;
-  link.textContent = provider.name === "Coöperatie met je buren" ? "Bekijk buurtcoöperaties" : `Meer over ${provider.name}`;
+  const fallbackLink = provider.name === "Coöperatie met je buren" ? "Bekijk buurtcoöperaties" : `Meer over ${provider.name}`;
+  link.textContent = cmsText(`${prefix}_link`, fallbackLink);
   carMarkers.forEach((item) => item.classList.toggle("is-active", item === marker));
   carPanel.classList.add("is-open");
   carPanel.focus({ preventScroll: true });

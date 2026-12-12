@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#063552" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./bronnen.css?v=20261211-1" />
+    <script type="module" src="./cms.js?v=20261212-1"></script>
+    <script type="module" src="./bronnen.js?v=20261211-1"></script>
+    <title>Beveiligde bronnen | Deelmobiliteit Nijmegen</title>
+  </head>
+  <body>
+    <header class="source-header">
+      <a href="./advies.html#bronnen"><strong>Deelmobiliteit Nijmegen</strong><span>Beveiligde bronnen</span></a>
+      <button class="ghost-button" type="button" data-sign-out hidden>Uitloggen</button>
+    </header>
+
+    <main>
+      <section class="login-view" data-login-view>
+        <div class="login-copy">
+          <p class="eyebrow" data-cms-key="sources_login_label">Onderzoeksarchief</p>
+          <h1 data-cms-key="sources_login_title">Volledige transcripten.</h1>
+          <p data-cms-key="sources_login_intro">Deze documenten bevatten persoonsgegevens en zijn daarom alleen toegankelijk voor de twee projectleden. De bestanden worden niet via openbare links gedeeld.</p>
+        </div>
+        <form class="login-card" data-auth-form>
+          <div><p class="eyebrow" data-auth-kicker data-cms-key="sources_auth_login_kicker">Inloggen</p><h2 data-auth-title data-cms-key="sources_auth_login_title">Toegang tot de bronnen</h2></div>
+          <label>E-mailadres<input type="email" name="email" autocomplete="email" required /></label>
+          <label>Wachtwoord<input type="password" name="password" autocomplete="current-password" minlength="8" required /></label>
+          <p class="form-message" data-auth-message aria-live="polite"></p>
+          <button class="primary-button" type="submit" data-auth-submit data-cms-key="sources_auth_login_submit">Inloggen</button>
+          <button class="text-button" type="button" data-auth-toggle data-cms-key="sources_auth_login_toggle">Eerste keer? Account aanmaken</button>
+        </form>
+      </section>
+
+      <section class="archive" data-archive hidden>
+        <div class="archive-intro">
+          <div><p class="eyebrow dark" data-cms-key="sources_archive_label">Afgeschermd onderzoeksarchief</p><h1 data-cms-key="sources_archive_title">Transcripten en uitwerkingen</h1><p data-user-label></p></div>
+          <a class="back-button" href="./advies.html#bronnen">Terug naar het advies</a>
+        </div>
+
+        <div class="privacy-notice"><strong data-cms-key="sources_privacy_title">Vertrouwelijk</strong><span data-cms-key="sources_privacy_body">De links worden pas na inloggen gemaakt en verlopen automatisch na twee minuten. Deel de documenten niet buiten het projectteam.</span></div>
+        <p class="archive-status" data-archive-status aria-live="polite"></p>
+        <div class="transcript-grid" data-transcript-list></div>
+      </section>
+    </main>
+  </body>
+</html>

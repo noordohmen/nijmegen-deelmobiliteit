@@ -1,5 +1,6 @@
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./supabase-config.js";
 import { DEFAULT_CMS_FIELDS } from "./cms-fields.js";
+import { collectAutomaticFields, EDITABLE_PAGES } from "./cms-auto.js";
 
 const SESSION_KEY = "deelmobiliteit-admin-session-v1";
 const ALLOWED_EMAILS = new Set(["n.dohmen@student.han.nl", "fi.heijneman@student.han.nl"]);
@@ -117,13 +118,28 @@ async function showDashboard() {
 }
 
 async function loadContent() {
-  const remoteRows = await api("/rest/v1/site_content?select=*&order=page.asc,sort_order.asc", {}, true);
+  const [remoteRows, automaticFields] = await Promise.all([
+    api("/rest/v1/site_content?select=*&order=page.asc,sort_order.asc", {}, true),
+    loadAutomaticFields(),
+  ]);
   const remoteByKey = new Map(remoteRows.map((row) => [row.key, row]));
-  const defaults = DEFAULT_CMS_FIELDS.map((field) => remoteByKey.get(field.key) || { ...field, is_default: true });
-  const defaultKeys = new Set(DEFAULT_CMS_FIELDS.map((field) => field.key));
+  const allDefaults = [...DEFAULT_CMS_FIELDS, ...automaticFields];
+  const defaults = allDefaults.map((field) => remoteByKey.get(field.key) || { ...field, is_default: true });
+  const defaultKeys = new Set(allDefaults.map((field) => field.key));
   const extraRemoteRows = remoteRows.filter((row) => !defaultKeys.has(row.key) && !HIDDEN_LEGACY_CONTENT_KEYS.has(row.key));
   contentRows = [...defaults, ...extraRemoteRows].sort((a, b) => a.page.localeCompare(b.page, "nl") || (a.sort_order || 0) - (b.sort_order || 0));
   renderContent();
+}
+
+async function loadAutomaticFields() {
+  const groups = await Promise.all(EDITABLE_PAGES.map(async (page) => {
+    const response = await fetch(page.url, { cache: "no-store" });
+    if (!response.ok) return [];
+    const html = await response.text();
+    const documentCopy = new DOMParser().parseFromString(html, "text/html");
+    return collectAutomaticFields(documentCopy.body, page.slug, page.label).map(({ node, element, attribute, ...field }) => field);
+  }));
+  return groups.flat();
 }
 
 function renderContent() {
