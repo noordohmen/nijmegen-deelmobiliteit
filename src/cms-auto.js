@@ -2,6 +2,7 @@ export const EDITABLE_PAGES = [
   { slug: "index", url: "./index.html", label: "Homepage" },
   { slug: "informatie", url: "./informatie.html", label: "Het project" },
   { slug: "vormen", url: "./vormen.html", label: "Vormen van deelmobiliteit" },
+  { slug: "aanbieders", url: "./aanbieders.html", label: "Commerciële deelauto’s" },
   { slug: "onderzoek", url: "./onderzoek.html", label: "Onderzoek en resultaten" },
   { slug: "advies", url: "./advies.html", label: "Advies" },
   { slug: "deelautos", url: "./deelautos.html", label: "Locaties deelauto’s" },

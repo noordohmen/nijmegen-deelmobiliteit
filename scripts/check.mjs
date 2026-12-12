@@ -78,6 +78,7 @@ if (!sourcesScript.includes("n.dohmen@student.han.nl") || !sourcesScript.include
 if (!advice.includes('href="./bronnen.html"')) throw new Error("De Advies-pagina verwijst niet naar de beveiligde transcripten.");
 if (!cmsScript.includes("De vaste HTML-inhoud blijft zichtbaar")) throw new Error("De terugval voor een gepauzeerd Supabase-project ontbreekt.");
 if (!cmsAutoScript.includes("collectAutomaticFields") || !cmsAutoScript.includes("Overige teksten")) throw new Error("De automatische koppeling van alle zichtbare teksten aan Beheer ontbreekt.");
+if (!cmsAutoScript.includes('{ slug: "aanbieders", url: "./aanbieders.html", label: "Commerciële deelauto’s" }')) throw new Error("De uitgebreide aanbiederspagina ontbreekt nog in Beheer.");
 for (const page of [html, info, types, research, advice, carMap, cooperatives, sourcesPage]) {
   if (!page.includes("./cms.js")) throw new Error("Niet alle openbare pagina’s zijn aan Beheer gekoppeld.");
 }
