@@ -6,6 +6,8 @@ const points = {
   metterswane: { kicker: "Gebiedsontwikkeling", title: "Metterswane", description: "Een ontwikkeling in de directe stationsomgeving die het gesprek over wonen, voorzieningen en mobiliteit in het gebied versterkt.", tags: ["Gebied", "Samenhang"] }
 };
 
+const cmsText = (key, fallback) => window.siteCms?.get(key, fallback) ?? fallback;
+
 const mapHome = document.querySelector(".map-home");
 const panel = document.querySelector("[data-panel]");
 const markers = [...document.querySelectorAll("[data-point]")];
@@ -13,13 +15,13 @@ const markers = [...document.querySelectorAll("[data-point]")];
 function showPoint(id, { focusPanel = false } = {}) {
   const point = points[id];
   if (!point || !panel) return;
-  panel.querySelector("[data-kicker]").textContent = point.kicker;
-  panel.querySelector("[data-title]").textContent = point.title;
-  panel.querySelector("[data-description]").textContent = point.description;
-  panel.querySelector("[data-note]").textContent = "De punten tonen thema’s en betrokkenen; ze zijn geen officiële locatieaanduidingen.";
-  panel.querySelector("[data-tags]").replaceChildren(...point.tags.map((tag) => {
+  panel.querySelector("[data-kicker]").textContent = cmsText(`home_point_${id}_kicker`, point.kicker);
+  panel.querySelector("[data-title]").textContent = cmsText(`home_point_${id}_title`, point.title);
+  panel.querySelector("[data-description]").textContent = cmsText(`home_point_${id}_description`, point.description);
+  panel.querySelector("[data-note]").textContent = cmsText("home_map_note", "De punten tonen thema’s en betrokkenen; ze zijn geen officiële locatieaanduidingen.");
+  panel.querySelector("[data-tags]").replaceChildren(...point.tags.map((tag, index) => {
     const span = document.createElement("span");
-    span.textContent = tag;
+    span.textContent = cmsText(`home_point_${id}_tag_${index + 1}`, tag);
     return span;
   }));
   markers.forEach((marker) => {

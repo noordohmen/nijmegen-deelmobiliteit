@@ -1,9 +1,18 @@
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./supabase-config.js";
+import { collectAutomaticFields, currentPageSlug, EDITABLE_PAGES, setTextNodeValue } from "./cms-auto.js";
 
 const CACHE_KEY = "deelmobiliteit-cms-content-v1";
+let content = new Map();
+
+window.siteCms = {
+  get(key, fallback = "") {
+    const value = content.get(key);
+    return typeof value === "string" && value !== "" ? value : fallback;
+  },
+};
 
 function applyContent(rows) {
-  const content = new Map(rows.map((row) => [row.key, row.value]));
+  content = new Map(rows.map((row) => [row.key, row.value]));
 
   document.querySelectorAll("[data-cms-key]").forEach((element) => {
     const value = content.get(element.dataset.cmsKey);
@@ -20,6 +29,17 @@ function applyContent(rows) {
 
     element.textContent = value;
   });
+
+  const slug = currentPageSlug();
+  const page = EDITABLE_PAGES.find((item) => item.slug === slug);
+  for (const field of collectAutomaticFields(document.body, slug, page?.label || slug)) {
+    const value = content.get(field.key);
+    if (typeof value !== "string" || value === "") continue;
+    if (field.attribute && field.element) field.element.setAttribute(field.attribute, value);
+    else if (field.node) setTextNodeValue(field.node, value);
+  }
+
+  window.dispatchEvent(new CustomEvent("site-cms-updated"));
 }
 
 async function loadContent() {

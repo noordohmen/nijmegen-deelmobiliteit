@@ -7,7 +7,11 @@ const required = [
   "src/beheer.html",
   "src/beheer.css",
   "src/beheer.js",
+  "src/bronnen.html",
+  "src/bronnen.css",
+  "src/bronnen.js",
   "src/cms.js",
+  "src/cms-auto.js",
   "src/supabase-config.js",
   "src/advies.html",
   "src/informatie.html",
@@ -34,7 +38,10 @@ const research = await readFile(resolve(root, "src/onderzoek.html"), "utf8");
 const advice = await readFile(resolve(root, "src/advies.html"), "utf8");
 const admin = await readFile(resolve(root, "src/beheer.html"), "utf8");
 const adminScript = await readFile(resolve(root, "src/beheer.js"), "utf8");
+const sourcesPage = await readFile(resolve(root, "src/bronnen.html"), "utf8");
+const sourcesScript = await readFile(resolve(root, "src/bronnen.js"), "utf8");
 const cmsScript = await readFile(resolve(root, "src/cms.js"), "utf8");
+const cmsAutoScript = await readFile(resolve(root, "src/cms-auto.js"), "utf8");
 const supabaseConfig = await readFile(resolve(root, "src/supabase-config.js"), "utf8");
 const carMap = await readFile(resolve(root, "src/deelautos.html"), "utf8");
 const carMapScript = await readFile(resolve(root, "src/deelautos.js"), "utf8");
@@ -61,7 +68,16 @@ if (!advice.includes("Risico’s en beheersing") || !advice.includes("Concrete v
 if (!html.includes('class="nav-section-link" href="./vormen.html"') || !html.includes('class="nav-section-link" href="./onderzoek.html"')) throw new Error("De ronde homepageknoppen voor Vormen en Onderzoek ontbreken.");
 if (!admin.includes("Beveiligd beheer") || !admin.includes("noindex, nofollow")) throw new Error("De beveiligde beheerpagina ontbreekt.");
 if (!adminScript.includes("ALLOWED_EMAILS") || !adminScript.includes("site-assets")) throw new Error("De beheerfuncties voor toegang en bestanden ontbreken.");
+if (!sourcesPage.includes("noindex, nofollow, noarchive") || !sourcesPage.includes("Volledige transcripten")) throw new Error("De afgeschermde bronnenpagina ontbreekt.");
+if (!sourcesPage.includes('data-cms-key="sources_login_title"') || !sourcesPage.includes("./cms.js")) throw new Error("De teksten van de bronnenpagina zijn niet aan Beheer gekoppeld.");
+if (!sourcesScript.includes('const BUCKET = "transcripten"') || !sourcesScript.includes("expiresIn: 120")) throw new Error("De beveiligde transcriptlinks ontbreken.");
+if (!sourcesScript.includes("n.dohmen@student.han.nl") || !sourcesScript.includes("fi.heijneman@student.han.nl")) throw new Error("De toegestane projectleden ontbreken.");
+if (!advice.includes('href="./bronnen.html"')) throw new Error("De Advies-pagina verwijst niet naar de beveiligde transcripten.");
 if (!cmsScript.includes("De vaste HTML-inhoud blijft zichtbaar")) throw new Error("De terugval voor een gepauzeerd Supabase-project ontbreekt.");
+if (!cmsAutoScript.includes("collectAutomaticFields") || !cmsAutoScript.includes("Overige teksten")) throw new Error("De automatische koppeling van alle zichtbare teksten aan Beheer ontbreekt.");
+for (const page of [html, info, types, research, advice, carMap, cooperatives, sourcesPage]) {
+  if (!page.includes("./cms.js")) throw new Error("Niet alle openbare pagina’s zijn aan Beheer gekoppeld.");
+}
 if (!supabaseConfig.includes("sb_publishable_") || supabaseConfig.includes("sb_secret_")) throw new Error("De Supabase-configuratie bevat geen veilige publishable key of bevat een geheime key.");
 if (html.includes("Bekijk de kaartpunten")) throw new Error("De oude homepageknop is nog aanwezig.");
 if (!info.includes("Nu / Straks")) throw new Error("Nu / Straks-onderdeel ontbreekt op de informatiepagina.");
