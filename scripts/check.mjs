@@ -67,7 +67,7 @@ if (!html.includes('href="./advies.html"')) throw new Error("De Advies-knop ontb
 if (!advice.includes("Vier routes voor Talis.") || !advice.includes("Vergelijking van oplossingen")) throw new Error("De vergelijking op de Advies-pagina ontbreekt.");
 if (!advice.includes("Een gebiedsgerichte pilot") || !advice.includes("niet direct een vast aantal van 18 deelauto’s")) throw new Error("De voorkeursrichting op de Advies-pagina ontbreekt.");
 if (!advice.includes("Risico’s en beheersing") || !advice.includes("Concrete vervolgstappen")) throw new Error("De uitwerking van risico’s en vervolgstappen ontbreekt op de Advies-pagina.");
-if (!html.includes('class="nav-section-link" href="./vormen.html"') || !html.includes('class="nav-section-link" href="./onderzoek.html"')) throw new Error("De ronde homepageknoppen voor Vormen en Onderzoek ontbreken.");
+if (!html.includes('nav-forms-link') || !html.includes('nav-research-link')) throw new Error("De gekleurde homepageknoppen voor Vormen en Onderzoek ontbreken.");
 if (!admin.includes("Beveiligd beheer") || !admin.includes("noindex, nofollow")) throw new Error("De beveiligde beheerpagina ontbreekt.");
 if (!adminScript.includes("ALLOWED_EMAILS") || !adminScript.includes("site-assets")) throw new Error("De beheerfuncties voor toegang en bestanden ontbreken.");
 if (!sourcesPage.includes("noindex, nofollow, noarchive") || !sourcesPage.includes("Volledige transcripten")) throw new Error("De afgeschermde bronnenpagina ontbreekt.");
@@ -88,9 +88,11 @@ if (!types.includes("Drie hoofdvormen van autodelen") || !types.includes("Onderl
 for (const provider of ["Greenwheels", "MyWheels", "SnappCar"]) {
   if (!types.includes(provider)) throw new Error(`${provider} ontbreekt op de pagina Vormen van deelmobiliteit.`);
 }
-if (types.includes('href="./aanbieders.html')) throw new Error("De Vormen-pagina verwijst nog naar de vervallen aanbiederspagina.");
-if (!providers.includes('url=./vormen.html#aanbieders')) throw new Error("De oude aanbiederspagina stuurt niet door naar de samengevoegde informatie.");
-if ([carMap, carMapScript, cooperatives].some((source) => source.includes("aanbieders.html"))) throw new Error("Een zichtbare route verwijst nog naar de vervallen aanbiederspagina.");
+if (!types.includes('href="./aanbieders.html"') || !types.includes('href="./buurtcooperaties.html"')) throw new Error("De Vormen-pagina verwijst niet naar beide verdiepende pagina’s.");
+if (!types.includes("Commercieel delen of samen met je buren") || !types.includes("mobility-route-grid")) throw new Error("De korte toelichting op commerciële auto’s en buurtcoöperaties ontbreekt.");
+if (!providers.includes("Een auto wanneer je hem nodig hebt") || providers.includes("http-equiv=\"refresh\"")) throw new Error("De uitgebreide pagina voor commerciële deelauto’s ontbreekt.");
+if (!providers.includes("./cms.js")) throw new Error("De aanbiederspagina is niet aan Beheer gekoppeld.");
+if (![carMap, carMapScript, cooperatives].every((source) => source.includes("aanbieders.html"))) throw new Error("Niet alle routes verwijzen naar de uitgebreide aanbiederspagina.");
 if (types.includes("Ons onderzoek en de resultaten") || types.includes("Wordt als volgende pagina toegevoegd")) throw new Error("Het verwijderde vervolgblok staat nog op de Vormen-pagina.");
 if (!research.includes("Vier bronnen, één samenhangende analyse") || !research.includes("Zes patronen keren steeds terug")) throw new Error("De kerninhoud van de onderzoekspagina ontbreekt.");
 if (!research.includes("Geen onderzoeksuitkomst") || !research.includes("Nog geen definitieve openbare percentages")) throw new Error("De voorbeeldgrafieken zijn niet duidelijk als voorlopig gemarkeerd.");
@@ -110,6 +112,8 @@ for (const cooperative of ["DEEL Nijmegen-West", "OnzeAuto Nijmegen", "ZoOost"])
   if (!cooperatives.includes(cooperative)) throw new Error(`${cooperative} ontbreekt op de buurtcoöperatiepagina.`);
 }
 if (!styles.includes("linear-gradient(120deg,var(--mywheels),var(--snappcar))")) throw new Error("De groen-blauwe knop voor deelautolocaties ontbreekt.");
+if (!["--home-yellow", "--home-pink", "--home-orange"].every((color) => styles.includes(color))) throw new Error("De drie gekleurde homepageknoppen ontbreken.");
+if (!styles.includes(".car-map-page .site-header") || !styles.includes("background:transparent")) throw new Error("De zwarte balk is niet van de deelautokaart verwijderd.");
 if (!styles.includes("car-map-zoom-out")) throw new Error("De uitzoomanimatie van de deelautokaart ontbreekt.");
 
 console.log("Controle geslaagd: alle kernonderdelen zijn aanwezig.");

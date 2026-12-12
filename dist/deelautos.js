@@ -4,21 +4,21 @@ const providerDetails = {
     name: "Greenwheels",
     description: "Auto’s met een vaste standplaats. In de aangeleverde momentopname staan in dit gebied brandstofauto’s; controleer het actuele aanbod bij Greenwheels.",
     tags: ["Vaste plek", "Rood op de kaart"],
-    href: "./vormen.html#greenwheels"
+    href: "./aanbieders.html#greenwheels"
   },
   mywheels: {
     kicker: "Commerciële aanbieder",
     name: "MyWheels",
     description: "Deelauto’s die je via de app reserveert. Auto’s kunnen een vaste parkeerplek hebben of binnen een zone worden teruggebracht.",
     tags: ["App", "Groen op de kaart"],
-    href: "./vormen.html#mywheels"
+    href: "./aanbieders.html#mywheels"
   },
   snappcar: {
     kicker: "Auto’s van buurtbewoners",
     name: "SnappCar",
     description: "Particulieren bieden verschillende soorten auto’s aan. Het aanbod, de beschikbaarheid en de prijs veranderen regelmatig.",
     tags: ["Particulier", "Blauw op de kaart"],
-    href: "./vormen.html#snappcar"
+    href: "./aanbieders.html#snappcar"
   },
   cooperative: {
     kicker: "Kans voor Bottendaal",
