@@ -127,7 +127,7 @@ export const DEFAULT_CMS_FIELDS = [
   field("types_condition_4", "Vormen · Randvoorwaarden", "Groeimogelijkheid", "Groeimogelijkheid. Starten met een realistisch aantal en op basis van gebruik uitbreiden voorkomt leegstand én structureel misgrijpen.", "textarea", 670),
   field("research_hero_title", "Onderzoek en resultaten", "Hoofdtitel", "Van gesprekken naar onderbouwde keuzes.", "textarea", 700),
   field("research_hero_intro", "Onderzoek en resultaten", "Introductie", "Het onderzoek combineert documenten, interviews, bewonerservaringen en een lopende enquête. Zo worden aannames over deelmobiliteit stap voor stap getoetst aan beleid, praktijk en gebruik.", "textarea", 710),
-  field("research_visual_image", "Onderzoek en resultaten", "Afbeelding deelauto’s en onderzoek", "./assets/onderzoek-deelautos-futuristisch.png", "image", 715),
+  field("research_visual_image_simple", "Onderzoek en resultaten", "Afbeelding eenvoudige deelauto", "./assets/onderzoek-deelauto-eenvoudig.png", "image", 715),
   field("research_method_title", "Onderzoek · Methode", "Titel", "Vier bronnen, één samenhangende analyse.", "textarea", 720),
   field("research_method_intro", "Onderzoek · Methode", "Introductie", "De deelvragen worden niet met één bron beantwoord. Bevindingen uit deskresearch, gesprekken en bewonersinput worden naast elkaar gelegd om overeenkomsten, verschillen en onzekerheden zichtbaar te maken.", "textarea", 730),
   field("research_method_desk", "Onderzoek · Methode", "Deskresearch", "Beleid, parkeerregels, aanbiedersinformatie en bestaande kennis over deelmobiliteit vormen het vertrekpunt.", "textarea", 740),
