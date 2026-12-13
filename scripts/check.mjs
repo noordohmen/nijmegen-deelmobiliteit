@@ -98,7 +98,8 @@ for (const page of [providers, cooperatives]) {
   if (!page.includes('class="page-back-link" href="./vormen.html"') || !page.includes("Terug naar vormen van deelmobiliteit")) throw new Error("De terugknop naar het algemene vormenoverzicht ontbreekt.");
 }
 if (!cooperatives.includes('href="#bottendaal-cooperatie"') || !cooperatives.includes('id="bottendaal-cooperatie"')) throw new Error("De interne link naar de Bottendaalse coöperatie ontbreekt.");
-if (!cooperatives.includes('href="mailto:redactie@bottendaal.nl"') || !cooperatives.includes('data-cms-key="coop_bottendaal_body"')) throw new Error("Het contactblok voor een Bottendaalse coöperatie ontbreekt of is niet aan Beheer gekoppeld.");
+if (!cooperatives.includes('href="mailto:redactie@bottendaal.nl"') || !cooperatives.includes('data-cms-key="coop_bottendaal_intro_body"') || !cooperatives.includes('data-cms-key="coop_bottendaal_body"')) throw new Error("Het contactblok voor een Bottendaalse coöperatie ontbreekt of is niet aan Beheer gekoppeld.");
+if (!cooperatives.includes(">Neem contact op</a>") || cooperatives.includes("Neem contact op met redactie@bottendaal.nl")) throw new Error("De mailknop bevat nog het e-mailadres.");
 if (!providers.includes("./cms.js")) throw new Error("De aanbiederspagina is niet aan Beheer gekoppeld.");
 if (![carMap, carMapScript, cooperatives].every((source) => source.includes("aanbieders.html"))) throw new Error("Niet alle routes verwijzen naar de uitgebreide aanbiederspagina.");
 if (types.includes("Ons onderzoek en de resultaten") || types.includes("Wordt als volgende pagina toegevoegd")) throw new Error("Het verwijderde vervolgblok staat nog op de Vormen-pagina.");
@@ -119,7 +120,7 @@ for (const provider of ["Greenwheels", "MyWheels", "SnappCar"]) {
 for (const cooperative of ["DEEL Nijmegen-West", "OnzeAuto Nijmegen", "ZoOost"]) {
   if (!cooperatives.includes(cooperative)) throw new Error(`${cooperative} ontbreekt op de buurtcoöperatiepagina.`);
 }
-if (!styles.includes("linear-gradient(120deg,var(--mywheels),var(--snappcar))")) throw new Error("De groen-blauwe knop voor deelautolocaties ontbreekt.");
+if (!styles.includes("linear-gradient(120deg,rgba(32,166,83,.78),rgba(7,133,193,.78))")) throw new Error("De doorzichtige groen-blauwe navigatieknoppen ontbreken.");
 for (const page of [html, info, types, research, advice, carMap, providers, cooperatives]) {
   for (const linkClass of ["nav-forms-link", "nav-research-link", "nav-car-link", "nav-advice-link", "nav-cta"]) {
     if (!page.includes(linkClass)) throw new Error(`De vaste navigatieknop ${linkClass} ontbreekt op een openbare pagina.`);
