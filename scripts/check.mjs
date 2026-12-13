@@ -69,6 +69,7 @@ if (!advice.includes("Een gebiedsgerichte pilot") || !advice.includes("niet dire
 if (!advice.includes("Risico’s en beheersing") || !advice.includes("Concrete vervolgstappen")) throw new Error("De uitwerking van risico’s en vervolgstappen ontbreekt op de Advies-pagina.");
 if (!html.includes('nav-forms-link') || !html.includes('nav-research-link')) throw new Error("De gekleurde homepageknoppen voor Vormen en Onderzoek ontbreken.");
 if (!admin.includes("Beveiligd beheer") || !admin.includes("noindex, nofollow")) throw new Error("De beveiligde beheerpagina ontbreekt.");
+if (admin.includes("Volledige transcripties komen later")) throw new Error("Beheer vermeldt nog dat de beveiligde transcripties later komen.");
 if (!adminScript.includes("ALLOWED_EMAILS") || !adminScript.includes("site-assets")) throw new Error("De beheerfuncties voor toegang en bestanden ontbreken.");
 if (!admin.includes("data-page-tabs") || !adminScript.includes("EDITOR_PAGES") || !adminScript.includes("editorPageFor")) throw new Error("De indeling van Beheer per websitepagina ontbreekt.");
 if (!adminScript.includes('page.startsWith("Meer informatie")') || !adminScript.includes('page.startsWith("Nu / Straks")')) throw new Error("Oudere projectblokken worden niet bij Het project ingedeeld.");
@@ -104,6 +105,9 @@ if (!providers.includes("./cms.js")) throw new Error("De aanbiederspagina is nie
 if (![carMap, carMapScript, cooperatives].every((source) => source.includes("aanbieders.html"))) throw new Error("Niet alle routes verwijzen naar de uitgebreide aanbiederspagina.");
 if (types.includes("Ons onderzoek en de resultaten") || types.includes("Wordt als volgende pagina toegevoegd")) throw new Error("Het verwijderde vervolgblok staat nog op de Vormen-pagina.");
 if (!research.includes("Vier bronnen, één samenhangende analyse") || !research.includes("Zes patronen keren steeds terug")) throw new Error("De kerninhoud van de onderzoekspagina ontbreekt.");
+for (const page of [research, advice]) {
+  if (page.includes("later beschikbaar na inloggen") || page.includes("worden later alleen na inloggen beschikbaar gesteld")) throw new Error("Een pagina vermeldt nog dat de transcripten later beschikbaar komen.");
+}
 if (!research.includes("Geen onderzoeksuitkomst") || !research.includes("Nog geen definitieve openbare percentages")) throw new Error("De voorbeeldgrafieken zijn niet duidelijk als voorlopig gemarkeerd.");
 if (!research.includes("2 december 2026")) throw new Error("De datum van het bewonersgesprek ontbreekt.");
 if (!info.includes("data-comparison-range")) throw new Error("De interactieve Nu/Straks-schuifregelaar ontbreekt.");
