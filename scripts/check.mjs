@@ -94,6 +94,9 @@ for (const provider of ["Greenwheels", "MyWheels", "SnappCar"]) {
 if (!types.includes('href="./aanbieders.html"') || !types.includes('href="./buurtcooperaties.html"')) throw new Error("De Vormen-pagina verwijst niet naar beide verdiepende pagina’s.");
 if (!types.includes("Commercieel delen of samen met je buren") || !types.includes("mobility-route-grid")) throw new Error("De korte toelichting op commerciële auto’s en buurtcoöperaties ontbreekt.");
 if (!providers.includes("Een auto wanneer je hem nodig hebt") || providers.includes("http-equiv=\"refresh\"")) throw new Error("De uitgebreide pagina voor commerciële deelauto’s ontbreekt.");
+for (const page of [providers, cooperatives]) {
+  if (!page.includes('class="page-back-link" href="./vormen.html"') || !page.includes("Terug naar vormen van deelmobiliteit")) throw new Error("De terugknop naar het algemene vormenoverzicht ontbreekt.");
+}
 if (!providers.includes("./cms.js")) throw new Error("De aanbiederspagina is niet aan Beheer gekoppeld.");
 if (![carMap, carMapScript, cooperatives].every((source) => source.includes("aanbieders.html"))) throw new Error("Niet alle routes verwijzen naar de uitgebreide aanbiederspagina.");
 if (types.includes("Ons onderzoek en de resultaten") || types.includes("Wordt als volgende pagina toegevoegd")) throw new Error("Het verwijderde vervolgblok staat nog op de Vormen-pagina.");
