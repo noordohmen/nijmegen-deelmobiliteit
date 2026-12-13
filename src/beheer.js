@@ -13,13 +13,45 @@ const authMessage = document.querySelector("[data-auth-message]");
 const contentForm = document.querySelector("[data-content-form]");
 const contentGroups = document.querySelector("[data-content-groups]");
 const contentMessage = document.querySelector("[data-content-message]");
+const contentPageTitle = document.querySelector("[data-current-page-title]");
+const contentPageNote = document.querySelector("[data-current-page-note]");
+const pageTabs = document.querySelector("[data-page-tabs]");
 const fileForm = document.querySelector("[data-file-form]");
 const fileMessage = document.querySelector("[data-file-message]");
 const fileList = document.querySelector("[data-file-list]");
+const fileManager = document.querySelector("[data-file-manager]");
 const signOutButton = document.querySelector("[data-sign-out]");
 let authMode = "login";
 let session = readSession();
 let contentRows = [];
+let activeEditorPage = "homepage";
+
+const EDITOR_PAGES = [
+  { id: "homepage", label: "Homepage", color: "#009eac", note: "Hoofdbeeld, introductie, kaartpunten en meldingen op de homepage." },
+  { id: "project", label: "Het project", color: "#0072b2", note: "Aanleiding, locatie, huidige en toekomstige situatie, doel en stakeholders." },
+  { id: "vormen", label: "Vormen", color: "#f4c83d", ink: "#3b2b00", note: "Hoofdvormen van deelmobiliteit, andere vormen en randvoorwaarden." },
+  { id: "aanbieders", label: "Commerciële deelauto’s", color: "#20a653", note: "Greenwheels, MyWheels, SnappCar en de toelichting op commerciële aanbieders." },
+  { id: "onderzoek", label: "Onderzoek", color: "#ec6aa5", ink: "#42152a", note: "Methode, interviews, bewonerservaringen, enquête en tussenstand." },
+  { id: "advies", label: "Advies", color: "#f18a31", ink: "#3d1c00", note: "Vergelijking, voorkeursrichting, risico’s, vervolgstappen en conclusie." },
+  { id: "locaties", label: "Locaties deelauto’s", color: "#0785c1", note: "Teksten bij de deelautolocaties en aanbieders op de kaart." },
+  { id: "cooperaties", label: "Buurtcoöperaties", color: "#f2a900", ink: "#3a2800", note: "Uitleg en voorbeelden van coöperaties met je buren." },
+  { id: "bronnen", label: "Beveiligde bronnen", color: "#7157a8", note: "Inlogteksten, archiefteksten en benamingen van de transcripten." },
+  { id: "bestanden", label: "Bestanden", color: "#53666b", note: "Openbare bestanden en afbeeldingen uploaden." },
+];
+
+function editorPageFor(row) {
+  const page = row.page || "";
+  if (page.startsWith("Homepage")) return "homepage";
+  if (page.startsWith("Het project")) return "project";
+  if (page.startsWith("Beveiligde bronnen")) return "bronnen";
+  if (page.startsWith("Locaties deelauto’s") || row.key.startsWith("car_provider_")) return "locaties";
+  if (page.startsWith("Buurtcoöperaties")) return "cooperaties";
+  if (page.startsWith("Commerciële deelauto’s") || page.startsWith("Vormen · Aanbieders") || /^(types_(greenwheels|mywheels|snappcar)|providers_)/.test(row.key)) return "aanbieders";
+  if (page.startsWith("Vormen")) return "vormen";
+  if (page.startsWith("Onderzoek")) return "onderzoek";
+  if (page.startsWith("Advies")) return "advies";
+  return "homepage";
+}
 
 function readSession() {
   try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { return null; }
@@ -128,6 +160,7 @@ async function loadContent() {
   const defaultKeys = new Set(allDefaults.map((field) => field.key));
   const extraRemoteRows = remoteRows.filter((row) => !defaultKeys.has(row.key) && !HIDDEN_LEGACY_CONTENT_KEYS.has(row.key));
   contentRows = [...defaults, ...extraRemoteRows].sort((a, b) => a.page.localeCompare(b.page, "nl") || (a.sort_order || 0) - (b.sort_order || 0));
+  renderPageTabs();
   renderContent();
 }
 
@@ -144,7 +177,16 @@ async function loadAutomaticFields() {
 
 function renderContent() {
   contentGroups.replaceChildren();
-  const pages = [...new Set(contentRows.map((row) => row.page))];
+  const selectedPage = EDITOR_PAGES.find((page) => page.id === activeEditorPage) || EDITOR_PAGES[0];
+  const isFiles = selectedPage.id === "bestanden";
+  contentForm.hidden = isFiles;
+  fileManager.hidden = !isFiles;
+  if (isFiles) return;
+  contentForm.style.setProperty("--current-page-color", selectedPage.color);
+  contentPageTitle.textContent = selectedPage.label;
+  contentPageNote.textContent = selectedPage.note;
+  const selectedRows = contentRows.filter((row) => editorPageFor(row) === selectedPage.id);
+  const pages = [...new Set(selectedRows.map((row) => row.page))];
   for (const page of pages) {
     const section = document.createElement("section");
     section.className = "content-group";
@@ -152,9 +194,39 @@ function renderContent() {
     heading.textContent = page;
     const grid = document.createElement("div");
     grid.className = "content-grid";
-    for (const row of contentRows.filter((item) => item.page === page)) grid.append(createContentField(row));
+    for (const row of selectedRows.filter((item) => item.page === page)) grid.append(createContentField(row));
     section.append(heading, grid);
     contentGroups.append(section);
+  }
+}
+
+function renderPageTabs() {
+  pageTabs.replaceChildren();
+  for (const page of EDITOR_PAGES) {
+    const button = document.createElement("button");
+    button.className = "page-tab";
+    button.type = "button";
+    button.setAttribute("role", "tab");
+    button.dataset.pageId = page.id;
+    button.style.setProperty("--page-color", page.color);
+    button.style.setProperty("--page-ink", page.ink || "#fff");
+    const label = document.createElement("span");
+    label.textContent = page.label;
+    const count = document.createElement("span");
+    count.className = "page-tab-count";
+    count.textContent = page.id === "bestanden" ? "" : contentRows.filter((row) => editorPageFor(row) === page.id).length;
+    if (!count.textContent) count.hidden = true;
+    button.append(label, count);
+    button.classList.toggle("is-active", page.id === activeEditorPage);
+    button.setAttribute("aria-selected", page.id === activeEditorPage ? "true" : "false");
+    button.addEventListener("click", () => {
+      activeEditorPage = page.id;
+      setMessage(contentMessage, "");
+      renderPageTabs();
+      renderContent();
+      document.querySelector(page.id === "bestanden" ? "[data-file-manager]" : "[data-content-form]")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    pageTabs.append(button);
   }
 }
 
@@ -209,6 +281,7 @@ async function saveContent(event) {
   try {
     for (const row of contentRows) {
       const wrapper = contentGroups.querySelector(`[data-key="${CSS.escape(row.key)}"]`);
+      if (!wrapper) continue;
       const input = wrapper.querySelector("input, textarea");
       let value = row.value;
       if (row.content_type === "image") {
