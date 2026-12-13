@@ -215,10 +215,11 @@ export const DEFAULT_CMS_FIELDS = [
   field("sources_archive_title", "Beveiligde bronnen · Archief", "Hoofdtitel", "Transcripten en uitwerkingen", "textarea", 1440),
   field("sources_privacy_title", "Beveiligde bronnen · Archief", "Titel privacybericht", "Vertrouwelijk", "text", 1450),
   field("sources_privacy_body", "Beveiligde bronnen · Archief", "Privacybericht", "De links worden pas na inloggen gemaakt en verlopen automatisch na twee minuten. Deel de documenten niet buiten het projectteam.", "textarea", 1460),
+  field("coop_bottendaal_intro_body", "Buurtcoöperaties · Bottendaal", "Alinea bij ‘Kan dit ook in Bottendaal?’", "Een coöperatie starten in Bottendaal, samen met de wijk.", "textarea", 1465),
   field("coop_bottendaal_more_label", "Buurtcoöperaties · Bottendaal", "Knop naar onderdeel", "Meer informatie", "text", 1470),
   field("coop_bottendaal_title", "Buurtcoöperaties · Bottendaal", "Titel", "Een coöperatie in Bottendaal?", "text", 1480),
-  field("coop_bottendaal_body", "Buurtcoöperaties · Bottendaal", "Alineatekst", "Een coöperatie starten in Bottendaal, samen met de wijk.", "textarea", 1490),
-  field("coop_bottendaal_mail_label", "Buurtcoöperaties · Bottendaal", "Tekst op de mailknop", "Neem contact op met redactie@bottendaal.nl", "text", 1500),
+  field("coop_bottendaal_body", "Buurtcoöperaties · Bottendaal", "Alinea bij ‘Een coöperatie in Bottendaal?’", "In Nijmegen bestaan al meerdere buurtinitiatieven. Bottendaal heeft nog geen initiatief op deze kaart; het is een kans om samen met bewoners te onderzoeken hoeveel belangstelling er is, welk type auto nodig is en waar een logische standplaats kan komen.", "textarea", 1490),
+  field("coop_bottendaal_mail_label", "Buurtcoöperaties · Bottendaal", "Tekst op de mailknop", "Neem contact op", "text", 1500),
   ...[
     { key: "greenwheels", values: ["Commerciële aanbieder", "Greenwheels", "Auto’s met een vaste standplaats. In de aangeleverde momentopname staan in dit gebied brandstofauto’s; controleer het actuele aanbod bij Greenwheels.", "Vaste plek", "Rood op de kaart", "Meer over Greenwheels"] },
     { key: "mywheels", values: ["Commerciële aanbieder", "MyWheels", "Deelauto’s die je via de app reserveert. Auto’s kunnen een vaste parkeerplek hebben of binnen een zone worden teruggebracht.", "App", "Groen op de kaart", "Meer over MyWheels"] },
