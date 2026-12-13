@@ -120,7 +120,7 @@ for (const provider of ["Greenwheels", "MyWheels", "SnappCar"]) {
 for (const cooperative of ["DEEL Nijmegen-West", "OnzeAuto Nijmegen", "ZoOost"]) {
   if (!cooperatives.includes(cooperative)) throw new Error(`${cooperative} ontbreekt op de buurtcoöperatiepagina.`);
 }
-if (!styles.includes("linear-gradient(120deg,rgba(32,166,83,.78),rgba(7,133,193,.78))")) throw new Error("De doorzichtige groen-blauwe navigatieknoppen ontbreken.");
+if (!styles.includes("linear-gradient(120deg,rgba(32,166,83,.5),rgba(7,133,193,.5))")) throw new Error("De duidelijk doorzichtige groen-blauwe navigatieknoppen ontbreken.");
 for (const page of [html, info, types, research, advice, carMap, providers, cooperatives]) {
   for (const linkClass of ["nav-forms-link", "nav-research-link", "nav-car-link", "nav-advice-link", "nav-cta"]) {
     if (!page.includes(linkClass)) throw new Error(`De vaste navigatieknop ${linkClass} ontbreekt op een openbare pagina.`);

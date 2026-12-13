@@ -27,14 +27,14 @@ a { color:inherit; }
 .project-name strong { font-family:Manrope,sans-serif; font-size:.96rem; letter-spacing:.01em; }
 .project-name small { color:rgba(255,255,255,.68); font-size:.72rem; }
 .main-nav { display:flex; align-items:center; gap:12px; }
-.main-nav a,.main-nav button { padding:11px 18px; border:1px solid rgba(255,255,255,.1); border-radius:999px; background:linear-gradient(120deg,rgba(32,166,83,.78),rgba(7,133,193,.78)); color:white; box-shadow:0 7px 20px rgba(0,70,100,.14); font-size:.91rem; font-weight:700; text-decoration:none; backdrop-filter:blur(10px); transition:color .2s,filter .2s,transform .2s,box-shadow .2s,background .2s; }
+.main-nav a,.main-nav button { padding:11px 18px; border:1px solid rgba(255,255,255,.18); border-radius:999px; background:linear-gradient(120deg,rgba(32,166,83,.5),rgba(7,133,193,.5)); color:white; box-shadow:0 5px 16px rgba(0,70,100,.08); font-size:.91rem; font-weight:700; text-decoration:none; backdrop-filter:blur(10px); transition:color .2s,filter .2s,transform .2s,box-shadow .2s,background .2s; }
 .main-nav a:hover,.main-nav button:hover { color:white; filter:brightness(1.08); transform:translateY(-1px); }
 .main-nav a[aria-current="page"] { box-shadow:0 8px 24px rgba(0,70,100,.24),inset 0 0 0 2px rgba(255,255,255,.72); }
-.main-nav .nav-cta,.main-nav .nav-car-link,.main-nav .nav-advice-link { padding:11px 18px; border:1px solid rgba(255,255,255,.1); background:linear-gradient(120deg,rgba(32,166,83,.78),rgba(7,133,193,.78)); color:white; }
-.main-nav .nav-car-link:hover,.main-nav .nav-advice-link:hover,.main-nav .nav-advice-link[aria-current="page"] { color:white; background:linear-gradient(120deg,rgba(32,166,83,.9),rgba(7,133,193,.9)); filter:brightness(1.08); }
+.main-nav .nav-cta,.main-nav .nav-car-link,.main-nav .nav-advice-link { padding:11px 18px; border:1px solid rgba(255,255,255,.18); background:linear-gradient(120deg,rgba(32,166,83,.5),rgba(7,133,193,.5)); color:white; }
+.main-nav .nav-car-link:hover,.main-nav .nav-advice-link:hover,.main-nav .nav-advice-link[aria-current="page"] { color:white; background:linear-gradient(120deg,rgba(32,166,83,.68),rgba(7,133,193,.68)); filter:brightness(1.08); }
 .main-nav .nav-coop-link { padding:11px 18px; border:0; border-radius:999px; }
-.home .main-nav a { box-shadow:0 10px 28px rgba(0,25,40,.16); }
-.home .main-nav .nav-section-link,.home .main-nav .nav-forms-link,.home .main-nav .nav-research-link,.home .main-nav .nav-advice-link { padding:11px 18px; border:1px solid rgba(255,255,255,.1); background:linear-gradient(120deg,rgba(32,166,83,.78),rgba(7,133,193,.78)); color:white; }
+.home .main-nav a { box-shadow:0 6px 18px rgba(0,25,40,.08); }
+.home .main-nav .nav-section-link,.home .main-nav .nav-forms-link,.home .main-nav .nav-research-link,.home .main-nav .nav-advice-link { padding:11px 18px; border:1px solid rgba(255,255,255,.18); background:linear-gradient(120deg,rgba(32,166,83,.5),rgba(7,133,193,.5)); color:white; }
 .home .main-nav .nav-section-link:hover,.home .main-nav .nav-advice-link:hover { color:white; filter:brightness(1.08); transform:translateY(-1px); }
 .menu-toggle { display:none; }
 
@@ -240,9 +240,9 @@ footer p { margin:0; color:rgba(255,255,255,.62); font-size:.82rem; }
 body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .car-map-page .site-header { justify-content:flex-end; padding:0; border:0; background:transparent; box-shadow:none; backdrop-filter:none; }
 .car-map-page .site-header .project-name { display:none; }
-.car-map-page .main-nav a { padding:11px 18px; border:1px solid rgba(255,255,255,.1); border-radius:999px; background:linear-gradient(120deg,rgba(32,166,83,.78),rgba(7,133,193,.78)); box-shadow:0 7px 20px rgba(0,20,30,.14); color:white; backdrop-filter:blur(10px); }
+.car-map-page .main-nav a { padding:11px 18px; border:1px solid rgba(255,255,255,.18); border-radius:999px; background:linear-gradient(120deg,rgba(32,166,83,.5),rgba(7,133,193,.5)); box-shadow:0 5px 16px rgba(0,20,30,.08); color:white; backdrop-filter:blur(10px); }
 .car-map-page .main-nav a:hover { color:white; filter:brightness(1.08); transform:translateY(-1px); }
-.car-map-page .main-nav .nav-advice-link,.car-map-page .main-nav .nav-providers-link,.car-map-page .main-nav .nav-coop-link { background:linear-gradient(120deg,rgba(32,166,83,.78),rgba(7,133,193,.78)); color:white; }
+.car-map-page .main-nav .nav-advice-link,.car-map-page .main-nav .nav-providers-link,.car-map-page .main-nav .nav-coop-link { background:linear-gradient(120deg,rgba(32,166,83,.5),rgba(7,133,193,.5)); color:white; }
 .car-map { position:relative; width:100%; height:100dvh; overflow:hidden; color:white; background:#0b222d; }
 .car-map::before { position:absolute; inset:-28px; content:""; background:linear-gradient(rgba(0,26,38,.68),rgba(0,26,38,.76)),url("./assets/nijmegen-luchtfoto-metterswane.png") center/cover; filter:blur(20px) saturate(.72); transform:scale(1.08); }
 .car-map-canvas { position:absolute; z-index:1; top:50%; left:50%; width:min(100vw,150dvh); aspect-ratio:3/2; overflow:hidden; border:1px solid rgba(142,229,234,.26); background:#18333d; box-shadow:0 30px 90px rgba(0,12,22,.58),0 0 0 1px rgba(0,158,172,.08); transform:translate(-50%,-50%) scale(1.38); animation:car-map-zoom-out 1.65s cubic-bezier(.16,.78,.2,1) forwards; }
