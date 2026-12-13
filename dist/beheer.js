@@ -42,7 +42,7 @@ const EDITOR_PAGES = [
 function editorPageFor(row) {
   const page = row.page || "";
   if (page.startsWith("Homepage")) return "homepage";
-  if (page.startsWith("Het project")) return "project";
+  if (page.startsWith("Het project") || page.startsWith("Meer informatie") || page.startsWith("Nu / Straks")) return "project";
   if (page.startsWith("Beveiligde bronnen")) return "bronnen";
   if (page.startsWith("Locaties deelauto’s") || row.key.startsWith("car_provider_")) return "locaties";
   if (page.startsWith("Buurtcoöperaties")) return "cooperaties";

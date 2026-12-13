@@ -71,6 +71,7 @@ if (!html.includes('nav-forms-link') || !html.includes('nav-research-link')) thr
 if (!admin.includes("Beveiligd beheer") || !admin.includes("noindex, nofollow")) throw new Error("De beveiligde beheerpagina ontbreekt.");
 if (!adminScript.includes("ALLOWED_EMAILS") || !adminScript.includes("site-assets")) throw new Error("De beheerfuncties voor toegang en bestanden ontbreken.");
 if (!admin.includes("data-page-tabs") || !adminScript.includes("EDITOR_PAGES") || !adminScript.includes("editorPageFor")) throw new Error("De indeling van Beheer per websitepagina ontbreekt.");
+if (!adminScript.includes('page.startsWith("Meer informatie")') || !adminScript.includes('page.startsWith("Nu / Straks")')) throw new Error("Oudere projectblokken worden niet bij Het project ingedeeld.");
 if (!sourcesPage.includes("noindex, nofollow, noarchive") || !sourcesPage.includes("Volledige transcripten")) throw new Error("De afgeschermde bronnenpagina ontbreekt.");
 if (!sourcesPage.includes('data-cms-key="sources_login_title"') || !sourcesPage.includes("./cms.js")) throw new Error("De teksten van de bronnenpagina zijn niet aan Beheer gekoppeld.");
 if (!sourcesScript.includes('const BUCKET = "transcripten"') || !sourcesScript.includes("expiresIn: 120")) throw new Error("De beveiligde transcriptlinks ontbreken.");
