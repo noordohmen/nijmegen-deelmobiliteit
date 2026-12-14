@@ -3,6 +3,7 @@ const field = (key, page, label, value, content_type = "textarea", sort_order = 
 export const DEFAULT_CMS_FIELDS = [
   field("home_background_image", "Homepage", "Achtergrondkaart", "./assets/nijmegen-luchtfoto-metterswane.png", "image", 10),
   field("home_background_image_v2", "Homepage", "Achtergrondkaart · nieuwe isometrische weergave", "./assets/nijmegen-luchtfoto-isometrisch.png", "image", 11),
+  field("home_background_image_v3", "Homepage", "Achtergrondkaart · schone uitgezoomde kaart", "./assets/deelautos-kaart-uitgezoomd.png", "image", 12),
   field("home_eyebrow", "Homepage", "Bovenlabel", "Van Schaeck Mathonsingel", "text", 20),
   field("home_title", "Homepage", "Hoofdtitel", "Deelmobiliteit\nin Nijmegen", "textarea", 30),
   field("home_intro", "Homepage", "Introductie", "Ontdek de plek, de betrokken partijen en de kansen voor gedeeld vervoer rond het stationsgebied.", "textarea", 40),

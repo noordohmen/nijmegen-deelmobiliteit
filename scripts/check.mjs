@@ -68,7 +68,7 @@ if (!html.includes("Deelmobiliteit<br />in Nijmegen")) throw new Error("Nieuwe h
 if (!html.includes('<a class="primary-button" href="./informatie.html">Meer informatie</a>')) throw new Error("De rode knop Meer informatie ontbreekt onder de hoofdtekst.");
 if (html.includes('class="info-shortcut"')) throw new Error("De onderste dubbele knop Meer informatie staat nog op de homepage.");
 if (!html.includes("Illustratief beeld: Deze kaart is geen officiële") || !html.includes("weergave van de toekomstige en huidige situatie.")) throw new Error("De nieuwe illustratieve kaartmelding ontbreekt op de homepage.");
-if (!html.includes('data-cms-key="home_background_image_v2"') || !carMap.includes('data-cms-key="car_map_background_image_v3"') || !carMap.includes("deelautos-kaart-uitgezoomd.png")) throw new Error("De uitgezoomde achtergrondkaart ontbreekt op de deelautokaart.");
+if (!html.includes('data-cms-key="home_background_image_v3"') || !carMap.includes('data-cms-key="car_map_background_image_v3"') || !carMap.includes("deelautos-kaart-uitgezoomd.png")) throw new Error("De uitgezoomde achtergrondkaart ontbreekt op de homepage of deelautokaart.");
 if (html.includes('class="project-name"')) throw new Error("De projectnaam linksboven staat nog op de homepage.");
 if (html.includes("Verken de kaart")) throw new Error("De knop Verken de kaart staat nog op de homepage.");
 if (!html.includes('href="./advies.html"')) throw new Error("De Advies-knop ontbreekt op de homepage.");
@@ -126,7 +126,7 @@ if (!info.includes("data-comparison-range")) throw new Error("De interactieve Nu
 if (!info.includes('data-cms-key="comparison_now_image_v4"') || !info.includes("talis-maquette-nu-isometrisch.png")) throw new Error("Het Nu-beeld gebruikt niet de nieuwe isometrische stadsweergave.");
 if (!info.includes("talis-maquette-straks.png")) throw new Error("Het maquettebeeld ontbreekt in de Nu/Straks-vergelijking.");
 if (!styles.includes("--comparison-position")) throw new Error("De visuele Nu/Straks-schuifregelaar ontbreekt.");
-if (!html.includes("nijmegen-luchtfoto-isometrisch.png")) throw new Error("Het nieuwe isometrische hoofdbeeld ontbreekt.");
+if (!html.includes("deelautos-kaart-uitgezoomd.png")) throw new Error("Het nieuwe hoofdbeeld ontbreekt.");
 if (!html.includes('style="--x:43.5%;--y:57%"')) throw new Error("Talis staat niet op de afgesproken plek.");
 if (!html.includes('style="--x:52.5%;--y:37%"')) throw new Error("Gemeente staat niet op de afgesproken plek.");
 if (!styles.includes("--talis-red:#e30613")) throw new Error("De helderrode Talis-accentkleur ontbreekt.");
