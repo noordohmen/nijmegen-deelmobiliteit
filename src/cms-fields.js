@@ -27,6 +27,8 @@ export const DEFAULT_CMS_FIELDS = [
   field("home_point_bewoners_link", "Homepage · Kaartpunt Bewoners", "Knoptekst", "Bekijk de enquêtevragen en antwoorden", "text", 132),
   field("home_point_aanbieders_link", "Homepage · Kaartpunt Deelmobiliteit vormen", "Knoptekst", "Bekijk de vormen van deelmobiliteit", "text", 133),
   field("home_point_metterswane_link", "Homepage · Kaartpunt Metterswane", "Knoptekst", "Lees over Metterswane", "text", 134),
+  field("home_point_gemeente_description_v2", "Homepage · Kaartpunt Gemeente Nijmegen", "Toelichting", "De Gemeente is ook op zoek naar een oplossing voor deelmobiliteit en een toenemende parkeerdruk.", "textarea", 140),
+  field("home_point_bewoners_description_v2", "Homepage · Kaartpunt Bewoners", "Toelichting", "De wensen en behoeften van bewoners zijn meegenomen via stellingen en enquêtevragen.", "textarea", 141),
   field("project_hero_image", "Het project · Afbeeldingen", "Afbeelding naast de hoofdtitel", "./assets/onderzoek-deelauto-eenvoudig.png", "image", 1),
   field("comparison_title", "Het project · Nu / Straks", "Titel", "Nu / Straks", "text", 2),
   field("comparison_intro", "Het project · Nu / Straks", "Introductie", "Schuif over het beeld om de huidige situatie te vergelijken met de witte maquette. De maquette laat de voorlopige bouwmassa zien en is geen definitief ontwerp.", "textarea", 3),
