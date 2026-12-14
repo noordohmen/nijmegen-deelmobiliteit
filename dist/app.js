@@ -1,5 +1,5 @@
 const points = {
-  talis: { kicker: "Woningcorporatie", title: "Talis", description: "Onderzoekt hoe deelmobiliteit kan aansluiten bij het nieuwe wonen aan de singel en bij een bereikbare, leefbare buurt.", tags: ["Wonen", "Leefbaarheid"], href: "./informatie.html", linkLabel: "Lees meer over het project" },
+  talis: { kicker: "Woningcorporatie", title: "Nieuwbouw", description: "Op deze locatie komen 140 nieuwbouwwoningen voor sociale huur.", tags: ["140 woningen", "Sociale huur"], href: "./informatie.html", linkLabel: "Lees meer over het project" },
   gemeente: { kicker: "Publieke ruimte", title: "Gemeente Nijmegen", description: "Kijkt vanuit bereikbaarheid, openbare ruimte en de verbinding met het bredere mobiliteitsnetwerk van de stad.", tags: ["Stad", "Bereikbaarheid"], href: "./onderzoek.html", linkLabel: "Bekijk het onderzoek" },
   bewoners: { kicker: "Dagelijks gebruik", title: "Bewoners", description: "Hun dagelijkse ritten, wensen en drempels bepalen of een gedeelde auto, fiets of ander vervoermiddel werkelijk past.", tags: ["Gebruik", "Toegankelijkheid"], href: "./onderzoek.html#enquete-antwoorden", linkLabel: "Bekijk de enquêtevragen en antwoorden" },
   aanbieders: { kicker: "Mobiliteitsaanbod", title: "Deelmobiliteit vormen", description: "Bekijk welke commerciële, coöperatieve en particuliere vormen van deelmobiliteit mogelijk zijn.", tags: ["Vormen", "Haalbaarheid"], href: "./vormen.html", linkLabel: "Bekijk de vormen van deelmobiliteit" },
@@ -18,9 +18,10 @@ function showPoint(id, { focusPanel = false } = {}) {
   const kicker = panel.querySelector("[data-kicker]");
   const title = panel.querySelector("[data-title]");
   const description = panel.querySelector("[data-description]");
-  kicker.textContent = cmsText(`home_point_${id}_kicker`, point.kicker);
-  title.textContent = cmsText(`home_point_${id}_title`, point.title);
-  description.textContent = cmsText(`home_point_${id}_description`, point.description);
+  const cmsPrefix = id === "talis" ? "home_point_talis_v2" : `home_point_${id}`;
+  kicker.textContent = cmsText(`${cmsPrefix}_kicker`, point.kicker);
+  title.textContent = cmsText(`${cmsPrefix}_title`, point.title);
+  description.textContent = cmsText(`${cmsPrefix}_description`, point.description);
   kicker.hidden = !kicker.textContent.trim();
   title.hidden = !title.textContent.trim();
   description.hidden = !description.textContent.trim();
@@ -31,7 +32,7 @@ function showPoint(id, { focusPanel = false } = {}) {
   }
   panel.querySelector("[data-note]").textContent = cmsText("home_map_note", "De punten tonen thema’s en betrokkenen; ze zijn geen officiële locatieaanduidingen.");
   panel.querySelector("[data-tags]").replaceChildren(...point.tags.map((tag, index) => {
-    const value = cmsText(`home_point_${id}_tag_${index + 1}`, tag);
+    const value = cmsText(`${cmsPrefix}_tag_${index + 1}`, tag);
     const span = document.createElement("span");
     span.textContent = value;
     return span;

@@ -57,10 +57,10 @@ if (markers !== 5) throw new Error(`Verwacht 5 kaartpunten, vond ${markers}.`);
 if (carMarkers !== 24) throw new Error(`Verwacht 24 getekende deelautolocaties, vond ${carMarkers}.`);
 if (!html.includes('href="./deelautos.html"')) throw new Error("Link naar de deelautokaart ontbreekt.");
 if (html.includes('data-point="station"')) throw new Error("Kaartpunt Station moet verwijderd zijn.");
-for (const markerLabel of ["Bewoners", "Deelmobiliteit vormen", "Metterswane", "Gemeente", "Talis"]) {
+for (const markerLabel of ["Bewoners", "Deelmobiliteit vormen", "Metterswane", "Gemeente", "Nieuwbouw"]) {
   if (!html.includes(`>${markerLabel}</span>`)) throw new Error(`Kaartpunt ${markerLabel} ontbreekt.`);
 }
-if (!html.includes('data-cms-key="home_point_talis_title"') || !html.includes('data-cms-key="home_point_aanbieders_title"')) throw new Error("De zichtbare kaartpuntnamen zijn niet aan Beheer gekoppeld.");
+if (!html.includes('data-cms-key="home_point_talis_v2_title"') || !html.includes('data-cms-key="home_point_aanbieders_title"')) throw new Error("De zichtbare kaartpuntnamen zijn niet aan Beheer gekoppeld.");
 if (!appScript.includes('marker.addEventListener("mouseenter"') || !appScript.includes('marker.addEventListener("focus"')) throw new Error("Het informatievenster opent niet meer bij aanwijzen of toetsenbordfocus.");
 if (!styles.includes('background:transparent; border-color:var(--marker-color)')) throw new Error("De kaartpunten hebben geen transparante, gekleurde randstijl.");
 if (!html.includes('href="./onderzoek.html#enquete-antwoorden"') || !html.includes('href="./onderzoek.html#metterswane"') || !html.includes('href="./vormen.html"')) throw new Error("Een bestemming van de vernieuwde kaartpunten ontbreekt.");
@@ -127,7 +127,7 @@ if (!info.includes('data-cms-key="comparison_now_image_v4"') || !info.includes("
 if (!info.includes("talis-maquette-straks.png")) throw new Error("Het maquettebeeld ontbreekt in de Nu/Straks-vergelijking.");
 if (!styles.includes("--comparison-position")) throw new Error("De visuele Nu/Straks-schuifregelaar ontbreekt.");
 if (!html.includes("deelautos-kaart-uitgezoomd.png")) throw new Error("Het nieuwe hoofdbeeld ontbreekt.");
-if (!html.includes('style="--x:43.5%;--y:57%"')) throw new Error("Talis staat niet op de afgesproken plek.");
+if (!html.includes('style="--x:42.5%;--y:58%"')) throw new Error("Nieuwbouw staat niet op de afgesproken plek.");
 if (!html.includes('style="--x:52.5%;--y:37%"')) throw new Error("Gemeente staat niet op de afgesproken plek.");
 if (!styles.includes("--talis-red:#e30613")) throw new Error("De helderrode Talis-accentkleur ontbreekt.");
 if (styles.includes("#ee3b75")) throw new Error("De oude roze accentkleur is nog aanwezig.");
