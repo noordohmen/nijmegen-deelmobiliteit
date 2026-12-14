@@ -1,9 +1,9 @@
 const points = {
-  talis: { kicker: "Woningcorporatie", title: "Talis", description: "Onderzoekt hoe deelmobiliteit kan aansluiten bij het nieuwe wonen aan de singel en bij een bereikbare, leefbare buurt.", tags: ["Wonen", "Leefbaarheid"] },
-  gemeente: { kicker: "Publieke ruimte", title: "Gemeente Nijmegen", description: "Kijkt vanuit bereikbaarheid, openbare ruimte en de verbinding met het bredere mobiliteitsnetwerk van de stad.", tags: ["Stad", "Bereikbaarheid"] },
-  bewoners: { kicker: "Dagelijks gebruik", title: "Bewoners", description: "Hun dagelijkse ritten, wensen en drempels bepalen of een gedeelde auto, fiets of ander vervoermiddel werkelijk past.", tags: ["Gebruik", "Toegankelijkheid"] },
-  aanbieders: { kicker: "Mobiliteitsaanbod", title: "Aanbieders deelauto’s", description: "Kunnen inzicht geven in kansrijke vormen van aanbod, een praktische locatie en de voorwaarden voor betrouwbaar gebruik.", tags: ["Aanbod", "Haalbaarheid"] },
-  metterswane: { kicker: "Gebiedsontwikkeling", title: "Metterswane", description: "Een ontwikkeling in de directe stationsomgeving die het gesprek over wonen, voorzieningen en mobiliteit in het gebied versterkt.", tags: ["Gebied", "Samenhang"] }
+  talis: { kicker: "Woningcorporatie", title: "Talis", description: "Onderzoekt hoe deelmobiliteit kan aansluiten bij het nieuwe wonen aan de singel en bij een bereikbare, leefbare buurt.", tags: ["Wonen", "Leefbaarheid"], href: "./informatie.html", linkLabel: "Lees meer over het project" },
+  gemeente: { kicker: "Publieke ruimte", title: "Gemeente Nijmegen", description: "Kijkt vanuit bereikbaarheid, openbare ruimte en de verbinding met het bredere mobiliteitsnetwerk van de stad.", tags: ["Stad", "Bereikbaarheid"], href: "./onderzoek.html", linkLabel: "Bekijk het onderzoek" },
+  bewoners: { kicker: "Dagelijks gebruik", title: "Bewoners", description: "Hun dagelijkse ritten, wensen en drempels bepalen of een gedeelde auto, fiets of ander vervoermiddel werkelijk past.", tags: ["Gebruik", "Toegankelijkheid"], href: "./onderzoek.html#enquete-antwoorden", linkLabel: "Bekijk de enquêtevragen en antwoorden" },
+  aanbieders: { kicker: "Mobiliteitsaanbod", title: "Deelmobiliteit vormen", description: "Bekijk welke commerciële, coöperatieve en particuliere vormen van deelmobiliteit mogelijk zijn.", tags: ["Vormen", "Haalbaarheid"], href: "./vormen.html", linkLabel: "Bekijk de vormen van deelmobiliteit" },
+  metterswane: { kicker: "Gebiedsontwikkeling", title: "Metterswane", description: "Een grote ontwikkeling aan de overkant van de straat waar deelmobiliteit eveneens onderdeel is van het mobiliteitsconcept.", tags: ["Gebied", "Samenhang"], href: "./onderzoek.html#metterswane", linkLabel: "Lees over Metterswane" }
 };
 
 const cmsText = (key, fallback) => window.siteCms?.get(key, fallback) ?? fallback;
@@ -18,6 +18,11 @@ function showPoint(id, { focusPanel = false } = {}) {
   panel.querySelector("[data-kicker]").textContent = cmsText(`home_point_${id}_kicker`, point.kicker);
   panel.querySelector("[data-title]").textContent = cmsText(`home_point_${id}_title`, point.title);
   panel.querySelector("[data-description]").textContent = cmsText(`home_point_${id}_description`, point.description);
+  const panelLink = panel.querySelector(".panel-link");
+  if (panelLink) {
+    panelLink.href = point.href;
+    panelLink.textContent = point.linkLabel;
+  }
   panel.querySelector("[data-note]").textContent = cmsText("home_map_note", "De punten tonen thema’s en betrokkenen; ze zijn geen officiële locatieaanduidingen.");
   panel.querySelector("[data-tags]").replaceChildren(...point.tags.map((tag, index) => {
     const span = document.createElement("span");
@@ -34,7 +39,7 @@ function showPoint(id, { focusPanel = false } = {}) {
   if (focusPanel) panel.focus({ preventScroll: true });
 }
 
-markers.forEach((marker) => marker.addEventListener("click", () => showPoint(marker.dataset.point)));
+markers.filter((marker) => marker.matches("button")).forEach((marker) => marker.addEventListener("click", () => showPoint(marker.dataset.point)));
 document.querySelectorAll("[data-explore]").forEach((button) => button.addEventListener("click", () => {
   mapHome?.classList.add("explore-mode");
   showPoint("talis");
