@@ -27,7 +27,7 @@ function showPoint(id, { focusPanel = false } = {}) {
   const panelLink = panel.querySelector(".panel-link");
   if (panelLink) {
     panelLink.href = point.href;
-    panelLink.textContent = point.linkLabel;
+    panelLink.textContent = cmsText(`home_point_${id}_link`, point.linkLabel);
   }
   panel.querySelector("[data-note]").textContent = cmsText("home_map_note", "De punten tonen thema’s en betrokkenen; ze zijn geen officiële locatieaanduidingen.");
   panel.querySelector("[data-tags]").replaceChildren(...point.tags.map((tag, index) => {

@@ -77,7 +77,9 @@ function cleanText(value) {
 function fieldLabel(element, value) {
   const type = LABELS[element.tagName] || "Tekst";
   const summary = value.length > 72 ? `${value.slice(0, 69)}…` : value;
-  return `${type}: ${summary}`;
+  const section = element.closest("section, main, header, footer");
+  const heading = section?.querySelector("h1, h2, h3")?.textContent?.replace(/\s+/g, " ").trim();
+  return `${type}${heading ? ` · ${heading.slice(0, 48)}${heading.length > 48 ? "…" : ""}` : ""}: ${summary}`;
 }
 
 export function currentPageSlug(pathname = window.location.pathname) {
