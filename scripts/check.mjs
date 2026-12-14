@@ -54,7 +54,7 @@ const styles = await readFile(resolve(root, "src/styles.css"), "utf8");
 const markers = [...html.matchAll(/data-point="/g)].length;
 const carMarkers = [...carMap.matchAll(/data-provider="/g)].length;
 if (markers !== 5) throw new Error(`Verwacht 5 kaartpunten, vond ${markers}.`);
-if (carMarkers !== 10) throw new Error(`Verwacht 10 getekende deelautolocaties, vond ${carMarkers}.`);
+if (carMarkers !== 24) throw new Error(`Verwacht 24 getekende deelautolocaties, vond ${carMarkers}.`);
 if (!html.includes('href="./deelautos.html"')) throw new Error("Link naar de deelautokaart ontbreekt.");
 if (html.includes('data-point="station"')) throw new Error("Kaartpunt Station moet verwijderd zijn.");
 for (const markerLabel of ["Bewoners", "Deelmobiliteit vormen", "Metterswane", "Gemeente", "Talis"]) {
