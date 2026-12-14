@@ -15,9 +15,15 @@ const markers = [...document.querySelectorAll("[data-point]")];
 function showPoint(id, { focusPanel = false } = {}) {
   const point = points[id];
   if (!point || !panel) return;
-  panel.querySelector("[data-kicker]").textContent = cmsText(`home_point_${id}_kicker`, point.kicker);
-  panel.querySelector("[data-title]").textContent = cmsText(`home_point_${id}_title`, point.title);
-  panel.querySelector("[data-description]").textContent = cmsText(`home_point_${id}_description`, point.description);
+  const kicker = panel.querySelector("[data-kicker]");
+  const title = panel.querySelector("[data-title]");
+  const description = panel.querySelector("[data-description]");
+  kicker.textContent = cmsText(`home_point_${id}_kicker`, point.kicker);
+  title.textContent = cmsText(`home_point_${id}_title`, point.title);
+  description.textContent = cmsText(`home_point_${id}_description`, point.description);
+  kicker.hidden = !kicker.textContent.trim();
+  title.hidden = !title.textContent.trim();
+  description.hidden = !description.textContent.trim();
   const panelLink = panel.querySelector(".panel-link");
   if (panelLink) {
     panelLink.href = point.href;
@@ -25,10 +31,11 @@ function showPoint(id, { focusPanel = false } = {}) {
   }
   panel.querySelector("[data-note]").textContent = cmsText("home_map_note", "De punten tonen thema’s en betrokkenen; ze zijn geen officiële locatieaanduidingen.");
   panel.querySelector("[data-tags]").replaceChildren(...point.tags.map((tag, index) => {
+    const value = cmsText(`home_point_${id}_tag_${index + 1}`, tag);
     const span = document.createElement("span");
-    span.textContent = cmsText(`home_point_${id}_tag_${index + 1}`, tag);
+    span.textContent = value;
     return span;
-  }));
+  }).filter((span) => span.textContent.trim()));
   markers.forEach((marker) => {
     const active = marker.dataset.point === id;
     marker.classList.toggle("is-active", active);
