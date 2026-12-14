@@ -56,7 +56,10 @@ if (markers !== 5) throw new Error(`Verwacht 5 kaartpunten, vond ${markers}.`);
 if (carMarkers !== 10) throw new Error(`Verwacht 10 getekende deelautolocaties, vond ${carMarkers}.`);
 if (!html.includes('href="./deelautos.html"')) throw new Error("Link naar de deelautokaart ontbreekt.");
 if (html.includes('data-point="station"')) throw new Error("Kaartpunt Station moet verwijderd zijn.");
-if (!html.includes("Aanbieders deelauto’s")) throw new Error("Naam Aanbieders deelauto’s ontbreekt.");
+for (const markerLabel of ["Bewoners", "Deelmobiliteit vormen", "Metterswane", "Gemeente", "Talis"]) {
+  if (!html.includes(`class="marker-core">${markerLabel}`)) throw new Error(`Kaartpunt ${markerLabel} ontbreekt.`);
+}
+if (!html.includes('href="./onderzoek.html#enquete-antwoorden"') || !html.includes('href="./onderzoek.html#metterswane"') || !html.includes('href="./vormen.html"')) throw new Error("Een bestemming van de vernieuwde kaartpunten ontbreekt.");
 if (!html.includes("Deelmobiliteit<br />in Nijmegen")) throw new Error("Nieuwe hoofdtitel ontbreekt.");
 if (!html.includes('<a class="primary-button" href="./informatie.html">Meer informatie</a>')) throw new Error("De rode knop Meer informatie ontbreekt onder de hoofdtekst.");
 if (html.includes('class="info-shortcut"')) throw new Error("De onderste dubbele knop Meer informatie staat nog op de homepage.");
@@ -105,6 +108,8 @@ if (!providers.includes("./cms.js")) throw new Error("De aanbiederspagina is nie
 if (![carMap, carMapScript, cooperatives].every((source) => source.includes("aanbieders.html"))) throw new Error("Niet alle routes verwijzen naar de uitgebreide aanbiederspagina.");
 if (types.includes("Ons onderzoek en de resultaten") || types.includes("Wordt als volgende pagina toegevoegd")) throw new Error("Het verwijderde vervolgblok staat nog op de Vormen-pagina.");
 if (!research.includes("Vier bronnen, één samenhangende analyse") || !research.includes("Zes patronen keren steeds terug")) throw new Error("De kerninhoud van de onderzoekspagina ontbreekt.");
+if (!research.includes('id="metterswane"') || !research.includes('data-cms-key="research_metterswane_body"') || !research.includes("grote gebiedsontwikkeling aan de overkant")) throw new Error("Het onderzoeksblok over Metterswane ontbreekt of is niet aan Beheer gekoppeld.");
+if (!research.includes('id="enquete-antwoorden"')) throw new Error("De kaartlink naar de enquête-antwoorden ontbreekt.");
 if (!info.includes("onderzoek-deelauto-eenvoudig.png") || !info.includes('data-cms-key="project_hero_image"')) throw new Error("De eenvoudige deelauto-afbeelding ontbreekt naast de hoofdtitel op de projectpagina of is niet aan Beheer gekoppeld.");
 if (research.includes('class="research-visual"')) throw new Error("De losse deelauto-afbeelding staat nog op de onderzoekspagina.");
 for (const page of [research, advice]) {
