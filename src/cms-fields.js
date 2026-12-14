@@ -34,6 +34,7 @@ export const DEFAULT_CMS_FIELDS = [
   field("comparison_future_image_v2", "Het project · Nu / Straks", "Afbeelding toekomstige situatie", "./assets/talis-maquette-straks.png?v=20261213-2", "image", 5),
   field("car_map_background_image_v3", "Locaties deelauto’s", "Achtergrondkaart · uitgezoomde locaties", "./assets/deelautos-kaart-uitgezoomd.png", "image", 6),
   field("car_map_note", "Locaties deelauto’s", "Toelichting kaartpunten", "De punten zijn geplaatst op basis van de locaties van de websites van de aanbieders. Locaties kunnen na wijzigingen van de aanbieders afwijken van de kaart; bekijk voor actuele locaties, prijzen en beschikbaarheid altijd de website of app van de aanbieder.", "textarea", 7),
+  field("car_map_note_v2", "Locaties deelauto’s", "Korte toelichting kaartpunten", "Locaties zijn gebaseerd op aanbiederwebsites en kunnen wijzigen. Controleer actuele locaties, prijzen en beschikbaarheid altijd in de app of op de website.", "textarea", 8),
   field("project_hero_title", "Het project", "Hoofdtitel", "Van wonen naar bereikbare mobiliteit.", "textarea", 10),
   field("project_hero_intro", "Het project", "Introductie", "Talis onderzoekt hoe 140 nieuwe woningen aan de Van Schaeck Mathonsingel bereikbaar kunnen blijven met minder nadruk op de eigen auto en meer ruimte voor lopen, fietsen, openbaar vervoer en deelmobiliteit.", "textarea", 20),
   field("project_fact_homes", "Het project", "Kerncijfer woningen", "140", "text", 30),
