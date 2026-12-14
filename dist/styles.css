@@ -57,7 +57,7 @@ h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-sp
 .illustration-note { position:absolute; z-index:6; right:18px; bottom:18px; width:fit-content; margin:0; padding:7px 12px; border:1px solid rgba(255,255,255,.25); border-radius:999px; background:rgba(12,31,38,.68); color:rgba(255,255,255,.82); font-size:.65rem; line-height:1.35; text-align:center; backdrop-filter:blur(8px); transition:opacity .2s ease; }
 .illustration-note span { display:block; }
 .map-home.panel-open .illustration-note { opacity:0; pointer-events:none; }
-.map-instruction { position:absolute; z-index:6; left:2vw; top:86px; margin:0; padding:8px 13px; border-radius:999px; background:rgba(0,72,112,.82); font-size:.78rem; }
+.map-instruction { position:absolute; z-index:6; left:2vw; top:58px; margin:0; padding:8px 13px; border-radius:999px; background:rgba(0,72,112,.82); font-size:.78rem; }
 .map-points { position:absolute; inset:0; z-index:5; }
 .map-marker { --marker-color:#fff; position:absolute; left:var(--x); top:var(--y); width:max-content; height:44px; padding:0; border:0; border-radius:999px; color:white; background:transparent; text-decoration:none; transform:translate(-50%,-50%); }
 .map-marker[data-point="talis"] { --marker-color:#e30613; }
@@ -91,7 +91,7 @@ h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-sp
 .info-hero h1 { max-width:760px; font-size:clamp(3.2rem,6vw,6.8rem); }
 .info-hero>div>p:not(.eyebrow) { max-width:650px; color:rgba(255,255,255,.82); font-size:1.15rem; }
 .info-hero figure { margin:0; overflow:hidden; border-radius:26px; background:#003e63; box-shadow:var(--shadow); }
-.info-hero figure img { display:block; width:100%; height:auto; max-height:470px; box-sizing:border-box; padding:18px; border-radius:22px; object-fit:contain; object-position:center; }
+.info-hero figure img { display:block; width:100%; height:auto; max-height:470px; box-sizing:border-box; padding:18px; border-radius:26px; clip-path:inset(0 round 26px); object-fit:contain; object-position:center; }
 .info-hero figcaption { padding:11px 16px; color:rgba(255,255,255,.68); font-size:.78rem; }
 .project-hero { background:radial-gradient(circle at 82% 18%,rgba(0,158,172,.72),transparent 30%),linear-gradient(125deg,#063552,#0072b2 60%,#006873); }
 .project-summary { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; color:white; background:#0b3e57; }
@@ -148,6 +148,9 @@ h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-sp
 .resident-guide-card strong { display:block; margin-bottom:10px; font:700 1.25rem/1.2 Manrope,sans-serif; }
 .resident-guide-card p { color:rgba(255,255,255,.82); }
 .resident-guide-card .primary-button { margin-top:12px; color:#063552; background:white; }
+.first-use-checklist { display:grid; gap:10px; margin:18px 0 20px; padding:0; list-style:none; }
+.first-use-checklist li { position:relative; padding-left:28px; color:#5c6e71; }
+.first-use-checklist li::before { position:absolute; left:0; top:.05em; content:"✓"; color:#20a653; font-weight:900; }
 .project-prose { max-width:790px; }
 .project-prose .lead,.objective-content .lead { margin-top:0; color:var(--ink); font-size:clamp(1.2rem,2vw,1.65rem); line-height:1.45; }
 .project-prose>p:not(.lead),.objective-content>p:not(.lead) { color:#58686b; }
@@ -374,9 +377,9 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .how-to-share-steps li::before { content:counter(steps,decimal-leading-zero); display:block; margin-bottom:28px; color:#009eac; font:800 1rem/1 Manrope,sans-serif; }
 .how-to-share-steps strong { display:block; margin-bottom:10px; font:800 1.05rem/1.2 Manrope,sans-serif; }
 .how-to-share-steps p { margin:0; color:#5c6e71; font-size:.94rem; }
-.how-to-share-note { max-width:900px; padding:22px 26px; border-left:5px solid #f2a900; border-radius:0 18px 18px 0; background:#fff8df; }
+.how-to-share-note { max-width:900px; padding:22px 26px; border-left:5px solid #20a653; border-radius:0 18px 18px 0; background:#e8f6ee; }
 .how-to-share-note strong { font:800 1.05rem/1.2 Manrope,sans-serif; }
-.how-to-share-note p { margin:8px 0 0; color:#5b512e; }
+.how-to-share-note p { margin:8px 0 0; color:#28553a; }
 .first-use-alternatives { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:42px; }
 .first-use-alternatives article { padding:30px; border:1px solid var(--line); border-radius:24px; background:white; }
 .first-use-alternatives .eyebrow { margin-bottom:18px; }
