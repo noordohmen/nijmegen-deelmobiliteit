@@ -27,6 +27,8 @@ export const DEFAULT_CMS_FIELDS = [
   field("home_point_bewoners_link", "Homepage · Kaartpunt Bewoners", "Knoptekst", "Bekijk de enquêtevragen en antwoorden", "text", 132),
   field("home_point_aanbieders_link", "Homepage · Kaartpunt Deelmobiliteit vormen", "Knoptekst", "Bekijk de vormen van deelmobiliteit", "text", 133),
   field("home_point_metterswane_link", "Homepage · Kaartpunt Metterswane", "Knoptekst", "Lees over Metterswane", "text", 134),
+  field("home_point_gemeente_description_v2", "Homepage · Kaartpunt Gemeente Nijmegen", "Toelichting", "De Gemeente is ook op zoek naar een oplossing voor deelmobiliteit en een toenemende parkeerdruk.", "textarea", 140),
+  field("home_point_bewoners_description_v2", "Homepage · Kaartpunt Bewoners", "Toelichting", "De wensen en behoeften van bewoners zijn meegenomen via stellingen en enquêtevragen.", "textarea", 141),
   field("project_hero_image", "Het project · Afbeeldingen", "Afbeelding naast de hoofdtitel", "./assets/onderzoek-deelauto-eenvoudig.png", "image", 1),
   field("comparison_title", "Het project · Nu / Straks", "Titel", "Nu / Straks", "text", 2),
   field("comparison_intro", "Het project · Nu / Straks", "Introductie", "Schuif over het beeld om de huidige situatie te vergelijken met de witte maquette. De maquette laat de voorlopige bouwmassa zien en is geen definitief ontwerp.", "textarea", 3),
@@ -85,6 +87,19 @@ export const DEFAULT_CMS_FIELDS = [
   ].map((value, index) => field(`project_challenge_point_${index + 1}`, "Het project · Uitdaging", `Aandachtspunt ${index + 1}`, value, "textarea", 200 + index)),
   field("project_area_title", "Het project · Uitdaging", "Titel gebiedsoplossing", "Een gebiedsoplossing kan kansrijker zijn.", "text", 210),
   field("project_area_body", "Het project · Uitdaging", "Tekst gebiedsoplossing", "Door mobiliteit niet per gebouw maar voor de stationsomgeving te organiseren, kan een breder gebruikersbestand ontstaan. Samenwerking met onder meer Metterswane wordt daarom verkend.", "textarea", 220),
+  field("project_challenge_lead_v2", "Het project · Uitdaging", "Inleiding", "Op deze centrale locatie is geen ruimte voor een traditionele oplossing met één parkeerplaats per woning. Daarom onderzoeken studenten van de HAN een mobiliteitsconcept met lopen, fietsen, openbaar vervoer en deelmobiliteit.", "textarea", 221),
+  field("project_challenge_body_v2", "Het project · Uitdaging", "Parkeren en deelauto's", "De parkeernorm in Nijmegen is nu 0,7 auto per woning, waarvan 0,5 voor bewoners. Volgens het beleid van de Gemeente Nijmegen moeten er bij deze 140 woningen 18 deelauto's beschikbaar komen.", "textarea", 222),
+  field("research_implementation_eyebrow", "Onderzoek · Van inzicht naar uitvoering", "Bovenlabel", "Van inzicht naar uitvoering", "text", 960),
+  field("research_implementation_title", "Onderzoek · Van inzicht naar uitvoering", "Titel", "Wat moet in het onderzoek worden uitgewerkt?", "textarea", 961),
+  ...[
+    "Kleinschalig starten en op basis van werkelijk gebruik opschalen.",
+    "Openbaar gebruik door bewoners, buurtbewoners, bedrijven en reizigers onderzoeken.",
+    "Samenwerking met nabijgelegen ontwikkelingen en mobiliteitsaanbieders verkennen.",
+    "Zichtbare, toegankelijke standplaatsen en betaalbare tarieven organiseren.",
+    "Beheer, onderhoud, risicoverdeling en monitoring vooraf vastleggen."
+  ].map((value, index) => field(`research_implementation_point_${index + 1}`, "Onderzoek · Van inzicht naar uitvoering", `Onderzoekspunt ${index + 1}`, value, "textarea", 962 + index)),
+  field("research_area_title", "Onderzoek · Van inzicht naar uitvoering", "Gebiedsoplossing · titel", "Een gebiedsoplossing kan kansrijker zijn.", "text", 967),
+  field("research_area_body", "Onderzoek · Van inzicht naar uitvoering", "Gebiedsoplossing · tekst", "Door mobiliteit niet per gebouw maar voor de stationsomgeving te organiseren, kan een breder gebruikersbestand ontstaan. Samenwerking met onder meer Metterswane wordt daarom verkend.", "textarea", 968),
   field("project_objective_title", "Het project · Doel", "Titel", "Een uitvoerbaar advies voor Talis.", "textarea", 230),
   field("project_objective_intro", "Het project · Doel", "Introductie", "Het onderzoek moet Talis adviseren welke vorm van deelmobiliteit haalbaar is voor de 140 woningen aan de Van Schaeck Mathonsingel.", "textarea", 240),
   ...[

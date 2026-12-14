@@ -1,13 +1,16 @@
 const points = {
   talis: { kicker: "Woningcorporatie", title: "Nieuwbouw", description: "Op deze locatie komen 140 nieuwbouwwoningen voor sociale huur.", tags: ["140 woningen", "Sociale huur"], href: "./informatie.html", linkLabel: "Lees meer over het project" },
-  gemeente: { kicker: "Publieke ruimte", title: "Gemeente Nijmegen", description: "Kijkt vanuit bereikbaarheid, openbare ruimte en de verbinding met het bredere mobiliteitsnetwerk van de stad.", tags: ["Stad", "Bereikbaarheid"], href: "./onderzoek.html", linkLabel: "Bekijk het onderzoek" },
-  bewoners: { kicker: "Dagelijks gebruik", title: "Bewoners", description: "Hun dagelijkse ritten, wensen en drempels bepalen of een gedeelde auto, fiets of ander vervoermiddel werkelijk past.", tags: ["Gebruik", "Toegankelijkheid"], href: "./onderzoek.html#enquete-antwoorden", linkLabel: "Bekijk de enquêtevragen en antwoorden" },
-  aanbieders: { kicker: "Mobiliteitsaanbod", title: "Deelmobiliteit vormen", description: "Bekijk welke commerciële, coöperatieve en particuliere vormen van deelmobiliteit mogelijk zijn.", tags: ["Vormen", "Haalbaarheid"], href: "./vormen.html", linkLabel: "Bekijk de vormen van deelmobiliteit" },
-  metterswane: { kicker: "Gebiedsontwikkeling", title: "Metterswane", description: "Een grote ontwikkeling aan de overkant van de straat waar deelmobiliteit eveneens onderdeel is van het mobiliteitsconcept.", tags: ["Gebied", "Samenhang"], href: "./onderzoek.html#metterswane", linkLabel: "Lees over Metterswane" }
+  gemeente: { kicker: "", title: "Gemeente Nijmegen", description: "De Gemeente is ook op zoek naar een oplossing voor deelmobiliteit en een toenemende parkeerdruk.", tags: [], href: "./onderzoek.html", linkLabel: "Bekijk het onderzoek" },
+  bewoners: { kicker: "", title: "Bewoners", description: "De wensen en behoeften van bewoners zijn meegenomen via stellingen en enquêtevragen.", tags: [], href: "./onderzoek.html#enquete-antwoorden", linkLabel: "Bekijk de enquêtevragen en antwoorden" },
+  aanbieders: { kicker: "", title: "Deelmobiliteit vormen", description: "Bekijk welke commerciële, coöperatieve en particuliere vormen van deelmobiliteit mogelijk zijn.", tags: [], href: "./vormen.html", linkLabel: "Bekijk de vormen van deelmobiliteit" },
+  metterswane: { kicker: "", title: "Metterswane", description: "Een grote ontwikkeling aan de overkant van de straat waar deelmobiliteit eveneens onderdeel is van het mobiliteitsconcept.", tags: [], href: "./onderzoek.html#metterswane", linkLabel: "Lees over Metterswane" }
 };
 
 const cmsText = (key, fallback) => window.siteCms?.get(key, fallback) ?? fallback;
 const cmsPointText = (id, suffix, fallback) => {
+  if (["talis", "gemeente", "bewoners", "aanbieders", "metterswane"].includes(id) && suffix === "kicker") return "";
+  if (["talis", "gemeente", "bewoners", "aanbieders", "metterswane"].includes(id) && suffix.startsWith("tag_")) return "";
+  if (["gemeente", "bewoners"].includes(id) && suffix === "description") return cmsText(`home_point_${id}_description_v2`, fallback);
   if (id !== "talis") return cmsText(`home_point_${id}_${suffix}`, fallback);
   const updated = window.siteCms?.get(`home_point_talis_v2_${suffix}`, null);
   return updated === null ? cmsText(`home_point_talis_${suffix}`, fallback) : updated;
