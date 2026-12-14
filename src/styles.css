@@ -112,15 +112,15 @@ h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-sp
 .stakeholders { color:white; background:var(--ink); }
 .section-heading.compact { max-width:780px; margin-bottom:60px; }
 .stakeholder-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
-.stakeholder-card { position:relative; min-height:300px; padding:36px; overflow:hidden; border-radius:var(--radius); background:var(--talis-blue); }
-.stakeholder-card.featured { min-height:420px; grid-row:span 2; background:var(--talis-teal); }
+.stakeholder-card { position:relative; min-height:250px; padding:24px; overflow:hidden; border-radius:var(--radius); background:var(--talis-blue); }
+.stakeholder-card.featured { min-height:340px; grid-row:span 2; background:var(--talis-teal); }
 .stakeholder-card.turquoise { background:#007f8a; }
 .stakeholder-card.light-card { color:var(--ink); background:white; }
-.stakeholder-card h3 { max-width:480px; margin-top:30px; font-size:clamp(1.8rem,3vw,3.2rem); }
+.stakeholder-card h3 { max-width:480px; margin-top:22px; font-size:clamp(1.8rem,3vw,3.2rem); }
 .stakeholder-card p { max-width:500px; color:rgba(255,255,255,.76); }
 .stakeholder-card.light-card p { color:var(--ink-soft); }
 .card-label { font-size:.76rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.72; }
-.stakeholder-card a { position:absolute; left:36px; bottom:34px; padding-bottom:4px; border-bottom:1px solid currentColor; font-weight:700; text-decoration:none; }
+.stakeholder-card a { position:absolute; left:24px; bottom:24px; padding-bottom:4px; border-bottom:1px solid currentColor; font-weight:700; text-decoration:none; }
 .comparison { display:grid; grid-template-columns:.75fr 1.25fr; align-items:center; gap:8vw; }
 .comparison-copy>p:not(.eyebrow) { color:#627174; }
 .status-pill { display:inline-flex; align-items:center; gap:9px; margin-top:24px; padding:9px 13px; border:1px solid var(--line); border-radius:999px; font-size:.82rem; }
@@ -637,8 +637,8 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .principles { grid-template-columns:1fr; }
   .principles div { display:grid; grid-template-columns:90px 1fr; gap:14px; }
   .stakeholder-grid { grid-template-columns:1fr; }
-  .stakeholder-card,.stakeholder-card.featured { min-height:340px; grid-row:auto; padding:28px; }
-  .stakeholder-card a { left:28px; bottom:28px; }
+  .stakeholder-card,.stakeholder-card.featured { min-height:280px; grid-row:auto; padding:24px; }
+  .stakeholder-card a { left:24px; bottom:24px; }
   .comparison { gap:44px; }
   .comparison-frame { min-height:0; aspect-ratio:4/3; }
   .comparison-image { object-position:center; transform:scale(1.8); transform-origin:39% 52%; }
