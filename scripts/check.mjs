@@ -144,7 +144,7 @@ for (const page of [html, info, types, research, advice, carMap, providers, coop
 }
 if (html.includes('class="nav-home-link"')) throw new Error("De Homepage-knop hoort niet op de homepage zelf te staan.");
 for (const page of [info, types, research, advice, carMap, providers, cooperatives]) {
-  if (!page.includes('class="nav-home-link" href="./index.html">Homepage</a>')) throw new Error("De Homepage-knop ontbreekt op een vervolgpagina.");
+  if (!page.includes('class="nav-home-link" href="./index.html">Home</a>')) throw new Error("De Home-knop ontbreekt op een vervolgpagina.");
 }
 if (!styles.includes(".site-header>.project-name { display:none; }") || !styles.includes(".site-header.is-scrolled,.info-header { background:transparent; }")) throw new Error("De zwarte navigatiebalk is niet van alle openbare pagina’s verwijderd.");
 if (!styles.includes(".eyebrow>span:first-child")) throw new Error("De uitlijning van Van Schaeck Mathonsingel is niet hersteld.");
