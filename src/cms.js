@@ -1,7 +1,7 @@
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./supabase-config.js";
 import { collectAutomaticFields, currentPageSlug, EDITABLE_PAGES, setTextNodeValue } from "./cms-auto.js";
 
-const CACHE_KEY = "deelmobiliteit-cms-content-v1";
+const CACHE_KEY = "deelmobiliteit-cms-content-v2";
 let content = new Map();
 
 window.siteCms = {
@@ -49,8 +49,9 @@ async function loadContent() {
   }
 
   try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/site_content?select=key,value,content_type`, {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/site_content?select=key,value,content_type&_=${Date.now()}`, {
       headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
+      cache: "no-store",
       signal: AbortSignal.timeout(2500),
     });
     if (!response.ok) return;
