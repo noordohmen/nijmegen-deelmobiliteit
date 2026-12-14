@@ -7,7 +7,7 @@ let content = new Map();
 window.siteCms = {
   get(key, fallback = "") {
     const value = content.get(key);
-    return typeof value === "string" && value !== "" ? value : fallback;
+    return typeof value === "string" ? value : fallback;
   },
 };
 
@@ -16,7 +16,7 @@ function applyContent(rows) {
 
   document.querySelectorAll("[data-cms-key]").forEach((element) => {
     const value = content.get(element.dataset.cmsKey);
-    if (typeof value !== "string" || value === "") return;
+    if (typeof value !== "string") return;
 
     if (element.dataset.cmsAttr === "src") {
       const fallback = element.getAttribute("src");
@@ -34,7 +34,7 @@ function applyContent(rows) {
   const page = EDITABLE_PAGES.find((item) => item.slug === slug);
   for (const field of collectAutomaticFields(document.body, slug, page?.label || slug)) {
     const value = content.get(field.key);
-    if (typeof value !== "string" || value === "") continue;
+    if (typeof value !== "string") continue;
     if (field.attribute && field.element) field.element.setAttribute(field.attribute, value);
     else if (field.node) setTextNodeValue(field.node, value);
   }
