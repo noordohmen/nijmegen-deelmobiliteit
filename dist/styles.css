@@ -27,6 +27,12 @@ a { color:inherit; }
 .project-name strong { font-family:Manrope,sans-serif; font-size:.96rem; letter-spacing:.01em; }
 .project-name small { color:rgba(255,255,255,.68); font-size:.72rem; }
 .main-nav { display:flex; align-items:center; gap:12px; }
+.main-nav .nav-home-link { order:1; }
+.main-nav .nav-cta { order:2; }
+.main-nav .nav-forms-link { order:3; }
+.main-nav .nav-research-link { order:4; }
+.main-nav .nav-advice-link { order:5; }
+.main-nav .nav-car-link { order:6; }
 .main-nav a,.main-nav button { padding:11px 18px; border:1px solid rgba(255,255,255,.18); border-radius:999px; background:linear-gradient(120deg,rgba(32,166,83,.5),rgba(7,133,193,.5)); color:white; box-shadow:0 5px 16px rgba(0,70,100,.08); font-size:.91rem; font-weight:700; text-decoration:none; backdrop-filter:blur(10px); transition:color .2s,filter .2s,transform .2s,box-shadow .2s,background .2s; }
 .main-nav a:hover,.main-nav button:hover { color:white; filter:brightness(1.08); transform:translateY(-1px); }
 .main-nav a[aria-current="page"] { box-shadow:0 8px 24px rgba(0,70,100,.24),inset 0 0 0 2px rgba(255,255,255,.72); }
