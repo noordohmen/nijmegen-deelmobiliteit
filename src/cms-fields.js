@@ -18,7 +18,7 @@ export const DEFAULT_CMS_FIELDS = [
   field("project_hero_image", "Het project · Afbeeldingen", "Afbeelding naast de hoofdtitel", "./assets/onderzoek-deelauto-eenvoudig.png", "image", 1),
   field("comparison_title", "Het project · Nu / Straks", "Titel", "Nu / Straks", "text", 2),
   field("comparison_intro", "Het project · Nu / Straks", "Introductie", "Schuif over het beeld om de huidige situatie te vergelijken met de witte maquette. De maquette laat de voorlopige bouwmassa zien en is geen definitief ontwerp.", "textarea", 3),
-  field("comparison_now_image_v2", "Het project · Nu / Straks", "Afbeelding huidige situatie", "./assets/nijmegen-luchtfoto-metterswane.png", "image", 4),
+  field("comparison_now_image_v3", "Het project · Nu / Straks", "Afbeelding huidige situatie", "./assets/talis-maquette-nu-same-background.png?v=20261214-1", "image", 4),
   field("comparison_future_image_v2", "Het project · Nu / Straks", "Afbeelding toekomstige situatie", "./assets/talis-maquette-straks.png?v=20261213-2", "image", 5),
   field("project_hero_title", "Het project", "Hoofdtitel", "Van wonen naar bereikbare mobiliteit.", "textarea", 10),
   field("project_hero_intro", "Het project", "Introductie", "Talis onderzoekt hoe 140 nieuwe woningen aan de Van Schaeck Mathonsingel bereikbaar kunnen blijven met minder nadruk op de eigen auto en meer ruimte voor lopen, fietsen, openbaar vervoer en deelmobiliteit.", "textarea", 20),
