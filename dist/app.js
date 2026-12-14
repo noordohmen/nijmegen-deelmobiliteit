@@ -7,6 +7,11 @@ const points = {
 };
 
 const cmsText = (key, fallback) => window.siteCms?.get(key, fallback) ?? fallback;
+const cmsPointText = (id, suffix, fallback) => {
+  if (id !== "talis") return cmsText(`home_point_${id}_${suffix}`, fallback);
+  const updated = window.siteCms?.get(`home_point_talis_v2_${suffix}`, null);
+  return updated === null ? cmsText(`home_point_talis_${suffix}`, fallback) : updated;
+};
 
 const mapHome = document.querySelector(".map-home");
 const panel = document.querySelector("[data-panel]");
@@ -18,10 +23,9 @@ function showPoint(id, { focusPanel = false } = {}) {
   const kicker = panel.querySelector("[data-kicker]");
   const title = panel.querySelector("[data-title]");
   const description = panel.querySelector("[data-description]");
-  const cmsPrefix = id === "talis" ? "home_point_talis_v2" : `home_point_${id}`;
-  kicker.textContent = cmsText(`${cmsPrefix}_kicker`, point.kicker);
-  title.textContent = cmsText(`${cmsPrefix}_title`, point.title);
-  description.textContent = cmsText(`${cmsPrefix}_description`, point.description);
+  kicker.textContent = cmsPointText(id, "kicker", point.kicker);
+  title.textContent = cmsPointText(id, "title", point.title);
+  description.textContent = cmsPointText(id, "description", point.description);
   kicker.hidden = !kicker.textContent.trim();
   title.hidden = !title.textContent.trim();
   description.hidden = !description.textContent.trim();
@@ -32,7 +36,7 @@ function showPoint(id, { focusPanel = false } = {}) {
   }
   panel.querySelector("[data-note]").textContent = cmsText("home_map_note", "De punten tonen thema’s en betrokkenen; ze zijn geen officiële locatieaanduidingen.");
   panel.querySelector("[data-tags]").replaceChildren(...point.tags.map((tag, index) => {
-    const value = cmsText(`${cmsPrefix}_tag_${index + 1}`, tag);
+    const value = cmsPointText(id, `tag_${index + 1}`, tag);
     const span = document.createElement("span");
     span.textContent = value;
     return span;
