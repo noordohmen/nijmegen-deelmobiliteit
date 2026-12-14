@@ -39,15 +39,41 @@ function showPoint(id, { focusPanel = false } = {}) {
   if (focusPanel) panel.focus({ preventScroll: true });
 }
 
-markers.filter((marker) => marker.matches("button")).forEach((marker) => marker.addEventListener("click", () => showPoint(marker.dataset.point)));
+let panelCloseTimer;
+const cancelPanelClose = () => window.clearTimeout(panelCloseTimer);
+const closePanel = () => {
+  panel?.classList.remove("is-open");
+  mapHome?.classList.remove("panel-open");
+};
+const queuePanelClose = () => {
+  cancelPanelClose();
+  panelCloseTimer = window.setTimeout(closePanel, 180);
+};
+
+markers.forEach((marker) => {
+  marker.addEventListener("mouseenter", () => {
+    cancelPanelClose();
+    showPoint(marker.dataset.point);
+  });
+  marker.addEventListener("focus", () => {
+    cancelPanelClose();
+    showPoint(marker.dataset.point);
+  });
+  marker.addEventListener("mouseleave", queuePanelClose);
+  marker.addEventListener("blur", queuePanelClose);
+});
+panel?.addEventListener("mouseenter", cancelPanelClose);
+panel?.addEventListener("mouseleave", queuePanelClose);
 document.querySelectorAll("[data-explore]").forEach((button) => button.addEventListener("click", () => {
   mapHome?.classList.add("explore-mode");
   showPoint("talis");
   markers[0]?.focus({ preventScroll: true });
 }));
-document.querySelector("[data-close]")?.addEventListener("click", () => {
-  panel?.classList.remove("is-open");
-  mapHome?.classList.remove("panel-open");
+document.querySelector("[data-close]")?.addEventListener("click", closePanel);
+
+window.addEventListener("site-cms-updated", () => {
+  const activePoint = markers.find((marker) => marker.classList.contains("is-active"))?.dataset.point;
+  if (activePoint && panel?.classList.contains("is-open")) showPoint(activePoint);
 });
 
 const hashPoint = location.hash.match(/^#punt-(.+)$/)?.[1];

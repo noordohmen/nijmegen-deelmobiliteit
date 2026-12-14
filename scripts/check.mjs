@@ -43,6 +43,7 @@ const sourcesPage = await readFile(resolve(root, "src/bronnen.html"), "utf8");
 const sourcesScript = await readFile(resolve(root, "src/bronnen.js"), "utf8");
 const docxViewerScript = await readFile(resolve(root, "src/docx-viewer.js"), "utf8");
 const cmsScript = await readFile(resolve(root, "src/cms.js"), "utf8");
+const appScript = await readFile(resolve(root, "src/app.js"), "utf8");
 const cmsAutoScript = await readFile(resolve(root, "src/cms-auto.js"), "utf8");
 const supabaseConfig = await readFile(resolve(root, "src/supabase-config.js"), "utf8");
 const carMap = await readFile(resolve(root, "src/deelautos.html"), "utf8");
@@ -57,8 +58,11 @@ if (carMarkers !== 10) throw new Error(`Verwacht 10 getekende deelautolocaties, 
 if (!html.includes('href="./deelautos.html"')) throw new Error("Link naar de deelautokaart ontbreekt.");
 if (html.includes('data-point="station"')) throw new Error("Kaartpunt Station moet verwijderd zijn.");
 for (const markerLabel of ["Bewoners", "Deelmobiliteit vormen", "Metterswane", "Gemeente", "Talis"]) {
-  if (!html.includes(`class="marker-core">${markerLabel}`)) throw new Error(`Kaartpunt ${markerLabel} ontbreekt.`);
+  if (!html.includes(`>${markerLabel}</span>`)) throw new Error(`Kaartpunt ${markerLabel} ontbreekt.`);
 }
+if (!html.includes('data-cms-key="home_point_talis_title"') || !html.includes('data-cms-key="home_point_aanbieders_title"')) throw new Error("De zichtbare kaartpuntnamen zijn niet aan Beheer gekoppeld.");
+if (!appScript.includes('marker.addEventListener("mouseenter"') || !appScript.includes('marker.addEventListener("focus"')) throw new Error("Het informatievenster opent niet meer bij aanwijzen of toetsenbordfocus.");
+if (!styles.includes('background:transparent; border-color:var(--marker-color)')) throw new Error("De kaartpunten hebben geen transparante, gekleurde randstijl.");
 if (!html.includes('href="./onderzoek.html#enquete-antwoorden"') || !html.includes('href="./onderzoek.html#metterswane"') || !html.includes('href="./vormen.html"')) throw new Error("Een bestemming van de vernieuwde kaartpunten ontbreekt.");
 if (!html.includes("Deelmobiliteit<br />in Nijmegen")) throw new Error("Nieuwe hoofdtitel ontbreekt.");
 if (!html.includes('<a class="primary-button" href="./informatie.html">Meer informatie</a>')) throw new Error("De rode knop Meer informatie ontbreekt onder de hoofdtekst.");
