@@ -376,6 +376,12 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .how-to-share-note { max-width:900px; padding:22px 26px; border-left:5px solid #f2a900; border-radius:0 18px 18px 0; background:#fff8df; }
 .how-to-share-note strong { font:800 1.05rem/1.2 Manrope,sans-serif; }
 .how-to-share-note p { margin:8px 0 0; color:#5b512e; }
+.first-use-alternatives { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:42px; }
+.first-use-alternatives article { padding:30px; border:1px solid var(--line); border-radius:24px; background:white; }
+.first-use-alternatives .eyebrow { margin-bottom:18px; }
+.first-use-alternatives h3 { margin:0 0 12px; font-size:clamp(1.35rem,2.2vw,2rem); }
+.first-use-alternatives p:not(.eyebrow) { color:#5c6e71; }
+.first-use-alternatives a { display:inline-block; margin-top:8px; color:#006b78; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
 .type-section { display:grid; grid-template-columns:minmax(80px,150px) minmax(0,1100px); gap:4vw; padding:clamp(85px,10vw,150px) 7vw; }
 .type-number { padding-top:7px; color:currentColor; font:800 clamp(3rem,7vw,7rem)/1 Manrope,sans-serif; letter-spacing:-.08em; opacity:.2; }
 .type-content { max-width:1100px; }
@@ -675,6 +681,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .mobility-route>a { margin-top:28px; }
   .types-intro { gap:42px; }
   .how-to-share-steps { grid-template-columns:1fr; }
+  .first-use-alternatives { grid-template-columns:1fr; }
   .types-intro h2,.type-section h2,.other-mobility h2,.types-comparison h2,.types-conditions h2 { font-size:clamp(2.35rem,11vw,4rem); }
   .type-section { grid-template-columns:1fr; gap:24px; }
   .type-number { padding:0; font-size:3.6rem; }

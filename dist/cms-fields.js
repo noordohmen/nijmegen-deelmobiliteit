@@ -86,8 +86,8 @@ export const DEFAULT_CMS_FIELDS = [
   field("types_intro_title", "Vormen · Onderscheid", "Titel", "Drie hoofdvormen van autodelen.", "textarea", 420),
   field("types_intro_lead", "Vormen · Onderscheid", "Eerste alinea", "Deelmobiliteit Nederland onderscheidt openbare deelauto’s, groepsauto’s en het delen van een privéauto. Deze vormen kunnen naast elkaar bestaan en verschillende ritten of gebruikers bedienen.", "textarea", 430),
   field("types_intro_body", "Vormen · Onderscheid", "Tweede alinea", "Voor de Van Schaeck Mathonsingel is dit onderscheid belangrijk. Een openbaar voertuig kan door de hele wijk worden gebruikt, een groepsauto vraagt om een vaste groep deelnemers en bij onderling autodelen bepaalt een particuliere eigenaar wanneer de auto beschikbaar is.", "textarea", 440),
-  field("types_first_use_title", "Vormen · Eerste gebruik", "Titel", "Zo gebruik je een deelauto stap voor stap.", "textarea", 442),
-  field("types_first_use_intro", "Vormen · Eerste gebruik", "Introductie", "De precieze knoppen en tarieven verschillen per aanbieder, maar het proces is meestal vergelijkbaar.", "textarea", 443),
+  field("types_first_use_title", "Vormen · Eerste gebruik", "Titel commerciële aanbieders", "Zo gebruik je een commerciële deelauto.", "textarea", 442),
+  field("types_first_use_intro", "Vormen · Eerste gebruik", "Introductie commerciële aanbieders", "Greenwheels en MyWheels werken met een account, een app en een reservering. De precieze knoppen en tarieven verschillen per aanbieder.", "textarea", 443),
   ...[
     ["Kies een aanbieder", "Vergelijk de afstand tot de auto, de openingstijden of zone, het voertuigtype en de totale ritprijs."],
     ["Maak een account", "Download de app of registreer je online. Vaak controleert de aanbieder je rijbewijs en betaalmethode voordat je kunt boeken."],
@@ -100,6 +100,12 @@ export const DEFAULT_CMS_FIELDS = [
   ]),
   field("types_first_use_discount_title", "Vormen · Eerste gebruik", "Kortingen · titel", "Kortingen en tegoeden", "text", 454),
   field("types_first_use_discount_body", "Vormen · Eerste gebruik", "Kortingen · uitleg", "Nieuwe gebruikers kunnen soms een introductiekorting, gratis eerste rit of mobiliteitstegoed krijgen. Dat verschilt per aanbieder, moment en doelgroep. Kijk daarom altijd naar de actuele voorwaarden en controleer of een korting automatisch wordt toegepast of vooraf moet worden geactiveerd.", "textarea", 455),
+  field("types_first_use_coop_title", "Vormen · Eerste gebruik · Buurtcoöperatie", "Titel", "Meedoen met een coöperatie werkt samen met je buren.", "textarea", 456),
+  field("types_first_use_coop_body", "Vormen · Eerste gebruik · Buurtcoöperatie", "Uitleg", "Je sluit je aan bij een vaste groep, betaalt mee aan de gezamenlijke kosten en maakt afspraken over reserveren, gebruik, laden of tanken, onderhoud en schade. De groep bepaalt samen welk voertuig en welk aantal auto’s nodig is. Een introductiekorting is hier meestal geen uitgangspunt; soms is er wel een lokaal fonds of een tijdelijke bijdrage.", "textarea", 457),
+  field("types_first_use_coop_link", "Vormen · Eerste gebruik · Buurtcoöperatie", "Knoptekst", "Bekijk buurtcoöperaties", "text", 458),
+  field("types_first_use_snappcar_title", "Vormen · Eerste gebruik · SnappCar", "Titel", "Een auto huren van een buurtbewoner.", "textarea", 459),
+  field("types_first_use_snappcar_body", "Vormen · Eerste gebruik · SnappCar", "Uitleg", "Maak een account aan, zoek een auto in de buurt, bekijk de voorwaarden en stuur een aanvraag of boek de auto. De eigenaar bepaalt de beschikbaarheid; prijs, borg, kilometerafspraken en verzekering staan bij de auto vermeld en kunnen per rit verschillen.", "textarea", 460),
+  field("types_first_use_snappcar_link", "Vormen · Eerste gebruik · SnappCar", "Knoptekst", "Bekijk SnappCar", "text", 461),
   field("types_public_title", "Vormen · Openbare deelauto", "Titel", "Een professioneel beheerde auto voor alle gebruikers.", "textarea", 450),
   field("types_public_intro", "Vormen · Openbare deelauto", "Werking", "Een aanbieder plaatst en beheert de auto. Gebruikers maken een account aan, reserveren via een app en betalen voor het gebruik. De auto staat op een vaste plek of wordt binnen een aangegeven zone teruggebracht.", "textarea", 460),
   ...[
