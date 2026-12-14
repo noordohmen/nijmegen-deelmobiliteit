@@ -127,7 +127,7 @@ if (!info.includes('data-cms-key="comparison_now_image_v4"') || !info.includes("
 if (!info.includes("talis-maquette-straks.png")) throw new Error("Het maquettebeeld ontbreekt in de Nu/Straks-vergelijking.");
 if (!styles.includes("--comparison-position")) throw new Error("De visuele Nu/Straks-schuifregelaar ontbreekt.");
 if (!html.includes("deelautos-kaart-uitgezoomd.png")) throw new Error("Het nieuwe hoofdbeeld ontbreekt.");
-if (!html.includes('style="--x:42.5%;--y:58%"')) throw new Error("Nieuwbouw staat niet op de afgesproken plek.");
+if (!html.includes('style="--x:40.5%;--y:59%"')) throw new Error("Nieuwbouw staat niet op de afgesproken plek.");
 if (!html.includes('style="--x:52.5%;--y:37%"')) throw new Error("Gemeente staat niet op de afgesproken plek.");
 if (!styles.includes("--talis-red:#e30613")) throw new Error("De helderrode Talis-accentkleur ontbreekt.");
 if (styles.includes("#ee3b75")) throw new Error("De oude roze accentkleur is nog aanwezig.");

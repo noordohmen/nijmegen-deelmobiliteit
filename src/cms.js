@@ -52,7 +52,7 @@ async function loadContent() {
     const response = await fetch(`${SUPABASE_URL}/rest/v1/site_content?select=key,value,content_type&_=${Date.now()}`, {
       headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
       cache: "no-store",
-      signal: AbortSignal.timeout(2500),
+      signal: AbortSignal.timeout(10000),
     });
     if (!response.ok) return;
     const rows = await response.json();
