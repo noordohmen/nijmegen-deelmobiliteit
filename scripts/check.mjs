@@ -105,7 +105,8 @@ if (!providers.includes("./cms.js")) throw new Error("De aanbiederspagina is nie
 if (![carMap, carMapScript, cooperatives].every((source) => source.includes("aanbieders.html"))) throw new Error("Niet alle routes verwijzen naar de uitgebreide aanbiederspagina.");
 if (types.includes("Ons onderzoek en de resultaten") || types.includes("Wordt als volgende pagina toegevoegd")) throw new Error("Het verwijderde vervolgblok staat nog op de Vormen-pagina.");
 if (!research.includes("Vier bronnen, één samenhangende analyse") || !research.includes("Zes patronen keren steeds terug")) throw new Error("De kerninhoud van de onderzoekspagina ontbreekt.");
-if (!research.includes("onderzoek-deelauto-eenvoudig.png") || !research.includes('data-cms-key="research_visual_image_simple"')) throw new Error("De eenvoudige deelauto-afbeelding ontbreekt op de onderzoekspagina of is niet aan Beheer gekoppeld.");
+if (!info.includes("onderzoek-deelauto-eenvoudig.png") || !info.includes('data-cms-key="project_hero_image"')) throw new Error("De eenvoudige deelauto-afbeelding ontbreekt naast de hoofdtitel op de projectpagina of is niet aan Beheer gekoppeld.");
+if (research.includes('class="research-visual"')) throw new Error("De losse deelauto-afbeelding staat nog op de onderzoekspagina.");
 for (const page of [research, advice]) {
   if (page.includes("later beschikbaar na inloggen") || page.includes("worden later alleen na inloggen beschikbaar gesteld")) throw new Error("Een pagina vermeldt nog dat de transcripten later beschikbaar komen.");
 }
