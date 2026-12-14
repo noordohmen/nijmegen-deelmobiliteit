@@ -2,6 +2,7 @@ const field = (key, page, label, value, content_type = "textarea", sort_order = 
 
 export const DEFAULT_CMS_FIELDS = [
   field("home_background_image", "Homepage", "Achtergrondkaart", "./assets/nijmegen-luchtfoto-metterswane.png", "image", 10),
+  field("home_background_image_v2", "Homepage", "Achtergrondkaart · nieuwe isometrische weergave", "./assets/nijmegen-luchtfoto-isometrisch.png", "image", 11),
   field("home_eyebrow", "Homepage", "Bovenlabel", "Van Schaeck Mathonsingel", "text", 20),
   field("home_title", "Homepage", "Hoofdtitel", "Deelmobiliteit\nin Nijmegen", "textarea", 30),
   field("home_intro", "Homepage", "Introductie", "Ontdek de plek, de betrokken partijen en de kansen voor gedeeld vervoer rond het stationsgebied.", "textarea", 40),
@@ -20,6 +21,7 @@ export const DEFAULT_CMS_FIELDS = [
   field("comparison_intro", "Het project · Nu / Straks", "Introductie", "Schuif over het beeld om de huidige situatie te vergelijken met de witte maquette. De maquette laat de voorlopige bouwmassa zien en is geen definitief ontwerp.", "textarea", 3),
   field("comparison_now_image_v4", "Het project · Nu / Straks", "Afbeelding huidige situatie", "./assets/talis-maquette-nu-isometrisch.png?v=20261214-1", "image", 4),
   field("comparison_future_image_v2", "Het project · Nu / Straks", "Afbeelding toekomstige situatie", "./assets/talis-maquette-straks.png?v=20261213-2", "image", 5),
+  field("car_map_background_image_v2", "Locaties deelauto’s", "Achtergrondkaart", "./assets/nijmegen-luchtfoto-isometrisch.png", "image", 6),
   field("project_hero_title", "Het project", "Hoofdtitel", "Van wonen naar bereikbare mobiliteit.", "textarea", 10),
   field("project_hero_intro", "Het project", "Introductie", "Talis onderzoekt hoe 140 nieuwe woningen aan de Van Schaeck Mathonsingel bereikbaar kunnen blijven met minder nadruk op de eigen auto en meer ruimte voor lopen, fietsen, openbaar vervoer en deelmobiliteit.", "textarea", 20),
   field("project_fact_homes", "Het project", "Kerncijfer woningen", "140", "text", 30),
