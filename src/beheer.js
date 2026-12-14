@@ -156,7 +156,12 @@ async function loadContent() {
   ]);
   const remoteByKey = new Map(remoteRows.map((row) => [row.key, row]));
   const allDefaults = [...DEFAULT_CMS_FIELDS, ...automaticFields];
-  const defaults = allDefaults.map((field) => remoteByKey.get(field.key) || { ...field, is_default: true });
+  const defaults = allDefaults.map((field) => {
+    const remote = remoteByKey.get(field.key);
+    if (!remote) return { ...field, is_default: true };
+    // Keep the saved value, but always use the current page grouping and clear label.
+    return { ...field, ...remote, page: field.page, label: field.label, content_type: field.content_type, sort_order: field.sort_order };
+  });
   const defaultKeys = new Set(allDefaults.map((field) => field.key));
   const extraRemoteRows = remoteRows.filter((row) => !defaultKeys.has(row.key) && !HIDDEN_LEGACY_CONTENT_KEYS.has(row.key));
   contentRows = [...defaults, ...extraRemoteRows].sort((a, b) => a.page.localeCompare(b.page, "nl") || (a.sort_order || 0) - (b.sort_order || 0));
