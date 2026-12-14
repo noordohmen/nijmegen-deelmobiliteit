@@ -2,29 +2,29 @@ const providerDetails = {
   greenwheels: {
     kicker: "Commerciële aanbieder",
     name: "Greenwheels",
-    description: "Auto’s met een vaste standplaats. In de aangeleverde momentopname staan in dit gebied brandstofauto’s; controleer het actuele aanbod bij Greenwheels.",
-    tags: ["Vaste plek", "Rood op de kaart"],
+    description: "Elektrische of benzine deelauto’s die je via een commerciële aanbieder huurt. Auto's hebben een vaste standplaats.",
+    tags: [],
     href: "./aanbieders.html#greenwheels"
   },
   mywheels: {
     kicker: "Commerciële aanbieder",
     name: "MyWheels",
-    description: "Deelauto’s die je via de app reserveert. Auto’s kunnen een vaste parkeerplek hebben of binnen een zone worden teruggebracht.",
-    tags: ["App", "Groen op de kaart"],
+    description: "Elektrische deelauto’s die je via een commerciële aanbieder huurt. Auto’s kunnen een vaste parkeerplek hebben of binnen een zone worden teruggebracht.",
+    tags: [],
     href: "./aanbieders.html#mywheels"
   },
   snappcar: {
     kicker: "Auto’s van buurtbewoners",
     name: "SnappCar",
-    description: "Particulieren bieden verschillende soorten auto’s aan. Het aanbod, de beschikbaarheid en de prijs veranderen regelmatig.",
-    tags: ["Particulier", "Blauw op de kaart"],
+    description: "Particulieren bieden verschillende soorten auto’s aan van verschillende prijsklassen. Het aanbod, de beschikbaarheid en de prijs veranderen regelmatig.",
+    tags: [],
     href: "./aanbieders.html#snappcar"
   },
   cooperative: {
     kicker: "Kans voor Bottendaal",
     name: "Coöperatie met je buren",
     description: "Buurtbewoners organiseren samen één of meer deelauto’s. Dit punt toont een mogelijke kans voor Bottendaal, geen bestaande standplaats.",
-    tags: ["Samen", "Buurtinitiatief"],
+    tags: [],
     href: "./buurtcooperaties.html"
   }
 };
@@ -40,8 +40,8 @@ function showCarLocation(marker) {
   const prefix = `car_provider_${marker.dataset.provider}`;
   const providerName = cmsText(`${prefix}_name`, provider.name);
   carPanel.querySelector("[data-car-kicker]").textContent = cmsText(`${prefix}_kicker`, provider.kicker);
-  carPanel.querySelector("[data-car-title]").textContent = marker.querySelector(".marker-label")?.textContent || marker.dataset.location;
-  carPanel.querySelector("[data-car-description]").textContent = `${providerName}: ${cmsText(`${prefix}_description`, provider.description)}`;
+  carPanel.querySelector("[data-car-title]").textContent = providerName;
+  carPanel.querySelector("[data-car-description]").textContent = `${providerName}: ${cmsText(`${prefix}_description_v2`, provider.description)}`;
   carPanel.querySelector("[data-car-tags]").replaceChildren(...provider.tags.map((tag, index) => {
     const span = document.createElement("span");
     span.textContent = cmsText(`${prefix}_tag_${index + 1}`, tag);

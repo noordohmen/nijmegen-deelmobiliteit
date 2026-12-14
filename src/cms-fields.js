@@ -33,6 +33,7 @@ export const DEFAULT_CMS_FIELDS = [
   field("comparison_now_image_v4", "Het project · Nu / Straks", "Afbeelding huidige situatie", "./assets/talis-maquette-nu-isometrisch.png?v=20261214-1", "image", 4),
   field("comparison_future_image_v2", "Het project · Nu / Straks", "Afbeelding toekomstige situatie", "./assets/talis-maquette-straks.png?v=20261213-2", "image", 5),
   field("car_map_background_image_v3", "Locaties deelauto’s", "Achtergrondkaart · uitgezoomde locaties", "./assets/deelautos-kaart-uitgezoomd.png", "image", 6),
+  field("car_map_note", "Locaties deelauto’s", "Toelichting kaartpunten", "De punten zijn geplaatst op basis van de locaties van de websites van de aanbieders. Locaties kunnen na wijzigingen van de aanbieders afwijken van de kaart; bekijk voor actuele locaties, prijzen en beschikbaarheid altijd de website of app van de aanbieder.", "textarea", 7),
   field("project_hero_title", "Het project", "Hoofdtitel", "Van wonen naar bereikbare mobiliteit.", "textarea", 10),
   field("project_hero_intro", "Het project", "Introductie", "Talis onderzoekt hoe 140 nieuwe woningen aan de Van Schaeck Mathonsingel bereikbaar kunnen blijven met minder nadruk op de eigen auto en meer ruimte voor lopen, fietsen, openbaar vervoer en deelmobiliteit.", "textarea", 20),
   field("project_fact_homes", "Het project", "Kerncijfer woningen", "140", "text", 30),
@@ -268,6 +269,9 @@ export const DEFAULT_CMS_FIELDS = [
     { key: "snappcar", values: ["Auto’s van buurtbewoners", "SnappCar", "Particulieren bieden verschillende soorten auto’s aan. Het aanbod, de beschikbaarheid en de prijs veranderen regelmatig.", "Particulier", "Blauw op de kaart", "Meer over SnappCar"] },
     { key: "cooperative", values: ["Kans voor Bottendaal", "Coöperatie met je buren", "Buurtbewoners organiseren samen één of meer deelauto’s. Dit punt toont een mogelijke kans voor Bottendaal, geen bestaande standplaats.", "Samen", "Buurtinitiatief", "Bekijk buurtcoöperaties"] },
   ].flatMap((item, itemIndex) => ["kicker", "name", "description", "tag_1", "tag_2", "link"].map((part, partIndex) => field(`car_provider_${item.key}_${part}`, `Locaties deelauto’s · ${item.values[1]}`, ["Bovenlabel", "Naam", "Toelichting", "Label 1", "Label 2", "Knoptekst"][partIndex], item.values[partIndex], part === "description" ? "textarea" : "text", 1500 + itemIndex * 10 + partIndex))),
+  field("car_provider_greenwheels_description_v2", "Locaties deelauto’s · Greenwheels", "Toelichting", "Elektrische of benzine deelauto’s die je via een commerciële aanbieder huurt. Auto's hebben een vaste standplaats.", "textarea", 1600),
+  field("car_provider_mywheels_description_v2", "Locaties deelauto’s · MyWheels", "Toelichting", "Elektrische deelauto’s die je via een commerciële aanbieder huurt. Auto’s kunnen een vaste parkeerplek hebben of binnen een zone worden teruggebracht.", "textarea", 1601),
+  field("car_provider_snappcar_description_v2", "Locaties deelauto’s · SnappCar", "Toelichting", "Particulieren bieden verschillende soorten auto’s aan van verschillende prijsklassen. Het aanbod, de beschikbaarheid en de prijs veranderen regelmatig.", "textarea", 1602),
   field("sources_transcript_open", "Beveiligde bronnen · Archief", "Knop transcript openen", "Open transcript", "text", 1600),
   ...[
     ["Bewoners Iewan en Kastanjehof", "M. Jaspers & T. van Stekelenburg · 2 december 2026", "Uitwerking bewonersgesprek"],
