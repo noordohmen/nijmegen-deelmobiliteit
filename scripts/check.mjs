@@ -113,6 +113,7 @@ for (const page of [research, advice]) {
 if (!research.includes("Geen onderzoeksuitkomst") || !research.includes("Nog geen definitieve openbare percentages")) throw new Error("De voorbeeldgrafieken zijn niet duidelijk als voorlopig gemarkeerd.");
 if (!research.includes("2 december 2026")) throw new Error("De datum van het bewonersgesprek ontbreekt.");
 if (!info.includes("data-comparison-range")) throw new Error("De interactieve Nu/Straks-schuifregelaar ontbreekt.");
+if (!info.includes('data-cms-key="comparison_now_image_v2"') || !info.includes("nijmegen-luchtfoto-metterswane.png")) throw new Error("Het Nu-beeld gebruikt niet dezelfde basisluchtfoto als het Straks-beeld.");
 if (!info.includes("talis-maquette-straks.png")) throw new Error("Het maquettebeeld ontbreekt in de Nu/Straks-vergelijking.");
 if (!styles.includes("--comparison-position")) throw new Error("De visuele Nu/Straks-schuifregelaar ontbreekt.");
 if (!html.includes("nijmegen-luchtfoto-metterswane.png")) throw new Error("Hoofdbeeld met Metterswane ontbreekt.");
