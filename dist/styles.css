@@ -56,7 +56,7 @@ a { color:inherit; }
 .eyebrow.dark { color:#58676a; }
 .eyebrow.light { color:#a4edf1; }
 h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-spacing:-.045em; }
-.home-intro h1 { font-size:clamp(3rem,5.7vw,6.5rem); }
+.home-intro h1 { font-size:clamp(2.8rem,5.5vw,6.3rem); }
 .home-intro>p:not(.eyebrow):not(.illustration-note) { width:100%; max-width:520px; margin:24px auto; color:rgba(255,255,255,.84); font-size:clamp(1rem,1.5vw,1.2rem); }
 .primary-button { display:inline-block; padding:14px 20px; border:0; border-radius:999px; background:var(--talis-red); color:white; font-weight:700; text-decoration:none; box-shadow:0 12px 30px rgba(227,6,19,.3); }
 .primary-button:hover { background:#bd0010; }
@@ -94,7 +94,7 @@ h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-sp
 .info-shortcut small { color:rgba(255,255,255,.6); }
 
 .info-hero { display:grid; grid-template-columns:.9fr 1.1fr; align-items:center; gap:7vw; min-height:78vh; padding:150px 7vw 90px; color:white; background:var(--talis-blue); }
-.info-hero h1 { max-width:760px; font-size:clamp(3rem,5.7vw,6.5rem); }
+.info-hero h1 { max-width:760px; font-size:clamp(2.8rem,5.5vw,6.3rem); }
 .info-hero>div>p:not(.eyebrow) { max-width:650px; color:rgba(255,255,255,.82); font-size:1.15rem; }
 .info-hero figure { margin:0; overflow:hidden; border-radius:26px; background:#003e63; box-shadow:var(--shadow); }
 .info-hero figure img { display:block; width:100%; height:auto; max-height:470px; box-sizing:border-box; padding:18px; border-radius:26px !important; clip-path:inset(0 round 26px); object-fit:contain; object-position:center; }
@@ -107,7 +107,7 @@ h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-sp
 .project-summary span { margin-top:10px; color:rgba(255,255,255,.68); font-size:.85rem; }
 .info-section { padding:clamp(64px,7vw,110px) 7vw; }
 .intro-section { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:10vw; }
-.section-heading h2,.comparison h2,.next-step h2 { font-size:clamp(2.5rem,4.7vw,5.4rem); }
+.section-heading h2,.comparison h2,.next-step h2 { font-size:clamp(2.3rem,4.5vw,5.2rem); }
 .intro-content .lead { margin:0 0 20px; font-size:clamp(1.25rem,2vw,1.7rem); line-height:1.45; }
 .intro-content>p:not(.lead) { color:#617073; }
 .principles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:36px; }
@@ -172,7 +172,7 @@ h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-sp
 .situation-grid article.future-card { color:white; background:var(--talis-blue); }
 .situation-grid span { display:block; margin-bottom:70px; color:var(--talis-teal); font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
 .situation-grid .future-card span { color:#a4edf1; }
-.situation-grid h3 { max-width:570px; font-size:clamp(1.8rem,3.6vw,3.7rem); }
+.situation-grid h3 { max-width:570px; font-size:clamp(1.6rem,3.4vw,3.5rem); }
 .situation-grid p { max-width:650px; color:#5f6e70; }
 .situation-grid .future-card p { color:rgba(255,255,255,.78); }
 .mobility-challenge { color:white; background:#102f3c; }
@@ -220,7 +220,7 @@ footer p { margin:0; color:rgba(255,255,255,.62); font-size:.82rem; }
 .advice-card p { max-width:620px; color:#5f6f72; }
 .advice-next { display:flex; align-items:flex-end; justify-content:space-between; gap:60px; padding:clamp(75px,9vw,120px) 7vw; color:white; background:var(--talis-teal); }
 .advice-next>div:first-child { max-width:760px; }
-.advice-next h2 { font-size:clamp(2.4rem,4.7vw,5.1rem); }
+.advice-next h2 { font-size:clamp(2.2rem,4.5vw,4.9rem); }
 .advice-next p:not(.eyebrow) { color:rgba(255,255,255,.8); }
 .advice-actions { display:flex; gap:12px; flex-wrap:wrap; }
 .light-button,.outline-button { display:inline-block; padding:13px 20px; border-radius:999px; font-weight:800; text-decoration:none; }
@@ -236,7 +236,7 @@ footer p { margin:0; color:rgba(255,255,255,.62); font-size:.82rem; }
 .recommendation-badge { display:inline-block; margin-top:10px; padding:5px 9px; border-radius:999px; color:white; background:var(--talis-teal); font-size:.66rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
 .table-note { margin:18px 0 0; color:#69787b; font-size:.82rem; }
 .recommendation-section { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(380px,.92fr); gap:8vw; padding:clamp(68px,7vw,110px) 7vw; color:white; background:linear-gradient(130deg,#0b2530,#0a5364 62%,#007f8a); }
-.recommendation-copy h2 { max-width:790px; font-size:clamp(2.6rem,5.2vw,5.5rem); }
+.recommendation-copy h2 { max-width:790px; font-size:clamp(2.4rem,5vw,5.3rem); }
 .recommendation-copy>p:not(.eyebrow) { max-width:760px; color:rgba(255,255,255,.8); font-size:1.05rem; }
 .recommendation-copy .citation-row { margin-top:30px; }
 .recommendation-principles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-self:start; }
@@ -343,7 +343,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .provider-detail.snappcar { --provider-color:var(--snappcar); }
 .provider-symbol { display:grid; place-items:center; width:112px; height:112px; border-radius:50%; background:var(--provider-color); color:white; font:800 2.2rem Manrope,sans-serif; box-shadow:0 13px 34px color-mix(in srgb,var(--provider-color) 28%,transparent); }
 .detail-label { margin:0 0 8px; color:var(--provider-color); font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
-.provider-detail h2,.bottendaal-opportunity h2,.coop-promo h2,.commercial-promo h2,.cooperative-overview h2 { font-size:clamp(2rem,3.8vw,4.2rem); }
+.provider-detail h2,.bottendaal-opportunity h2,.coop-promo h2,.commercial-promo h2,.cooperative-overview h2 { font-size:clamp(1.8rem,3.6vw,4rem); }
 .provider-detail p:not(.detail-label) { max-width:780px; color:#566568; }
 .provider-detail ul { display:flex; gap:8px; flex-wrap:wrap; margin:20px 0; padding:0; list-style:none; }
 .provider-detail li { padding:7px 10px; border-radius:999px; background:color-mix(in srgb,var(--provider-color) 11%,white); color:#26383c; font-size:.8rem; font-weight:700; }
@@ -368,7 +368,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .cooperative-card a { position:absolute; right:34px; bottom:32px; left:34px; padding:11px 13px; border-radius:999px; background:white; color:#203122; font-weight:800; text-align:center; text-decoration:none; }
 .bottendaal-cooperative-card { display:flex; align-items:center; justify-content:space-between; gap:48px; margin-top:18px; padding:clamp(34px,5vw,62px); border-radius:var(--radius); color:white; background:linear-gradient(120deg,#5a7215,#2b5b39); box-shadow:0 18px 55px rgba(31,67,38,.14); scroll-margin-top:120px; }
 .bottendaal-cooperative-card>div { max-width:720px; }
-.bottendaal-cooperative-card h3 { margin:18px 0 12px; font-size:clamp(1.8rem,3.8vw,3.7rem); }
+.bottendaal-cooperative-card h3 { margin:18px 0 12px; font-size:clamp(1.6rem,3.6vw,3.5rem); }
 .bottendaal-cooperative-card p:not(.card-label) { margin:0; color:rgba(255,255,255,.78); font-size:1.08rem; }
 .bottendaal-mail-link { flex:0 0 auto; max-width:360px; padding:13px 20px; border-radius:999px; color:#254018; background:white; font-weight:800; text-align:center; text-decoration:none; }
 .commercial-promo { background:linear-gradient(115deg,var(--talis-blue),#00527f); }
@@ -382,7 +382,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .types-hero-summary span { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; color:#063552; background:#a4edf1; font-size:.76rem; font-weight:800; }
 .types-hero-summary strong { align-self:center; font:700 clamp(1.05rem,1.7vw,1.35rem)/1.2 Manrope,sans-serif; }
 .types-intro { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:7vw; padding:clamp(64px,7vw,110px) 7vw; }
-.types-intro h2,.type-section h2,.other-mobility h2,.types-comparison h2,.types-conditions h2 { font-size:clamp(2.5rem,4.7vw,5.4rem); }
+.types-intro h2,.type-section h2,.other-mobility h2,.types-comparison h2,.types-conditions h2 { font-size:clamp(2.3rem,4.5vw,5.2rem); }
 .types-intro .lead { margin-top:0; font-size:clamp(1.25rem,2vw,1.7rem); line-height:1.45; }
 .types-intro>div:last-child>p:not(.lead) { color:#5f6f72; }
 .how-to-share { background:#f3f7f7; }
@@ -438,7 +438,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .dark-example a { color:white; background:transparent; border-bottom-color:#a4edf1; }
 .providers-within-types { padding:clamp(64px,7vw,110px) 7vw; background:#edf2f2; scroll-margin-top:90px; }
 .providers-within-types .section-heading>p:not(.eyebrow) { max-width:760px; color:#5d6d70; }
-.providers-within-types .section-heading h2 { font-size:clamp(2.5rem,4.7vw,5.4rem); }
+.providers-within-types .section-heading h2 { font-size:clamp(2.3rem,4.5vw,5.2rem); }
 .providers-within-types .live-data-note { margin:0 -7vw; }
 .embedded-providers { padding-right:0; padding-bottom:0; padding-left:0; }
 .embedded-providers .provider-detail { max-width:none; }
@@ -447,7 +447,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .commercial-route { background:linear-gradient(145deg,#006eaa,#064b70); }
 .cooperative-route { color:#322600; background:linear-gradient(145deg,#ffd86b,#e7aa16); }
 .route-label { margin:0 0 52px; font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; opacity:.72; }
-.mobility-route h3 { max-width:620px; font-size:clamp(1.8rem,3.6vw,3.7rem); }
+.mobility-route h3 { max-width:620px; font-size:clamp(1.6rem,3.4vw,3.5rem); }
 .mobility-route>p:not(.route-label) { max-width:660px; color:rgba(255,255,255,.76); }
 .cooperative-route>p:not(.route-label) { color:rgba(50,38,0,.76); }
 .route-tags { display:flex; gap:8px; flex-wrap:wrap; margin:20px 0 28px; }
@@ -492,7 +492,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .research-status span { color:rgba(255,255,255,.7); }
 .research-method,.research-insights,.metterswane-research,.resident-evidence,.survey-section,.research-synthesis { padding:clamp(64px,7vw,110px) 7vw; }
 .research-method .section-heading>p:not(.eyebrow),.research-synthesis>div:first-child>p:not(.eyebrow) { max-width:780px; color:#5d6d70; }
-.research-method h2,.research-insights h2,.metterswane-research h2,.resident-evidence h2,.survey-section h2,.research-synthesis h2 { font-size:clamp(2.5rem,4.7vw,5.4rem); }
+.research-method h2,.research-insights h2,.metterswane-research h2,.resident-evidence h2,.survey-section h2,.research-synthesis h2 { font-size:clamp(2.3rem,4.5vw,5.2rem); }
 .method-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
 .method-grid article { display:flex; min-width:0; min-height:0; flex-direction:column; padding:28px; border:1px solid var(--line); border-radius:26px; background:white; }
 .method-grid article>span { display:grid; flex:0 0 auto; place-items:center; width:48px; height:48px; margin-bottom:clamp(34px,4vw,58px); border-radius:50%; color:white; background:var(--talis-teal); font-weight:900; }
@@ -657,7 +657,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .recommendation-principles article,.implementation-grid article,.risk-grid article { min-height:auto; padding:24px; }
   .recommendation-principles h3,.implementation-grid h3 { margin-top:34px; }
   .protected-sources { align-items:flex-start; flex-direction:column; }
-  .info-hero h1 { font-size:clamp(2.6rem,13.4vw,4.1rem); }
+  .info-hero h1 { font-size:clamp(2.4rem,12.8vw,3.9rem); }
   .info-hero figure img { height:auto; max-height:260px; }
   .info-section { padding:76px 22px; }
   .project-summary { grid-template-columns:1fr; }
@@ -694,7 +694,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .car-info-panel { max-height:43dvh; }
   .car-map-disclaimer { right:10px; bottom:10px; left:10px; max-width:none; font-size:.65rem; }
   .mobility-hero { min-height:74vh; padding:125px 22px 65px; }
-  .mobility-hero h1 { font-size:clamp(2.6rem,13.4vw,4.2rem); }
+  .mobility-hero h1 { font-size:clamp(2.4rem,12.8vw,4rem); }
   .live-data-note { grid-template-columns:1fr; gap:8px; padding:25px 22px; }
   .provider-overview,.cooperative-overview { padding:70px 22px; }
   .provider-detail { grid-template-columns:1fr; gap:22px; padding:28px 24px; border-left-width:6px; }
@@ -708,7 +708,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .bottendaal-cooperative-card { align-items:flex-start; flex-direction:column; gap:28px; padding:32px 28px; }
   .bottendaal-mail-link { width:100%; max-width:none; }
   .types-hero { min-height:auto; padding:125px 22px 70px; }
-  .types-hero h1 { font-size:clamp(2.6rem,13.4vw,4.2rem); }
+  .types-hero h1 { font-size:clamp(2.4rem,12.8vw,4rem); }
   .types-hero-summary { padding:24px; border-radius:24px; }
   .types-intro,.type-section,.other-mobility,.types-comparison,.types-conditions,.how-to-share { padding:72px 22px; }
   .providers-within-types { padding:72px 22px; }
@@ -733,7 +733,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .provider-links a { text-align:center; }
   .comparison-table-wrap { margin-right:-22px; border-radius:20px 0 0 20px; }
   .research-hero { min-height:auto; padding:125px 22px 70px; }
-  .research-hero h1 { font-size:clamp(2.6rem,13.4vw,4.2rem); }
+  .research-hero h1 { font-size:clamp(2.4rem,12.8vw,4rem); }
   .research-status { border-radius:24px; }
   .research-status>div { grid-template-columns:80px 1fr; padding:20px; }
   .research-method,.research-insights,.metterswane-research,.resident-evidence,.research-quality,.survey-section,.research-synthesis { padding:72px 22px; }
