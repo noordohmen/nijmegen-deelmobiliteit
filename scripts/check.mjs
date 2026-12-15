@@ -112,7 +112,7 @@ if (!cooperatives.includes(">Neem contact op</a>") || cooperatives.includes("Nee
 if (!providers.includes("./cms.js")) throw new Error("De aanbiederspagina is niet aan Beheer gekoppeld.");
 if (![carMap, carMapScript, cooperatives].every((source) => source.includes("aanbieders.html"))) throw new Error("Niet alle routes verwijzen naar de uitgebreide aanbiederspagina.");
 if (types.includes("Ons onderzoek en de resultaten") || types.includes("Wordt als volgende pagina toegevoegd")) throw new Error("Het verwijderde vervolgblok staat nog op de Vormen-pagina.");
-if (!research.includes("Vier bronnen, één samenhangende analyse") || !research.includes("Zes patronen keren steeds terug")) throw new Error("De kerninhoud van de onderzoekspagina ontbreekt.");
+if (!research.includes("4 onderzoekstechnieken gecombineerd") || !research.includes("Zes patronen keren steeds terug")) throw new Error("De kerninhoud van de onderzoekspagina ontbreekt.");
 if (!research.includes('id="metterswane"') || !research.includes('data-cms-key="research_metterswane_body"') || !research.includes("grote gebiedsontwikkeling aan de overkant")) throw new Error("Het onderzoeksblok over Metterswane ontbreekt of is niet aan Beheer gekoppeld.");
 if (!research.includes('id="enquete-antwoorden"')) throw new Error("De kaartlink naar de enquête-antwoorden ontbreekt.");
 if (!info.includes("onderzoek-deelauto-eenvoudig.png") || !info.includes('data-cms-key="project_hero_image"')) throw new Error("De eenvoudige deelauto-afbeelding ontbreekt naast de hoofdtitel op de projectpagina of is niet aan Beheer gekoppeld.");

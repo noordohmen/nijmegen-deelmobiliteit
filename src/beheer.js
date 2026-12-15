@@ -4,7 +4,7 @@ import { collectAutomaticFields, EDITABLE_PAGES } from "./cms-auto.js";
 
 const SESSION_KEY = "deelmobiliteit-admin-session-v1";
 const ALLOWED_EMAILS = new Set(["n.dohmen@student.han.nl", "fi.heijneman@student.han.nl"]);
-const HIDDEN_LEGACY_CONTENT_KEYS = new Set(["types_next_title", "types_next_body", "project_challenge_point_1", "project_challenge_point_2", "project_challenge_point_3", "project_challenge_point_4", "project_challenge_point_5", "project_area_title", "project_area_body"]);
+const HIDDEN_LEGACY_CONTENT_KEYS = new Set(["types_next_title", "types_next_body", "project_challenge_point_1", "project_challenge_point_2", "project_challenge_point_3", "project_challenge_point_4", "project_challenge_point_5", "project_area_title", "project_area_body", "research_hero_title", "research_hero_intro", "research_method_title", "research_method_intro", "research_method_desk", "research_status_interviews_value", "research_status_interviews_label", "research_status_homes_value", "research_status_homes_label", "research_status_answers_value", "research_status_answers_label", "research_status_statements_value", "research_status_statements_label"]);
 const loginView = document.querySelector("[data-login-view]");
 const dashboard = document.querySelector("[data-dashboard]");
 const authForm = document.querySelector("[data-auth-form]");
