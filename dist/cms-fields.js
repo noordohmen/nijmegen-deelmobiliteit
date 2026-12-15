@@ -157,12 +157,12 @@ export const DEFAULT_CMS_FIELDS = [
     "Bestuur, afspraken, beheer en het oplossen van problemen moeten duidelijk worden georganiseerd.",
     "Ook een groepsauto heeft vaste kosten en kan in de opstartfase financiële ondersteuning nodig hebben."
   ].map((value, index) => field(`types_group_con_${index + 1}`, "Vormen · Groepsauto", `Aandachtspunt ${index + 1}`, value, "textarea", 520 + index)),
-  field("types_peer_title", "Vormen · Onderling autodelen", "Titel", "Een privéauto wordt beschikbaar voor anderen.", "textarea", 530),
+  field("types_peer_title", "Vormen · Onderling autodelen", "Titel", "Onderling autodelen", "textarea", 530),
   field("types_peer_intro", "Vormen · Onderling autodelen", "Werking", "Een bewoner of buurtgenoot deelt een eigen auto met anderen. Dat kan binnen een bekende kring of via een platform dat boeking, betaling en verzekering ondersteunt. De eigenaar bepaalt wanneer de auto beschikbaar is.", "textarea", 540),
   field("types_peer_example", "Vormen · Onderling autodelen", "Voorbeeld SnappCar", "SnappCar koppelt particuliere autobezitters aan huurders. De eigenaar stelt de auto en beschikbaarheid in; boeking, betaling en verzekering verlopen via het platform.", "textarea", 545),
   ...[
     "Er wordt gebruikgemaakt van auto’s die al in de buurt aanwezig zijn.",
-    "Talis hoeft zelf geen wagenpark aan te schaffen of te beheren.",
+    "Geen hogere kosten van een commerciële aanbieder.",
     "Verschillende voertuigen, zoals een kleine auto of busje, kunnen beschikbaar zijn."
   ].map((value, index) => field(`types_peer_pro_${index + 1}`, "Vormen · Onderling autodelen", `Voordeel ${index + 1}`, value, "textarea", 550 + index)),
   ...[
@@ -173,7 +173,7 @@ export const DEFAULT_CMS_FIELDS = [
   field("types_other_title", "Vormen · Andere mobiliteit", "Titel", "Andere vormen vullen de deelauto aan.", "textarea", 570),
   field("types_other_intro", "Vormen · Andere mobiliteit", "Introductie", "Een deelauto is vooral logisch voor incidentele ritten waarvoor lopen, fiets of openbaar vervoer niet volstaan. Voor andere ritten kunnen lichtere en vaak goedkopere vormen beter passen.", "textarea", 580),
   field("types_bike_body", "Vormen · Andere mobiliteit", "Deelfiets of e-bike", "Geschikt voor de eerste of laatste kilometers, een bezoek in de stad of een rit vanaf het station.", "textarea", 590),
-  field("types_cargo_body", "Vormen · Andere mobiliteit", "Deelbakfiets", "Handig voor boodschappen, bagage of het vervoeren van kinderen zonder daarvoor een auto te gebruiken.", "textarea", 600),
+  field("types_cargo_body", "Vormen · Andere mobiliteit", "Deelbakfiets", "Handig voor boodschappen, bagage of het vervoeren van kinderen zonder daarvoor een auto te gebruiken. Volgens de gemeentelijke parkeernorm moeten bij het complex ook bakfietsen beschikbaar zijn.", "textarea", 600),
   field("types_scooter_body", "Vormen · Andere mobiliteit", "Deelscooter", "Kan een korte of middellange stadsrit aanvullen, afhankelijk van lokaal aanbod, regels en betaalbaarheid.", "textarea", 610),
   field("types_transit_body", "Vormen · Andere mobiliteit", "Mobiliteitspas of OV-tegoed", "Een tegoed of pas kan bewoners helpen om trein, bus en andere vormen te combineren zonder eigen auto.", "textarea", 620),
   field("types_providers_title", "Vormen · Aanbieders", "Titel", "Twee manieren om een deelauto te organiseren.", "textarea", 621),
