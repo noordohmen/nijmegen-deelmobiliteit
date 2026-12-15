@@ -102,7 +102,7 @@ for (const provider of ["Greenwheels", "MyWheels", "SnappCar"]) {
 }
 if (!types.includes('href="./aanbieders.html"') || !types.includes('href="./buurtcooperaties.html"')) throw new Error("De Vormen-pagina verwijst niet naar beide verdiepende pagina’s.");
 if (!types.includes("Twee manieren om een deelauto te organiseren") || !types.includes("mobility-route-grid")) throw new Error("De korte toelichting op commerciële auto’s en buurtcoöperaties ontbreekt.");
-if (!providers.includes("Een auto wanneer je hem nodig hebt") || providers.includes("http-equiv=\"refresh\"")) throw new Error("De uitgebreide pagina voor commerciële deelauto’s ontbreekt.");
+if (!providers.includes("Commerciële aanbieders") || providers.includes("http-equiv=\"refresh\"")) throw new Error("De uitgebreide pagina voor commerciële deelauto’s ontbreekt.");
 for (const page of [providers, cooperatives]) {
   if (!page.includes('class="page-back-link" href="./vormen.html"') || !page.includes("Terug naar vormen van deelmobiliteit")) throw new Error("De terugknop naar het algemene vormenoverzicht ontbreekt.");
 }
