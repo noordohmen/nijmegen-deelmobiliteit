@@ -538,6 +538,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .research-quality h2 { font-size:clamp(2rem,3.6vw,4rem); white-space:nowrap; }
 .research-quality-copy { display:grid; gap:22px; max-width:1100px; margin-top:30px; color:#526467; font-size:1.08rem; }
 .research-quality-copy p { margin:0; }
+.mobility-types-page .how-to-share,.mobility-types-page .types-conditions { display:none; }
 .research-synthesis { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:9vw; background:white; }
 .evidence-balance { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .evidence-balance article { padding:28px; border-radius:24px; background:#eaf2f3; }

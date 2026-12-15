@@ -96,12 +96,12 @@ for (const page of [html, info, types, research, advice, carMap, cooperatives, s
 if (!supabaseConfig.includes("sb_publishable_") || supabaseConfig.includes("sb_secret_")) throw new Error("De Supabase-configuratie bevat geen veilige publishable key of bevat een geheime key.");
 if (html.includes("Bekijk de kaartpunten")) throw new Error("De oude homepageknop is nog aanwezig.");
 if (!info.includes("Nu / Straks")) throw new Error("Nu / Straks-onderdeel ontbreekt op de informatiepagina.");
-if (!types.includes("Drie hoofdvormen van autodelen") || !types.includes("Onderling autodelen")) throw new Error("De inhoud van de pagina Vormen van deelmobiliteit ontbreekt.");
+if (!types.includes("Verschillende vormen van autodelen") || !types.includes("Onderling autodelen")) throw new Error("De inhoud van de pagina Vormen van deelmobiliteit ontbreekt.");
 for (const provider of ["Greenwheels", "MyWheels", "SnappCar"]) {
   if (!types.includes(provider)) throw new Error(`${provider} ontbreekt op de pagina Vormen van deelmobiliteit.`);
 }
 if (!types.includes('href="./aanbieders.html"') || !types.includes('href="./buurtcooperaties.html"')) throw new Error("De Vormen-pagina verwijst niet naar beide verdiepende pagina’s.");
-if (!types.includes("Commercieel delen of samen met je buren") || !types.includes("mobility-route-grid")) throw new Error("De korte toelichting op commerciële auto’s en buurtcoöperaties ontbreekt.");
+if (!types.includes("Twee manieren om een deelauto te organiseren") || !types.includes("mobility-route-grid")) throw new Error("De korte toelichting op commerciële auto’s en buurtcoöperaties ontbreekt.");
 if (!providers.includes("Een auto wanneer je hem nodig hebt") || providers.includes("http-equiv=\"refresh\"")) throw new Error("De uitgebreide pagina voor commerciële deelauto’s ontbreekt.");
 for (const page of [providers, cooperatives]) {
   if (!page.includes('class="page-back-link" href="./vormen.html"') || !page.includes("Terug naar vormen van deelmobiliteit")) throw new Error("De terugknop naar het algemene vormenoverzicht ontbreekt.");
