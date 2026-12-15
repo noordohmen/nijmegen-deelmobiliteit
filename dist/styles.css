@@ -363,7 +363,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .coop-promo,.commercial-promo { display:flex; align-items:flex-end; justify-content:space-between; gap:60px; padding:clamp(70px,9vw,120px) 7vw; color:white; background:#5a6f16; }
 .coop-promo>div,.commercial-promo>div { max-width:780px; }
 .coop-promo p:not(.eyebrow),.commercial-promo p:not(.eyebrow) { color:rgba(255,255,255,.78); }
-.bottendaal-opportunity { display:grid; grid-template-columns:120px minmax(0,760px); justify-content:center; gap:40px; padding:clamp(70px,9vw,125px) 7vw; background:#fff8df; }
+.bottendaal-opportunity { display:grid; grid-template-columns:120px minmax(0,760px); justify-content:center; gap:32px; padding:clamp(48px,5vw,80px) 7vw; background:#fff8df; }
 .opportunity-symbol { display:grid; place-items:center; width:100px; height:100px; border-radius:50%; background:var(--cooperative); color:#342600; font:800 2.1rem Manrope,sans-serif; }
 .bottendaal-opportunity .detail-label { color:#9a6800; }
 .bottendaal-opportunity p:not(.detail-label) { color:#5f665c; }
@@ -378,7 +378,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .cooperative-card h3 { margin-top:26px; font-size:clamp(1.8rem,3vw,3rem); }
 .cooperative-card p:not(.card-label) { color:rgba(255,255,255,.76); }
 .cooperative-card a { position:absolute; right:34px; bottom:32px; left:34px; padding:11px 13px; border-radius:999px; background:white; color:#203122; font-weight:800; text-align:center; text-decoration:none; }
-.bottendaal-cooperative-card { display:flex; align-items:center; justify-content:space-between; gap:48px; margin-top:18px; padding:clamp(34px,5vw,62px); border-radius:var(--radius); color:white; background:linear-gradient(120deg,#5a7215,#2b5b39); box-shadow:0 18px 55px rgba(31,67,38,.14); scroll-margin-top:120px; }
+.bottendaal-cooperative-card { display:flex; align-items:center; justify-content:space-between; gap:36px; margin-top:18px; padding:clamp(28px,3vw,44px); border-radius:var(--radius); color:white; background:linear-gradient(120deg,#5a7215,#2b5b39); box-shadow:0 18px 55px rgba(31,67,38,.14); scroll-margin-top:120px; }
 .bottendaal-cooperative-card>div { max-width:720px; }
 .bottendaal-cooperative-card h3 { margin:18px 0 12px; font-size:clamp(1.6rem,3.6vw,3.5rem); }
 .bottendaal-cooperative-card p:not(.card-label) { margin:0; color:rgba(255,255,255,.78); font-size:1.08rem; }
@@ -715,11 +715,11 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .provider-symbol { width:70px; height:70px; font-size:1.5rem; }
   .provider-detail ul { display:grid; }
   .coop-promo,.commercial-promo { align-items:flex-start; flex-direction:column; gap:28px; padding:72px 22px; }
-  .bottendaal-opportunity { grid-template-columns:1fr; gap:22px; padding:72px 22px; }
+  .bottendaal-opportunity { grid-template-columns:1fr; gap:18px; padding:52px 22px; }
   .opportunity-symbol { width:76px; height:76px; }
   .cooperative-card { min-height:390px; padding:28px; }
   .cooperative-card a { right:28px; bottom:26px; left:28px; }
-  .bottendaal-cooperative-card { align-items:flex-start; flex-direction:column; gap:28px; padding:32px 28px; }
+  .bottendaal-cooperative-card { align-items:flex-start; flex-direction:column; gap:22px; padding:24px 28px; }
   .bottendaal-mail-link { width:100%; max-width:none; }
   .types-hero { min-height:auto; padding:125px 22px 70px; }
   .types-hero h1 { font-size:clamp(2.4rem,12.8vw,4rem); }
