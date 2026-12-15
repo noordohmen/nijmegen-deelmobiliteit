@@ -514,7 +514,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .resident-points { display:grid; align-content:start; gap:12px; }
 .resident-points p { display:grid; grid-template-columns:34px 1fr; gap:10px; align-self:start; min-height:0; height:max-content; margin:0; padding:10px 12px; border-radius:14px; background:white; box-shadow:0 6px 18px rgba(0,40,60,.04); color:#43575b; }
 .resident-points strong { color:var(--talis-teal); font:800 1rem/1.2 Manrope,sans-serif; }
-.resident-points .source-citation { margin-top:6px; padding:4px 7px; font-size:.68rem; }
+.resident-points .source-citation { grid-column:2; justify-self:start; max-width:100%; margin-top:6px; padding:4px 7px; font-size:.68rem; line-height:1.35; }
 .survey-section { color:white; background:linear-gradient(125deg,#005d71,#007f8a); }
 .survey-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(320px,.65fr); gap:8vw; align-items:end; }
 .survey-intro>div:first-child>p:not(.eyebrow) { max-width:760px; color:rgba(255,255,255,.78); }
