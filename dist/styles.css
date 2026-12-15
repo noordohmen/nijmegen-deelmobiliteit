@@ -534,9 +534,9 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .survey-questions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:28px; padding:22px; border-radius:22px; background:rgba(5,45,58,.28); }
 .survey-questions strong { margin-right:12px; }
 .survey-questions span { padding:7px 11px; border:1px solid rgba(255,255,255,.25); border-radius:999px; font-size:.875rem; }
-.research-quality { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:9vw; padding:clamp(70px,8vw,115px) 7vw; background:#edf2f2; }
-.research-quality h2 { font-size:clamp(2.7rem,5vw,5.2rem); }
-.research-quality-copy { display:grid; gap:22px; max-width:860px; color:#526467; font-size:1.08rem; }
+.research-quality { padding:clamp(70px,8vw,115px) 7vw; background:#edf2f2; }
+.research-quality h2 { font-size:clamp(2rem,3.6vw,4rem); white-space:nowrap; }
+.research-quality-copy { display:grid; gap:22px; max-width:1100px; margin-top:30px; color:#526467; font-size:1.08rem; }
 .research-quality-copy p { margin:0; }
 .research-synthesis { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:9vw; background:white; }
 .evidence-balance { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
@@ -599,7 +599,6 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .other-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .mobility-route-grid { grid-template-columns:1fr; }
   .types-conditions>.citation-row { grid-column:auto; }
-  .research-hero,.metterswane-research,.resident-evidence,.research-quality,.research-synthesis { grid-template-columns:1fr; }
   .research-hero { gap:48px; }
   .research-status { max-width:650px; }
   .method-grid,.sample-charts { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -724,6 +723,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .research-status { border-radius:24px; }
   .research-status>div { grid-template-columns:80px 1fr; padding:20px; }
   .research-method,.research-insights,.metterswane-research,.resident-evidence,.research-quality,.survey-section,.research-synthesis { padding:72px 22px; }
+  .research-quality h2 { white-space:normal; }
   .research-method h2,.research-insights h2,.metterswane-research h2,.resident-evidence h2,.survey-section h2,.research-synthesis h2 { font-size:clamp(2.35rem,11vw,4rem); }
   .method-grid,.insight-grid,.sample-charts,.evidence-balance { grid-template-columns:1fr; }
   .method-grid article,.insight-grid article,.sample-chart { min-height:auto; padding:24px; }
