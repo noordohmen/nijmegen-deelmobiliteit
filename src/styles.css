@@ -348,6 +348,8 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .provider-detail ul { display:flex; gap:8px; flex-wrap:wrap; margin:20px 0; padding:0; list-style:none; }
 .provider-detail li { padding:7px 10px; border-radius:999px; background:color-mix(in srgb,var(--provider-color) 11%,white); color:#26383c; font-size:.8rem; font-weight:700; }
 .detail-link { display:inline-block; padding-bottom:3px; border-bottom:3px solid var(--provider-color); font-weight:800; text-decoration:none; }
+.provider-detail .detail-link { margin:8px 14px 0 0; }
+.provider-detail .source-citation { display:block; width:fit-content; max-width:100%; margin-top:18px; line-height:1.4; overflow-wrap:anywhere; }
 .coop-promo,.commercial-promo { display:flex; align-items:flex-end; justify-content:space-between; gap:60px; padding:clamp(70px,9vw,120px) 7vw; color:white; background:#5a6f16; }
 .coop-promo>div,.commercial-promo>div { max-width:780px; }
 .coop-promo p:not(.eyebrow),.commercial-promo p:not(.eyebrow) { color:rgba(255,255,255,.78); }

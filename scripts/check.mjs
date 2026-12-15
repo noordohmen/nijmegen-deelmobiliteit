@@ -65,7 +65,7 @@ if (!appScript.includes('marker.addEventListener("mouseenter"') || !appScript.in
 if (!styles.includes('background:transparent; border-color:var(--marker-color)')) throw new Error("De kaartpunten hebben geen transparante, gekleurde randstijl.");
 if (!html.includes('href="./onderzoek.html#enquete-antwoorden"') || !html.includes('href="./onderzoek.html#metterswane"') || !html.includes('href="./vormen.html"')) throw new Error("Een bestemming van de vernieuwde kaartpunten ontbreekt.");
 if (!html.includes("Deelmobiliteit<br />in Nijmegen")) throw new Error("Nieuwe hoofdtitel ontbreekt.");
-if (!html.includes('<a class="primary-button" href="./informatie.html">Meer informatie</a>')) throw new Error("De rode knop Meer informatie ontbreekt onder de hoofdtekst.");
+if (!html.includes('<a class="primary-button" href="./informatie.html">Projectuitleg</a>')) throw new Error("De rode knop Projectuitleg ontbreekt onder de hoofdtekst.");
 if (html.includes('class="info-shortcut"')) throw new Error("De onderste dubbele knop Meer informatie staat nog op de homepage.");
 if (!html.includes("Illustratief beeld: Deze kaart is geen officiële") || !html.includes("weergave van de toekomstige en huidige situatie.")) throw new Error("De nieuwe illustratieve kaartmelding ontbreekt op de homepage.");
 if (!html.includes('data-cms-key="home_background_image_v3"') || !carMap.includes('data-cms-key="car_map_background_image_v3"') || !carMap.includes("deelautos-kaart-uitgezoomd.png")) throw new Error("De uitgezoomde achtergrondkaart ontbreekt op de homepage of deelautokaart.");
