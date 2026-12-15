@@ -5,7 +5,7 @@ const SESSION_KEY = "deelmobiliteit-admin-session-v1";
 const BUCKET = "transcripten";
 const ALLOWED_EMAILS = new Set(["n.dohmen@student.han.nl", "fi.heijneman@student.han.nl"]);
 const TRANSCRIPTS = [
-  { path: "V2 uitwerking bewoners.docx", title: "Bewoners Iewan en Kastanjehof", meta: "M. Jaspers & T. van Stekelenburg · 2 december 2026", type: "Uitwerking bewonersgesprek" },
+  { path: "V2 uitwerking bewoners.docx", title: "Bewoners Iewan en Kastanjehof", meta: "M. J. & T. S. · 2 december 2026", type: "Uitwerking bewonersgesprek" },
   { path: "V2 transcript woonin.docx", title: "Woonin", meta: "M. Greuters & K. Koot · 26 november 2026", type: "Volledig transcript" },
   { path: "V2 transcript Kim Talis.docx", title: "Talis", meta: "K. Kerckhoffs · 30 november 2026", type: "Volledig transcript" },
   { path: "V2 transcript greenwheels.docx", title: "Greenwheels", meta: "F. Koolen · 3 december 2026", type: "Volledig transcript" },
