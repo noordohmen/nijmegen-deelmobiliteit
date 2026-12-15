@@ -372,12 +372,12 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .cooperative-overview { padding:clamp(64px,7vw,105px) 7vw; }
 .cooperative-overview .section-heading>p:not(.eyebrow) { max-width:700px; color:#627174; }
 .cooperative-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-.cooperative-card { position:relative; min-height:430px; padding:34px; border-radius:var(--radius); color:white; background:#477313; }
+.cooperative-card { position:relative; display:flex; flex-direction:column; min-height:430px; padding:34px; border-radius:var(--radius); color:white; background:#477313; }
 .cooperative-card.onzeauto { background:#087c58; }
 .cooperative-card.zooost { background:#006f88; }
 .cooperative-card h3 { margin-top:26px; font-size:clamp(1.8rem,3vw,3rem); }
 .cooperative-card p:not(.card-label) { color:rgba(255,255,255,.76); }
-.cooperative-card a { position:absolute; right:34px; bottom:32px; left:34px; padding:11px 13px; border-radius:999px; background:white; color:#203122; font-weight:800; text-align:center; text-decoration:none; }
+.cooperative-card a { display:block; width:100%; box-sizing:border-box; margin-top:auto; padding:11px 13px; border-radius:999px; background:white; color:#203122; font-weight:800; text-align:center; text-decoration:none; }
 .bottendaal-cooperative-card { display:flex; align-items:center; justify-content:space-between; gap:36px; margin-top:18px; padding:clamp(28px,3vw,44px); border-radius:var(--radius); color:white; background:linear-gradient(120deg,#5a7215,#2b5b39); box-shadow:0 18px 55px rgba(31,67,38,.14); scroll-margin-top:120px; }
 .bottendaal-cooperative-card>div { max-width:720px; }
 .bottendaal-cooperative-card h3 { margin:18px 0 12px; font-size:clamp(1.6rem,3.6vw,3.5rem); }
