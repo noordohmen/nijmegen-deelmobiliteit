@@ -314,7 +314,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .provider-dock { top:112px; left:18px; width:158px; transform:none; }
   .provider-dock>div { display:grid; }
   .provider-chip { min-width:0; padding:7px 9px; white-space:normal; line-height:1.2; }
-  .car-instruction { top:112px; right:auto; left:50%; transform:translateX(-50%); }
+  .car-instruction { top:40px; right:auto; left:2vw; transform:none; }
   .car-map-disclaimer { left:18px; bottom:20px; width:158px; padding:10px 12px; }
 }
 
@@ -617,7 +617,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .info-hero figure img { height:auto; max-height:390px; }
   .comparison-frame { min-height:0; }
   .provider-dock { top:92px; }
-  .car-instruction { top:184px; }
+  .car-instruction { top:40px; right:auto; left:2vw; transform:none; }
   .provider-detail { grid-template-columns:100px minmax(0,1fr); gap:28px; }
   .provider-symbol { width:88px; height:88px; }
   .cooperative-grid { grid-template-columns:1fr; }
@@ -704,7 +704,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .provider-dock>div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
   .provider-chip { min-width:0; padding:6px 8px; font-size:.69rem; line-height:1.2; }
   .provider-chip span { flex:0 0 auto; width:20px; height:20px; }
-  .car-instruction { display:none; }
+  .car-instruction { display:block; top:78px; right:auto; left:10px; transform:none; }
   .provider-marker { width:34px; height:34px; }
   .provider-marker .marker-core { inset:4px; font-size:.62rem; }
   .car-info-panel { max-height:43dvh; }
