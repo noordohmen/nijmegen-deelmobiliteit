@@ -73,8 +73,8 @@ if (html.includes('class="project-name"')) throw new Error("De projectnaam links
 if (html.includes("Verken de kaart")) throw new Error("De knop Verken de kaart staat nog op de homepage.");
 if (!html.includes('href="./advies.html"')) throw new Error("De Advies-knop ontbreekt op de homepage.");
 if (!advice.includes("3 mogelijke oplossingen") || !advice.includes("Vergelijking van oplossingen") || !advice.includes('id="cost-explanation"') || !advice.includes('id="group-support-explanation"') || advice.includes("Eigen deelauto van het complex")) throw new Error("De vergelijking op de Advies-pagina ontbreekt.");
-if (!advice.includes("Eindadvies onderzoek.") || !advice.includes('href="#eindadvies"') || !advice.includes("Eindadvies belangrijkste punten") || advice.includes("Voorlopige voorkeursrichting")) throw new Error("Het eindadvies op de Advies-pagina ontbreekt of de voorlopige samenvatting staat er nog.");
-if (!advice.includes("Risico’s en beheersing") || !advice.includes("Concrete vervolgstappen")) throw new Error("De uitwerking van risico’s en vervolgstappen ontbreekt op de Advies-pagina.");
+if (!advice.includes("Eindadvies onderzoek.") || !advice.includes('href="#eindadvies"') || !advice.includes("Belangrijkste punten eindadvies") || advice.includes("Voorlopige voorkeursrichting")) throw new Error("Het eindadvies op de Advies-pagina ontbreekt of de voorlopige samenvatting staat er nog.");
+if (!advice.includes("Implementatie plan") || !advice.includes('id="implementatieplan"') || !advice.includes('href="#patroon-start"')) throw new Error("Het implementatieplan of de links naar de patronen ontbreken op de Advies-pagina.");
 if (!html.includes('nav-forms-link') || !html.includes('nav-research-link')) throw new Error("De gekleurde homepageknoppen voor Vormen en Onderzoek ontbreken.");
 if (!admin.includes("Beveiligd beheer") || !admin.includes("noindex, nofollow")) throw new Error("De beveiligde beheerpagina ontbreekt.");
 if (admin.includes("Volledige transcripties komen later")) throw new Error("Beheer vermeldt nog dat de beveiligde transcripties later komen.");
