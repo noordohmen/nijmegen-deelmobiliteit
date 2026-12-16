@@ -62,10 +62,10 @@ for (const markerLabel of ["Bewoners", "Deelmobiliteit vormen", "Metterswane", "
 }
 if (!html.includes('data-cms-key="home_point_talis_v2_title"') || !html.includes('data-cms-key="home_point_aanbieders_title"')) throw new Error("De zichtbare kaartpuntnamen zijn niet aan Beheer gekoppeld.");
 if (!appScript.includes('marker.addEventListener("mouseenter"') || !appScript.includes('marker.addEventListener("focus"')) throw new Error("Het informatievenster opent niet meer bij aanwijzen of toetsenbordfocus.");
-if (!styles.includes('background:transparent; border-color:var(--marker-color)')) throw new Error("De kaartpunten hebben geen transparante, gekleurde randstijl.");
+if (!styles.includes('background:color-mix(in srgb,var(--marker-color) 18%,transparent)')) throw new Error("De kaartpunten hebben geen lichte, transparante kleurvulling.");
 if (!html.includes('href="./onderzoek.html#enquete-antwoorden"') || !html.includes('href="./onderzoek.html#metterswane"') || !html.includes('href="./vormen.html"')) throw new Error("Een bestemming van de vernieuwde kaartpunten ontbreekt.");
 if (!html.includes("Deelmobiliteit<br />in Nijmegen")) throw new Error("Nieuwe hoofdtitel ontbreekt.");
-if (!html.includes('<a class="primary-button" href="./informatie.html">Projectuitleg</a>')) throw new Error("De rode knop Projectuitleg ontbreekt onder de hoofdtekst.");
+if (!html.includes('<a class="primary-button" href="./informatie.html">Project uitleg</a>')) throw new Error("De rode knop Project uitleg ontbreekt onder de hoofdtekst.");
 if (html.includes('class="info-shortcut"')) throw new Error("De onderste dubbele knop Meer informatie staat nog op de homepage.");
 if (!html.includes("Illustratief beeld: Deze kaart is geen officiële") || !html.includes("weergave van de toekomstige en huidige situatie.")) throw new Error("De nieuwe illustratieve kaartmelding ontbreekt op de homepage.");
 if (!html.includes('data-cms-key="home_background_image_v3"') || !carMap.includes('data-cms-key="car_map_background_image_v3"') || !carMap.includes("deelautos-kaart-uitgezoomd.png")) throw new Error("De uitgezoomde achtergrondkaart ontbreekt op de homepage of deelautokaart.");
