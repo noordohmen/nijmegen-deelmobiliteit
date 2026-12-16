@@ -67,6 +67,7 @@ h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-sp
 .map-points { position:absolute; inset:0; z-index:5; }
 .location-pin { position:absolute; z-index:4; left:var(--x); top:var(--y); width:34px; height:42px; border-radius:55% 55% 55% 0; background:linear-gradient(135deg,#f21d2a,#a80f18); box-shadow:0 6px 16px rgba(80,0,0,.4); transform:translate(-50%,-88%) rotate(-45deg); }
 .location-pin::after { position:absolute; inset:9px; content:""; border-radius:50%; background:#fff; }
+.location-pin img { position:absolute; z-index:1; top:7px; left:7px; width:20px; height:20px; border-radius:50%; object-fit:cover; transform:rotate(45deg); }
 .map-marker { --marker-color:#fff; position:absolute; left:var(--x); top:var(--y); width:max-content; height:44px; padding:0; border:0; border-radius:999px; color:white; background:transparent; text-decoration:none; transform:translate(-50%,-50%); }
 .map-marker[data-point="talis"] { --marker-color:#e30613; }
 .map-marker[data-point="gemeente"] { --marker-color:#00a7b5; }
