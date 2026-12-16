@@ -62,7 +62,7 @@ for (const markerLabel of ["Bewoners", "Deelmobiliteit vormen", "Metterswane", "
 }
 if (!html.includes('data-cms-key="home_point_talis_v2_title"') || !html.includes('data-cms-key="home_point_aanbieders_title"')) throw new Error("De zichtbare kaartpuntnamen zijn niet aan Beheer gekoppeld.");
 if (!appScript.includes('marker.addEventListener("mouseenter"') || !appScript.includes('marker.addEventListener("focus"')) throw new Error("Het informatievenster opent niet meer bij aanwijzen of toetsenbordfocus.");
-if (!styles.includes('background:color-mix(in srgb,var(--marker-color) 6%,transparent)')) throw new Error("De kaartpunten hebben geen lichte, transparante kleurvulling.");
+if (!styles.includes('background:color-mix(in srgb,var(--marker-color) 3%,transparent)')) throw new Error("De kaartpunten hebben geen lichte, transparante kleurvulling.");
 if (!html.includes('href="./onderzoek.html#enquete-antwoorden"') || !html.includes('href="./onderzoek.html#metterswane"') || !html.includes('href="./vormen.html"')) throw new Error("Een bestemming van de vernieuwde kaartpunten ontbreekt.");
 if (!html.includes("Deelmobiliteit<br />in Nijmegen")) throw new Error("Nieuwe hoofdtitel ontbreekt.");
 if (!html.includes('<a class="primary-button" href="./informatie.html">Project uitleg</a>')) throw new Error("De rode knop Project uitleg ontbreekt onder de hoofdtekst.");
