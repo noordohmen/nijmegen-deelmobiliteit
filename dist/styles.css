@@ -808,3 +808,10 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .advice-final-list { display:grid; gap:12px; margin:28px 0; padding-left:24px; color:white; }
 .advice-final-list li { padding-left:5px; }
 .advice-final .advice-actions { margin-top:30px; }
+
+.cost-explanation-trigger { display:inline-flex; align-items:baseline; gap:5px; padding:0; border:0; background:none; color:#075d75; font:inherit; font-weight:700; text-align:left; text-decoration:underline dotted; text-underline-offset:3px; cursor:pointer; }
+.cost-explanation-trigger:focus-visible { outline:2px solid #0072b2; outline-offset:4px; border-radius:4px; }
+.cost-explanation { position:fixed; inset:auto; margin:0; width:min(340px,calc(100vw - 24px)); max-height:calc(100vh - 24px); overflow:auto; padding:18px 20px; border:1px solid #8cc9ce; border-radius:16px; background:#102f3c; color:white; box-shadow:0 12px 35px rgba(0,30,45,.28); font-size:.9rem; line-height:1.5; }
+.cost-explanation p { margin:10px 0 0; }
+.cost-explanation .cost-sources { padding-top:10px; border-top:1px solid rgba(255,255,255,.25); font-size:.78rem; }
+.cost-explanation a { display:inline-block; margin-top:5px; color:#a5ecf2; text-decoration:underline; }

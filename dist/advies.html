@@ -6,8 +6,8 @@
     <meta name="description" content="Praktisch advies over deelmobiliteit rond de Van Schaeck Mathonsingel en station Nijmegen." />
     <meta name="theme-color" content="#009eac" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261216-4" />
-    <script src="./app.js?v=20261216-2" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261216-5" />
+    <script src="./app.js?v=20261216-3" defer></script>
     <script type="module" src="./cms.js?v=20261212-1"></script>
     <title>Advies | Deelmobiliteit Nijmegen</title>
   </head>
@@ -39,8 +39,8 @@
       <section class="advice-section advice-comparison" id="vergelijking" aria-labelledby="comparison-title">
         <div class="section-heading compact">
           <p class="eyebrow dark"><span></span> Vergelijking van oplossingen</p>
-          <h2 id="comparison-title" data-cms-key="advice_comparison_title">Vier routes voor Talis.</h2>
-          <p data-cms-key="advice_comparison_intro">De vergelijking is kwalitatief. Exacte bedragen, voertuigaantallen en garanties kunnen pas worden vastgesteld met actuele offertes, de definitieve parkeeropgave en de resultaten van de bewonersraadpleging.</p>
+          <h2 id="comparison-title" data-cms-key="advice_comparison_title_v2">4 mogelijke oplossingen</h2>
+          <p data-cms-key="advice_comparison_intro_v2">Deze vier manieren om deelmobiliteit bij dit complex te organiseren.</p>
           <span class="source-citation" tabindex="0" data-source="Synthese van interviews met Deelmobiliteit Nederland, Woonin, MyWheels, Greenwheels, gemeente Nijmegen en gemeente Utrecht. Volledige transcripten zijn beschikbaar na inloggen.">(Dohmen &amp; Heijneman, 2026; persoonlijke communicatie, oktober–december 2026)</span>
           <a class="transcript-login-link" href="./bronnen.html">🔒 Transcript bekijken na inloggen</a>
         </div>
@@ -48,14 +48,27 @@
           <table class="advice-table">
             <thead><tr><th data-cms-key="advice_table_heading_solution">Oplossing</th><th data-cms-key="advice_table_heading_costs">Kosten voor Talis</th><th data-cms-key="advice_table_heading_availability">Beschikbaarheid</th><th data-cms-key="advice_table_heading_management">Beheer</th><th data-cms-key="advice_table_heading_support">Draagvlak</th><th data-cms-key="advice_table_heading_feasibility">Haalbaarheid</th></tr></thead>
             <tbody>
-              <tr><th><span data-cms-key="advice_public_name">Openbare deelauto via aanbieder</span> <span class="recommendation-badge">Voorkeur</span></th><td data-cms-key="advice_public_costs">Laag tot middel; mogelijk opstart- of garantiebijdrage</td><td data-cms-key="advice_public_availability">Open voor bewoners en omgeving; geen exclusieve garantie</td><td data-cms-key="advice_public_management">Aanbieder regelt reservering, verzekering, onderhoud en schade</td><td data-cms-key="advice_public_support">Kansrijk bij een betaalbaar tarief, zichtbare plek en goede introductie</td><td><strong data-cms-key="advice_public_feasibility">Hoog als kleinschalige, schaalbare pilot</strong></td></tr>
+              <tr><th><span data-cms-key="advice_public_name_v2">Commerciële deelauto</span> <span class="recommendation-badge">Voorkeur</span></th><td>
+                <button class="cost-explanation-trigger" type="button" popovertarget="cost-explanation" aria-describedby="cost-explanation">
+                  <span data-cms-key="advice_public_costs_v2">€ 0 of € 5.000 per auto per jaar</span> <span aria-hidden="true">ⓘ</span>
+                </button>
+              </td><td data-cms-key="advice_public_availability">Open voor bewoners en omgeving; geen exclusieve garantie</td><td data-cms-key="advice_public_management">Aanbieder regelt reservering, verzekering, onderhoud en schade</td><td data-cms-key="advice_public_support">Kansrijk bij een betaalbaar tarief, zichtbare plek en goede introductie</td><td><strong data-cms-key="advice_public_feasibility">Hoog als kleinschalige, schaalbare pilot</strong></td></tr>
               <tr><th data-cms-key="advice_group_name">Groepsauto of buurtcoöperatie</th><td data-cms-key="advice_group_costs">Middel; vaste kosten moeten door deelnemers of ondersteuning worden gedekt</td><td data-cms-key="advice_group_availability">Voor de vaste groep, afhankelijk van onderlinge reserveringen</td><td data-cms-key="advice_group_management">Groep zelf of een ondersteunende organisatie</td><td data-cms-key="advice_group_support">Vraagt een actieve kerngroep en heldere afspraken</td><td><strong data-cms-key="advice_group_feasibility">Middel; kansrijk als bewoners dit zelf willen dragen</strong></td></tr>
               <tr><th data-cms-key="advice_peer_name">Onderling autodelen via platform</th><td data-cms-key="advice_peer_costs">Laag; Talis hoeft geen wagenpark te financieren</td><td data-cms-key="advice_peer_availability">Wisselend per eigenaar, moment en voertuig</td><td data-cms-key="advice_peer_management">Eigenaar en platform</td><td data-cms-key="advice_peer_support">Laagdrempelig als aanvulling, maar vertrouwen is belangrijk</td><td><strong data-cms-key="advice_peer_feasibility">Middel als aanvulling, laag als enige oplossing</strong></td></tr>
-              <tr><th data-cms-key="advice_own_name">Eigen wagenpark van Talis</th><td data-cms-key="advice_own_costs">Hoog; aanschaf, verzekering, onderhoud en bezettingsrisico</td><td data-cms-key="advice_own_availability">Gericht op bewoners, mits voldoende voertuigen beschikbaar zijn</td><td data-cms-key="advice_own_management">Veel verantwoordelijkheid bij Talis of een ingehuurde beheerder</td><td data-cms-key="advice_own_support">Onzeker zolang vraag en betaalbereidheid niet zijn vastgesteld</td><td><strong data-cms-key="advice_own_feasibility">Laag; past minder goed bij de kernrol van Talis</strong></td></tr>
+              <tr><th data-cms-key="advice_own_name_v2">Eigen deelauto van het complex</th><td data-cms-key="advice_own_costs">Hoog; aanschaf, verzekering, onderhoud en bezettingsrisico</td><td data-cms-key="advice_own_availability">Gericht op bewoners, mits voldoende voertuigen beschikbaar zijn</td><td data-cms-key="advice_own_management">Veel verantwoordelijkheid bij Talis of een ingehuurde beheerder</td><td data-cms-key="advice_own_support">Onzeker zolang vraag en betaalbereidheid niet zijn vastgesteld</td><td><strong data-cms-key="advice_own_feasibility">Laag; past minder goed bij de kernrol van Talis</strong></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note" data-cms-key="advice_table_note">De termen laag, middel en hoog zijn relatieve beoordelingen en geen prijsopgave. De uiteindelijke aanbieder wordt niet op deze pagina gekozen.</p>
+        <div class="cost-explanation" id="cost-explanation" popover="manual" role="note" aria-label="Toelichting kosten commerciële deelauto">
+          <strong data-cms-key="advice_cost_popup_title">Kosten per aanbieder</strong>
+          <p data-cms-key="advice_cost_mywheels">MyWheels: € 0 kosten voor Talis per auto per jaar. Bij onvoldoende gebruik kan de aanbieder de auto weghalen.</p>
+          <p data-cms-key="advice_cost_greenwheels">Greenwheels: circa € 5.000–€ 10.000 per auto per jaar. Bij een contract van bijvoorbeeld drie jaar blijft de auto gedurende die contractperiode staan.</p>
+          <p class="cost-sources"><strong>Bronnen</strong><br>
+            <span data-cms-key="advice_cost_source_mywheels">T. Bontje, MyWheels, interview 9 december 2026.</span><br>
+            <span data-cms-key="advice_cost_source_greenwheels">F. Koolen, Greenwheels, interview 3 december 2026.</span>
+            <a href="./bronnen.html">Bekijk transcripten na inloggen</a>
+          </p>
+        </div>
       </section>
 
       <section class="research-insights advice-insights" aria-labelledby="insights-title">
