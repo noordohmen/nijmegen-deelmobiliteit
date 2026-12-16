@@ -142,3 +142,66 @@ document.querySelectorAll("[data-comparison]").forEach((comparison) => {
   range.addEventListener("input", updateComparison);
   updateComparison();
 });
+
+// Kosteninformatie in de vergelijking, ook met toetsenbord en aanraking.
+document.querySelectorAll(".cost-explanation-trigger").forEach((trigger) => {
+  const panel = document.getElementById(trigger.getAttribute("popovertarget"));
+  if (!panel || !("showPopover" in panel)) return;
+  let pinned = false;
+  let closeTimer;
+  const place = () => {
+    const rect = trigger.getBoundingClientRect();
+    const box = panel.getBoundingClientRect();
+    const left = Math.max(12, Math.min(rect.left, window.innerWidth - box.width - 12));
+    const top = rect.bottom + box.height + 16 <= window.innerHeight
+      ? rect.bottom + 8
+      : Math.max(12, rect.top - box.height - 8);
+    panel.style.left = `${left}px`;
+    panel.style.top = `${top}px`;
+  };
+  const show = () => {
+    clearTimeout(closeTimer);
+    if (!panel.matches(":popover-open")) panel.showPopover();
+    place();
+  };
+  const hide = () => {
+    clearTimeout(closeTimer);
+    pinned = false;
+    if (panel.matches(":popover-open")) panel.hidePopover();
+  };
+  const scheduleClose = () => {
+    clearTimeout(closeTimer);
+    if (!pinned) closeTimer = setTimeout(() => {
+      if (!panel.contains(document.activeElement)) hide();
+    }, 180);
+  };
+  trigger.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") show();
+  });
+  trigger.addEventListener("pointerleave", scheduleClose);
+  trigger.addEventListener("focus", show);
+  trigger.addEventListener("blur", scheduleClose);
+  trigger.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (pinned) hide();
+    else { pinned = true; show(); }
+  });
+  panel.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+  panel.addEventListener("pointerleave", scheduleClose);
+  panel.addEventListener("focusout", () => {
+    if (!pinned) scheduleClose();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!trigger.contains(event.target) && !panel.contains(event.target)) hide();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && panel.matches(":popover-open")) {
+      trigger.focus();
+      hide();
+    }
+  });
+  window.addEventListener("resize", hide);
+  window.addEventListener("scroll", (event) => {
+    if (!panel.contains(event.target)) hide();
+  }, { passive: true, capture: true });
+});
