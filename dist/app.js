@@ -9,13 +9,13 @@ const points = {
 // Compact links to the protected transcript archive beside interview citations.
 if (document.body.matches(".research-page, .advice-page")) {
   document.querySelectorAll(".source-citation[data-source]").forEach((citation) => {
-    if (!/transcript|uitwerking/i.test(citation.dataset.source || "") || citation.querySelector(".source-login-lock")) return;
+    if (!/transcript|uitwerking|interview|gesprek/i.test(citation.dataset.source || "") || citation.querySelector(".source-login-lock")) return;
     const link = document.createElement("a");
     link.className = "source-login-lock";
     link.href = "./bronnen.html";
     link.title = "Transcript bekijken na inloggen";
     link.setAttribute("aria-label", "Transcript bekijken na inloggen");
-    link.textContent = "🔒 transcript";
+    link.textContent = "transcript";
     citation.append(" ", link);
   });
 }
