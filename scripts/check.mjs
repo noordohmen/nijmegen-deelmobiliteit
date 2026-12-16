@@ -73,7 +73,7 @@ if (html.includes('class="project-name"')) throw new Error("De projectnaam links
 if (html.includes("Verken de kaart")) throw new Error("De knop Verken de kaart staat nog op de homepage.");
 if (!html.includes('href="./advies.html"')) throw new Error("De Advies-knop ontbreekt op de homepage.");
 if (!advice.includes("Vier routes voor Talis.") || !advice.includes("Vergelijking van oplossingen")) throw new Error("De vergelijking op de Advies-pagina ontbreekt.");
-if (!advice.includes("Een gebiedsgerichte pilot") || !advice.includes("niet direct een vast aantal van 18 deelauto’s")) throw new Error("De voorkeursrichting op de Advies-pagina ontbreekt.");
+if (!advice.includes("Eindadvies onderzoek.") || !advice.includes('href="#eindadvies"') || !advice.includes("Eindadvies belangrijkste punten") || advice.includes("Voorlopige voorkeursrichting")) throw new Error("Het eindadvies op de Advies-pagina ontbreekt of de voorlopige samenvatting staat er nog.");
 if (!advice.includes("Risico’s en beheersing") || !advice.includes("Concrete vervolgstappen")) throw new Error("De uitwerking van risico’s en vervolgstappen ontbreekt op de Advies-pagina.");
 if (!html.includes('nav-forms-link') || !html.includes('nav-research-link')) throw new Error("De gekleurde homepageknoppen voor Vormen en Onderzoek ontbreken.");
 if (!admin.includes("Beveiligd beheer") || !admin.includes("noindex, nofollow")) throw new Error("De beveiligde beheerpagina ontbreekt.");
