@@ -286,7 +286,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .provider-chip.snappcar span { background:var(--snappcar); }
 .provider-chip.cooperative span { background:var(--cooperative); color:#312400; }
 .provider-chip:hover { transform:translateY(-1px); box-shadow:0 7px 18px rgba(0,20,30,.22); }
-.car-instruction { top:210px; right:4vw; left:auto; opacity:0; animation:interface-reveal .45s 1.18s ease-out forwards; }
+.car-instruction { top:40px; right:auto; left:2vw; opacity:0; animation:interface-reveal .45s 1.18s ease-out forwards; }
 .car-location-points { position:absolute; z-index:5; inset:0; opacity:0; animation:interface-reveal .5s .95s ease-out forwards; }
 .provider-marker { width:42px; height:42px; }
 .provider-marker .marker-core { inset:5px; border-width:2px; color:white; font-size:.72rem; }
