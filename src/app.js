@@ -6,6 +6,20 @@ const points = {
   metterswane: { kicker: "", title: "Metterswane", description: "Een grote ontwikkeling aan de overkant van de straat waar deelmobiliteit eveneens onderdeel is van het mobiliteitsconcept.", tags: [], href: "./onderzoek.html#metterswane", linkLabel: "Lees over Metterswane" }
 };
 
+// Compact links to the protected transcript archive beside interview citations.
+if (document.body.matches(".research-page, .advice-page")) {
+  document.querySelectorAll(".source-citation[data-source]").forEach((citation) => {
+    if (!/transcript|uitwerking/i.test(citation.dataset.source || "") || citation.querySelector(".source-login-lock")) return;
+    const link = document.createElement("a");
+    link.className = "source-login-lock";
+    link.href = "./bronnen.html";
+    link.title = "Transcript bekijken na inloggen";
+    link.setAttribute("aria-label", "Transcript bekijken na inloggen");
+    link.textContent = "🔒 transcript";
+    citation.append(" ", link);
+  });
+}
+
 const cmsText = (key, fallback) => window.siteCms?.get(key, fallback) ?? fallback;
 const cmsPointText = (id, suffix, fallback) => {
   if (["talis", "gemeente", "bewoners", "aanbieders", "metterswane"].includes(id) && suffix === "kicker") return "";
