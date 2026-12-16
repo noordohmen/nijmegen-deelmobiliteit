@@ -6,7 +6,7 @@
     <meta name="description" content="Praktisch advies over deelmobiliteit rond de Van Schaeck Mathonsingel en station Nijmegen." />
     <meta name="theme-color" content="#009eac" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261216-2" />
+    <link rel="stylesheet" href="./styles.css?v=20261216-4" />
     <script src="./app.js?v=20261216-2" defer></script>
     <script type="module" src="./cms.js?v=20261212-1"></script>
     <title>Advies | Deelmobiliteit Nijmegen</title>
@@ -31,15 +31,9 @@
       <section class="advice-hero">
         <div>
           <p class="eyebrow light"><span></span> Advies</p>
-          <h1 class="cms-preline" data-cms-key="advice_hero_title">Klein beginnen, openbaar organiseren en gericht opschalen.</h1>
-          <p data-cms-key="advice_hero_intro">De meest kansrijke richting voor Talis is een professioneel beheerde, openbare deelmobiliteitsoplossing voor bewoners én de omgeving. Het definitieve startaanbod volgt pas na de bewonersenquête, een businesscase met aanbieders en afspraken met de gemeente.</p>
-          <a class="light-button" href="#vergelijking">Bekijk de vergelijking</a>
+          <h1 class="cms-preline" data-cms-key="advice_hero_title_v2">Eindadvies onderzoek.</h1>
+          <a class="light-button" data-cms-key="advice_short_button" href="#eindadvies">Bekijk korte versie</a>
         </div>
-        <aside class="advice-summary" aria-label="Kort advies">
-          <span data-cms-key="advice_summary_label">Voorlopige voorkeursrichting</span>
-          <strong data-cms-key="advice_summary_title">Een gebiedsgerichte pilot, niet direct een vast aantal van 18 deelauto’s.</strong>
-          <p data-cms-key="advice_summary_body">Laat een aanbieder het wagenpark en dagelijks beheer verzorgen. Maak uitbreiding afhankelijk van werkelijk gebruik, betaalbaarheid en beschikbaarheid.</p>
-        </aside>
       </section>
 
       <section class="advice-section advice-comparison" id="vergelijking" aria-labelledby="comparison-title">
@@ -138,9 +132,21 @@
         <span class="source-citation" tabindex="0" data-source="Dohmen, N., &amp; Heijneman, F. (2026). Onderzoeksbevindingen deelmobiliteit – Talis en bijbehorende interviewtranscripten. Beschikbaar na inloggen.">(Dohmen &amp; Heijneman, 2026)</span>
       </section>
 
-      <section class="advice-next" aria-labelledby="next-advice-title">
-        <div><p class="eyebrow light"><span></span> Conclusie</p><h2 id="next-advice-title" data-cms-key="advice_conclusion_title">Een voorkeursrichting, nog geen definitieve aanbesteding.</h2><p data-cms-key="advice_conclusion_body">Een openbare, professioneel beheerde en schaalbare gebiedsoplossing sluit op dit moment het beste aan bij de onderzoeksinzichten. Het definitieve aantal voertuigen, de aanbieder, tarieven en eventuele financiële bijdrage kunnen pas na de enquête en een uitgewerkte businesscase worden besloten.</p></div>
-        <div class="advice-actions"><a class="light-button" href="./onderzoek.html">Bekijk de onderbouwing</a><a class="outline-button" href="./vormen.html">Bekijk de vormen</a></div>
+      <section class="advice-next advice-final" id="eindadvies" aria-labelledby="next-advice-title">
+        <div class="advice-final-content">
+          <p class="eyebrow light"><span></span> Conclusie</p>
+          <h2 id="next-advice-title" data-cms-key="advice_final_title">Eindadvies belangrijkste punten</h2>
+          <p data-cms-key="advice_final_intro">De meest kansrijke richting voor Talis is een professioneel beheerde, openbare deelmobiliteitsoplossing voor bewoners én de omgeving. Het definitieve startaanbod volgt pas na de bewonersenquête, een businesscase met aanbieders en afspraken met de gemeente.</p>
+          <ul class="advice-final-list">
+            <li data-cms-key="advice_final_point_1">Start klein met een openbare pilot en leg het aantal van 18 deelauto’s niet vooraf vast. Schaal op basis van gebruik en beschikbaarheid.</li>
+            <li data-cms-key="advice_final_point_2">Betrek de buurt en onderzoek samenwerking met Metterswane. Een bredere gebruikersgroep kan de exploitatie ondersteunen.</li>
+            <li data-cms-key="advice_final_point_3">Laat een professionele aanbieder reserveringen, onderhoud, verzekering en schadeafhandeling verzorgen.</li>
+            <li data-cms-key="advice_final_point_4">Kies zichtbare standplaatsen dichtbij en maak tarieven betaalbaar. Geef bewoners vooraf duidelijke uitleg en hulp bij het eerste gebruik.</li>
+            <li data-cms-key="advice_final_point_5">Gebruik de enquête samen met interviews en beleid. De interesse in een deelauto is kansrijk, terwijl vertrouwen en beschikbaarheid aandacht vragen. De uitkomsten zijn voorlopig.</li>
+            <li data-cms-key="advice_final_point_6">Maak met gemeente en aanbieders afspraken over standplaatsen, kosten en risico’s. Evalueer de pilot en combineer deelauto’s met fiets en openbaar vervoer.</li>
+          </ul>
+          <div class="advice-actions"><a class="light-button" href="./onderzoek.html">Bekijk de onderbouwing</a><a class="outline-button" href="./vormen.html">Bekijk de vormen</a></div>
+        </div>
       </section>
 
       <section class="info-section project-sources advice-sources" id="bronnen" aria-labelledby="advice-sources-title">
