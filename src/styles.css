@@ -69,6 +69,7 @@ h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-sp
 .location-pin::after { position:absolute; inset:9px; content:""; border-radius:50%; background:#e30613; }
 .location-pin img { position:absolute; z-index:1; top:7px; left:7px; width:20px; height:20px; border-radius:50%; object-fit:cover; }
 .talis-location-pin { scale:1.0815; transform-origin:50% 88%; }
+.car-map .talis-location-pin { scale:1.18965; }
 .map-marker { --marker-color:#fff; position:absolute; left:var(--x); top:var(--y); width:max-content; height:44px; padding:0; border:0; border-radius:999px; color:white; background:transparent; text-decoration:none; transform:translate(-50%,-50%); }
 .map-marker[data-point="talis"] { --marker-color:#e30613; }
 .map-marker[data-point="gemeente"] { --marker-color:#00a7b5; }
@@ -881,7 +882,8 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .project-stakeholder-grid .stakeholder-sources a:hover,.project-stakeholder-grid .stakeholder-sources a:focus-visible { text-decoration:underline; }
 @media(max-width:980px) { .project-stakeholder-grid { grid-template-columns:1fr; } }
 .sources-heading-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:18px; margin-bottom:28px; }
-.sources-heading-row .section-heading { margin:0; }
+.sources-heading-row .section-heading { margin:0; min-width:0; container-type:inline-size; }
+.sources-heading-row .section-heading h2 { font-size:clamp(1rem,7.2cqw,4.7rem); white-space:nowrap; }
 .sources-heading-row .protected-sources { display:grid; justify-items:start; gap:8px; width:100%; min-width:0; margin:0; padding:14px 18px; border-radius:18px; }
 .sources-heading-row .protected-sources p { margin:2px 0 0; font-size:.8rem; line-height:1.35; }
 .sources-heading-row .dark-button { padding:8px 12px; font-size:.76rem; line-height:1.3; }
