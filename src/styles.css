@@ -885,7 +885,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .sources-heading-row .protected-sources { display:grid; justify-items:start; gap:8px; width:100%; min-width:0; margin:0; padding:14px 18px; border-radius:18px; }
 .sources-heading-row .protected-sources p { margin:2px 0 0; font-size:.8rem; line-height:1.35; }
 .sources-heading-row .dark-button { padding:8px 12px; font-size:.76rem; line-height:1.3; }
-.sources-heading-row .section-heading h2 { font-size:clamp(1rem,7.2cqw,4.7rem); white-space:nowrap; }
+.sources-heading-row .section-heading h2 { display:block; width:max-content; max-width:none; transform-origin:left center; font-size:clamp(1rem,7.2cqw,4.7rem); white-space:nowrap; }
 @media(max-width:980px) {
   .sources-heading-row { grid-template-columns:1fr; gap:16px; }
 }

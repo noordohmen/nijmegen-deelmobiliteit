@@ -28,18 +28,8 @@ function ensureHeadingFullStops() {
 function fitSourcesHeadings() {
   document.querySelectorAll(".sources-heading-row .section-heading h2").forEach((heading) => {
     const width = heading.parentElement.clientWidth;
-    if (!width) return;
-    const range = document.createRange();
-    range.selectNodeContents(heading);
-    let low = 1;
-    let high = Math.max(100, width);
-    for (let i = 0; i < 16; i++) {
-      const size = (low + high) / 2;
-      heading.style.fontSize = size + "px";
-      if (range.getBoundingClientRect().width > width) high = size;
-      else low = size;
-    }
-    heading.style.fontSize = low + "px";
+    const naturalWidth = heading.offsetWidth;
+    if (width && naturalWidth) heading.style.transform = "scaleX(" + width / naturalWidth + ")";
   });
 }
 
