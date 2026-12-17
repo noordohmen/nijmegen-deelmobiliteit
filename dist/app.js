@@ -6,13 +6,14 @@ const points = {
   metterswane: { kicker: "", title: "Metterswane", description: "Een grote ontwikkeling aan de overkant van de straat waar deelmobiliteit eveneens onderdeel is van het mobiliteitsconcept.", tags: [], href: "./onderzoek.html#metterswane", linkLabel: "Lees over Metterswane" }
 };
 
-// Keep public policy references separate from the protected interview.
+// Add archive links only to citations that describe interviews or personal communication.
 document.querySelectorAll(".source-citation[data-source]").forEach((citation) => {
   const source = citation.dataset.source || "";
-  const isNijmegen = /gemeente nijmegen|van altena/i.test(source + " " + citation.textContent);
-  const isInterview = /transcript|uitwerking|interview|gesprek/i.test(source);
-  const isResearchOrAdvice = document.body.matches(".research-page, .advice-page");
-  if ((!isNijmegen && !(isResearchOrAdvice && isInterview)) || citation.querySelector(".source-login-lock")) return;
+  const label = citation.textContent || "";
+  const isInterview = /interview|bewonersgesprek|persoonlijke communicatie|volledig(?:e)? (?:transcript|uitwerking)/i.test(source + " " + label);
+  const isPublicDocument = /beleidsregels parkeren|lokaleregelgeving\.overheid\.nl/i.test(source) && !/interview|persoonlijke communicatie/i.test(label);
+  if (!isInterview || isPublicDocument || citation.querySelector(".source-login-lock")) return;
+  const isNijmegen = /van altena|gemeente nijmegen/i.test(label);
   const link = document.createElement("a");
   link.className = "source-login-lock";
   link.href = isNijmegen ? "./bronnen.html#gemeente-nijmegen" : "./bronnen.html";
