@@ -531,6 +531,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .interview-quotes .source-citation { margin-top:8px; padding:0; color:rgba(255,255,255,.62); background:none; font-size:.78rem; }
 .advice-insights { color:var(--ink); background:#f3f7f7; }
 .advice-insights .section-heading h2 { color:var(--ink); }
+.advice-insights .insight-grid { grid-template-columns:minmax(0,1fr); }
 .advice-insights .insight-grid article { color:var(--ink); border-color:rgba(0,72,112,.12); background:white; }
 .advice-insights .insight-grid p { color:var(--ink-soft); }
 .advice-insights .interview-quotes blockquote { color:var(--ink); background:#eef7f7; }
