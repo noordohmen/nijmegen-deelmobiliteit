@@ -11,7 +11,7 @@ window.siteCms = {
   },
 };
 
-function removeHeadingFullStops() {
+function ensureHeadingFullStops() {
   document.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach((heading) => {
     const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
     let node;
@@ -19,7 +19,9 @@ function removeHeadingFullStops() {
     while ((node = walker.nextNode())) {
       if (node.nodeValue.trim()) last = node;
     }
-    if (last) last.nodeValue = last.nodeValue.replace(/(?<!\.)\.(\s*)$/, "$1");
+    if (last && !/[.!?…]$/.test(last.nodeValue.trimEnd())) {
+      last.nodeValue = last.nodeValue.replace(/(\s*)$/, ".$1");
+    }
   });
 }
 
@@ -51,7 +53,7 @@ function applyContent(rows) {
     else if (field.node) setTextNodeValue(field.node, value);
   }
 
-  removeHeadingFullStops();
+  ensureHeadingFullStops();
   window.dispatchEvent(new CustomEvent("site-cms-updated"));
 }
 
@@ -76,5 +78,6 @@ async function loadContent() {
   }
 }
 
+ensureHeadingFullStops();
 loadContent();
 
