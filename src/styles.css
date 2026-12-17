@@ -928,3 +928,5 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .survey-result-legend li { grid-template-columns:12px minmax(0,1fr); }
 
 .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+.survey-slice-label { color:#fff; font-weight:800; text-align:center; pointer-events:none; }
