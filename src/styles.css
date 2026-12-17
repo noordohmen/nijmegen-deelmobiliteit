@@ -135,7 +135,7 @@ h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-sp
 .status-pill { display:inline-flex; align-items:center; gap:9px; margin-top:24px; padding:9px 13px; border:1px solid var(--line); border-radius:999px; font-size:.82rem; }
 .status-pill span { width:8px; height:8px; border-radius:50%; background:var(--talis-teal); }
 .comparison-frame { --comparison-position:42%; position:relative; min-height:480px; aspect-ratio:3/2; overflow:hidden; border-radius:28px; background:#dce5e7; box-shadow:var(--shadow); isolation:isolate; }
-.comparison-image { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:center; transform:scale(2); transform-origin:39% 52%; }
+.comparison-image { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:center; transform:scale(1.65); transform-origin:39% 52%; }
 .comparison-after { position:absolute; z-index:1; inset:0; clip-path:inset(0 0 0 var(--comparison-position)); }
 .comparison-label { position:absolute; z-index:4; top:24px; padding:7px 12px; border-radius:999px; background:rgba(255,255,255,.92); color:var(--ink); font-size:.8rem; font-weight:700; box-shadow:0 6px 20px rgba(0,30,48,.12); pointer-events:none; }
 .comparison-label-now { left:24px; }
@@ -693,7 +693,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .stakeholder-card a { left:24px; bottom:24px; }
   .comparison { gap:44px; }
   .comparison-frame { min-height:0; aspect-ratio:4/3; }
-  .comparison-image { object-position:center; transform:scale(1.8); transform-origin:39% 52%; }
+  .comparison-image { object-position:center; transform:scale(1.5); transform-origin:39% 52%; }
   .comparison-label { top:14px; padding:6px 10px; font-size:.72rem; }
   .comparison-label-now { left:14px; }
   .comparison-label-future { right:14px; }

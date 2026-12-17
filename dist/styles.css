@@ -135,7 +135,7 @@ h1,h2,h3 { margin:0; font-family:Manrope,sans-serif; line-height:1.03; letter-sp
 .status-pill { display:inline-flex; align-items:center; gap:9px; margin-top:24px; padding:9px 13px; border:1px solid var(--line); border-radius:999px; font-size:.82rem; }
 .status-pill span { width:8px; height:8px; border-radius:50%; background:var(--talis-teal); }
 .comparison-frame { --comparison-position:42%; position:relative; min-height:480px; aspect-ratio:3/2; overflow:hidden; border-radius:28px; background:#dce5e7; box-shadow:var(--shadow); isolation:isolate; }
-.comparison-image { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:center; transform:scale(2); transform-origin:39% 52%; }
+.comparison-image { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:center; transform:scale(1.65); transform-origin:39% 52%; }
 .comparison-after { position:absolute; z-index:1; inset:0; clip-path:inset(0 0 0 var(--comparison-position)); }
 .comparison-label { position:absolute; z-index:4; top:24px; padding:7px 12px; border-radius:999px; background:rgba(255,255,255,.92); color:var(--ink); font-size:.8rem; font-weight:700; box-shadow:0 6px 20px rgba(0,30,48,.12); pointer-events:none; }
 .comparison-label-now { left:24px; }
@@ -210,7 +210,7 @@ footer p { margin:0; color:rgba(255,255,255,.62); font-size:.82rem; }
 /* Advies */
 .advice-hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(320px,.65fr); align-items:end; gap:8vw; min-height:76vh; padding:160px 7vw 95px; color:white; background:radial-gradient(circle at 82% 18%,rgba(0,158,172,.92),transparent 34%),linear-gradient(125deg,#063552,#0072b2 58%,#006873); }
 .advice-hero>div { max-width:860px; }
-.advice-hero h1 { font-size:clamp(2.7rem,6vw,6.2rem); }
+.advice-hero h1 { font-size:clamp(2.6rem,5vw,5.7rem); }
 .advice-hero>div>p:not(.eyebrow) { max-width:700px; margin:26px 0; color:rgba(255,255,255,.82); font-size:1.15rem; }
 .advice-summary { padding:34px; border:1px solid rgba(255,255,255,.35); border-radius:32px; background:rgba(255,255,255,.12); box-shadow:0 24px 70px rgba(0,30,48,.2); backdrop-filter:blur(16px); }
 .advice-summary span { display:block; margin-bottom:22px; color:#b8f5f7; font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
@@ -336,7 +336,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .page-back-link { display:inline-flex; align-items:center; gap:9px; margin-bottom:30px; padding:10px 16px; border:1px solid rgba(255,255,255,.3); border-radius:999px; color:rgba(255,255,255,.8); background:rgba(255,255,255,.04); font-size:.91rem; font-weight:800; text-decoration:none; box-shadow:0 8px 22px rgba(0,30,45,.08); backdrop-filter:blur(10px); transition:background .2s,color .2s,transform .2s; }
 .page-back-link:hover { color:white; background:rgba(255,255,255,.12); transform:translateX(-2px); }
 .page-back-link span { font-size:1.2em; line-height:1; }
-.mobility-hero h1 { max-width:780px; font-size:clamp(2.7rem,6vw,6.2rem); }
+.mobility-hero h1 { max-width:780px; font-size:clamp(2.6rem,5vw,5.7rem); }
 .mobility-hero>div>p:not(.eyebrow) { max-width:680px; margin:25px 0; color:rgba(255,255,255,.82); font-size:1.15rem; }
 .light-button { display:inline-block; padding:13px 20px; border-radius:999px; background:white; color:#063552; font-weight:800; text-decoration:none; }
 .live-data-note { display:grid; grid-template-columns:180px 1fr; gap:32px; padding:30px 7vw; color:white; background:#182326; }
@@ -394,7 +394,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 /* Vormen van deelmobiliteit */
 .types-hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(320px,.65fr); align-items:end; gap:8vw; min-height:78vh; padding:160px 7vw 95px; color:white; background:radial-gradient(circle at 82% 18%,rgba(0,158,172,.88),transparent 33%),linear-gradient(125deg,#062f4b,#0072b2 58%,#006873); }
 .types-hero>div { max-width:860px; }
-.types-hero h1 { font-size:clamp(2.7rem,6vw,6.2rem); }
+.types-hero h1 { font-size:clamp(2.6rem,5vw,5.7rem); }
 .types-hero>div>p:not(.eyebrow) { max-width:710px; margin:26px 0 0; color:rgba(255,255,255,.82); font-size:1.15rem; }
 .types-hero-summary { display:grid; grid-template-columns:48px 1fr; gap:13px 15px; padding:32px; border:1px solid rgba(255,255,255,.32); border-radius:30px; background:rgba(255,255,255,.12); box-shadow:0 24px 70px rgba(0,30,48,.2); backdrop-filter:blur(16px); }
 .types-hero-summary span { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; color:#063552; background:#a4edf1; font-size:.76rem; font-weight:800; }
@@ -501,7 +501,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .types-sources { background:#dfe9eb; }
 .research-hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(330px,.65fr); align-items:end; gap:8vw; min-height:80vh; padding:165px 7vw 100px; color:white; background:radial-gradient(circle at 85% 12%,rgba(0,158,172,.75),transparent 30%),linear-gradient(125deg,#0b2530,#102f3c 54%,#005f72); }
 .research-hero-copy { max-width:860px; }
-.research-hero h1 { font-size:clamp(2.7rem,6vw,6.2rem); }
+.research-hero h1 { font-size:clamp(2.6rem,5vw,5.7rem); }
 .research-hero-copy>p:not(.eyebrow) { max-width:720px; margin:28px 0 0; color:rgba(255,255,255,.8); font-size:1.15rem; }
 .research-status { display:grid; gap:1px; overflow:hidden; border:1px solid rgba(255,255,255,.25); border-radius:28px; background:rgba(255,255,255,.12); box-shadow:0 24px 70px rgba(0,20,30,.25); backdrop-filter:blur(16px); }
 .research-status>p { margin:0; padding:20px 24px; color:#b5eff2; font-size:.875rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
@@ -662,7 +662,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .info-shortcut small { display:none; }
   .info-hero { min-height:auto; padding:120px 22px 70px; }
   .advice-hero { min-height:auto; padding:125px 22px 70px; }
-  .advice-hero h1 { font-size:clamp(2.5rem,10vw,3.5rem); }
+  .advice-hero h1 { font-size:clamp(2.2rem,11.8vw,3.6rem); }
   .advice-summary { padding:28px; border-radius:26px; }
   .advice-section { padding:76px 22px; }
   .advice-grid { margin-top:42px; }
@@ -693,7 +693,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .stakeholder-card a { left:24px; bottom:24px; }
   .comparison { gap:44px; }
   .comparison-frame { min-height:0; aspect-ratio:4/3; }
-  .comparison-image { object-position:center; transform:scale(1.8); transform-origin:39% 52%; }
+  .comparison-image { object-position:center; transform:scale(1.5); transform-origin:39% 52%; }
   .comparison-label { top:14px; padding:6px 10px; font-size:.72rem; }
   .comparison-label-now { left:14px; }
   .comparison-label-future { right:14px; }
@@ -712,7 +712,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .car-info-panel { max-height:43dvh; }
   .car-map-disclaimer { right:10px; bottom:10px; left:10px; max-width:none; font-size:.65rem; }
   .mobility-hero { min-height:74vh; padding:125px 22px 65px; }
-  .mobility-hero h1 { font-size:clamp(2.2rem,11.8vw,3.7rem); }
+  .mobility-hero h1 { font-size:clamp(2.2rem,11.8vw,3.6rem); }
   .live-data-note { grid-template-columns:1fr; gap:8px; padding:25px 22px; }
   .provider-overview,.cooperative-overview { padding:70px 22px; }
   .smaller-providers { padding:72px 22px; }
@@ -728,7 +728,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .bottendaal-cooperative-card { align-items:flex-start; flex-direction:column; gap:22px; padding:24px 28px; }
   .bottendaal-mail-link { width:100%; max-width:none; }
   .types-hero { min-height:auto; padding:125px 22px 70px; }
-  .types-hero h1 { font-size:clamp(2.2rem,11.8vw,3.7rem); }
+  .types-hero h1 { font-size:clamp(2.2rem,11.8vw,3.6rem); }
   .types-hero-summary { padding:24px; border-radius:24px; }
   .types-intro,.type-section,.other-mobility,.types-comparison,.types-conditions,.how-to-share { padding:72px 22px; }
   .providers-within-types { padding:72px 22px; }
@@ -753,7 +753,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
   .provider-links a { text-align:center; }
   .comparison-table-wrap { margin-right:-22px; border-radius:20px 0 0 20px; }
   .research-hero { min-height:auto; padding:125px 22px 70px; }
-  .research-hero h1 { font-size:clamp(2.2rem,11.8vw,3.7rem); }
+  .research-hero h1 { font-size:clamp(2.2rem,11.8vw,3.6rem); }
   .research-status { border-radius:24px; }
   .research-status>div { grid-template-columns:80px 1fr; padding:20px; }
   .research-method,.research-insights,.metterswane-research,.resident-evidence,.research-quality,.survey-section,.research-synthesis { padding:72px 22px; }
