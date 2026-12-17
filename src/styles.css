@@ -538,7 +538,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .advice-insights .interview-quotes blockquote { color:var(--ink); background:#eef7f7; }
 .advice-insights .interview-quotes .source-citation { color:var(--ink-soft); }
 .metterswane-research { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(320px,.7fr); gap:8vw; align-items:center; background:white; scroll-margin-top:100px; }
-.metterswane-lead { max-width:780px; color:#566669; font-size:clamp(1.15rem,1.8vw,1.45rem); }
+.metterswane-lead { max-width:780px; color:#566669; font-size:inherit; }
 .metterswane-opportunity { padding:clamp(28px,4vw,48px); border-radius:30px; color:white; background:linear-gradient(145deg,#004870,#007d87); box-shadow:0 24px 70px rgba(0,49,66,.18); }
 .metterswane-opportunity>span { display:inline-block; margin-bottom:42px; padding:7px 11px; border-radius:999px; color:#063552; background:#a4edf1; font-size:.8rem; font-weight:800; }
 .metterswane-opportunity h3 { font-size:clamp(1.8rem,3vw,3rem); }
@@ -948,3 +948,6 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 /* Keep the statements area dark within the light research section. */
 .research-page .research-insights .survey-results { position:relative; isolation:isolate; color:white; background:#102f3c; box-shadow:0 0 0 100vmax #102f3c; clip-path:inset(0 -100vmax); padding:clamp(28px,4vw,60px) 0; }
 .research-page .research-insights .survey-results .eyebrow { color:#a4edf1; }
+
+.metterswane-opportunity blockquote { margin:18px 0; }
+.metterswane-opportunity .source-citation { color:#245061; }
