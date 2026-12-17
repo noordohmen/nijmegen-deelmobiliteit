@@ -855,3 +855,9 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 @media(max-width:680px) {
   .project-hero,.research-hero,.advice-hero,.types-hero { height:max(90svh, 950px); padding-top:120px; padding-bottom:70px; }
 }
+.types-hero {
+  background:radial-gradient(circle at 82% 18%,rgba(0,158,172,.72),transparent 30%),linear-gradient(125deg,#063552,#0072b2 60%,#006873);
+}
+.advice-hero {
+  background:radial-gradient(circle at 85% 12%,rgba(0,158,172,.75),transparent 30%),linear-gradient(125deg,#0b2530,#102f3c 54%,#005f72);
+}
