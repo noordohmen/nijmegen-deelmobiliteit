@@ -120,7 +120,7 @@ if (research.includes('class="research-visual"')) throw new Error("De losse deel
 for (const page of [research, advice]) {
   if (page.includes("later beschikbaar na inloggen") || page.includes("worden later alleen na inloggen beschikbaar gesteld")) throw new Error("Een pagina vermeldt nog dat de transcripten later beschikbaar komen.");
 }
-if ((research.match(/class="survey-result-card"/g) || []).length !== 4 || !research.includes("Stellingen in gebouwen van Talis") || !research.includes("survey-slice-label")) throw new Error("De vier stellinggrafieken of de toelichting ontbreken.");
+if (!research.includes("Stellingen in gebouwen van Talis") || research.includes('class="survey-result-card"')) throw new Error("De uitleg bij de stellingen ontbreekt of de grafieken zijn nog aanwezig.");
 if (!research.includes("2 december 2026")) throw new Error("De datum van het bewonersgesprek ontbreekt.");
 if (!info.includes("data-comparison-range")) throw new Error("De interactieve Nu/Straks-schuifregelaar ontbreekt.");
 if (!info.includes('data-cms-key="comparison_now_image_v4"') || !info.includes("talis-maquette-nu-isometrisch.png")) throw new Error("Het Nu-beeld gebruikt niet de nieuwe isometrische stadsweergave.");
