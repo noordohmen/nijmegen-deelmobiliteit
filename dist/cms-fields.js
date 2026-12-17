@@ -1,6 +1,11 @@
 const field = (key, page, label, value, content_type = "textarea", sort_order = 0) => ({ key, page, label, value, content_type, sort_order });
 
 export const DEFAULT_CMS_FIELDS = [
+  field("advice_use_quote_green", "Advies · Patronen", "Interviewcitaat use", "“Maar het succes valt of staat echt met ook een stukje communicatie en activatie.”", "textarea", 1451),
+  field("advice_management_quote_green", "Advies · Patronen", "Interviewcitaat management", "“Wij plaatsen ze daar. Wij doen het dagelijkse beheer, schoonmaken en dergelijke.”", "textarea", 1451),
+  field("advice_area_quote_my", "Advies · Patronen", "Interviewcitaat area", "“Want het is voor ons wel een belang dat die auto's wel openbaar toegankelijk zijn.”", "textarea", 1451),
+  field("advice_price_quote_green", "Advies · Patronen", "Interviewcitaat price", "“Want als je elke dag een auto nodig hebt, dan is deelmobiliteit veel te duur.”", "textarea", 1451),
+  field("advice_location_quote_green", "Advies · Patronen", "Citaat zichtbare standplaatsen", "“We willen echt op straat staan, op die zichtplekken.”", "textarea", 1450),
   field("advice_final_title_v2", "Advies · Eindadvies en uitvoering", "Titel beknopt advies", "Belangrijkste punten eindadvies", "text", 1400),
   field("advice_final_intro_v2", "Advies · Eindadvies en uitvoering", "Introductie beknopt advies", "De meest kansrijke richting voor Talis is een professioneel beheerde, openbare deelmobiliteitsoplossing voor bewoners én de omgeving.", "textarea", 1401),
   field("advice_summary_start", "Advies · Eindadvies en uitvoering", "Kernpunt Kleinschalig beginnen", "Begin met een beperkt aantal deelauto’s en schaal op wanneer het gebruik dat ondersteunt.", "textarea", 1402),
