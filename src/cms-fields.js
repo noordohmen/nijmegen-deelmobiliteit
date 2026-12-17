@@ -75,7 +75,7 @@ export const DEFAULT_CMS_FIELDS = [
   field("comparison_title", "Het project · Nu / Straks", "Titel", "Nu / Straks", "text", 2),
   field("comparison_intro", "Het project · Nu / Straks", "Introductie", "Schuif over het beeld om de huidige situatie te vergelijken met de witte maquette. De maquette laat de voorlopige bouwmassa zien en is geen definitief ontwerp.", "textarea", 3),
   field("comparison_now_image_v4", "Het project · Nu / Straks", "Afbeelding huidige situatie", "./assets/talis-maquette-nu-isometrisch.png?v=20261214-1", "image", 4),
-  field("comparison_future_image_v2", "Het project · Nu / Straks", "Afbeelding toekomstige situatie", "./assets/talis-maquette-straks.png?v=20261213-2", "image", 5),
+  field("comparison_future_image_v2", "Het project · Nu / Straks", "Afbeelding toekomstige situatie", "./assets/talis-maquette-straks-nieuw.png?v=20261217-1", "image", 5),
   field("car_map_background_image_v3", "Locaties deelauto’s", "Achtergrondkaart · uitgezoomde locaties", "./assets/deelautos-kaart-uitgezoomd.png", "image", 6),
   field("car_map_note", "Locaties deelauto’s", "Toelichting kaartpunten", "De punten zijn geplaatst op basis van de locaties van de websites van de aanbieders. Locaties kunnen na wijzigingen van de aanbieders afwijken van de kaart; bekijk voor actuele locaties, prijzen en beschikbaarheid altijd de website of app van de aanbieder.", "textarea", 7),
   field("car_map_note_v2", "Locaties deelauto’s", "Korte toelichting kaartpunten", "Locaties zijn gebaseerd op aanbiederwebsites en kunnen wijzigen. Controleer actuele locaties, prijzen en beschikbaarheid altijd in de app of op de website.", "textarea", 8),
