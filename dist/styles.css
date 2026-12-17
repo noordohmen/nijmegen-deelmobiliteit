@@ -943,3 +943,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .research-page .research-insights:not(.advice-insights) { background:#edf2f2; color:var(--ink); }
 .research-page .research-insights:not(.advice-insights) .eyebrow { color:#58676a; }
 .research-page .research-insights:not(.advice-insights) .insight-grid article { background:#213e4a; color:white; }
+
+/* Keep the statements area dark within the light research section. */
+.research-page .research-insights .survey-results { position:relative; isolation:isolate; color:white; background:#102f3c; box-shadow:0 0 0 100vmax #102f3c; clip-path:inset(0 -100vmax); padding:clamp(28px,4vw,60px) 0; }
+.research-page .research-insights .survey-results .eyebrow { color:#a4edf1; }
