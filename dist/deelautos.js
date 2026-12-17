@@ -34,6 +34,35 @@ const cmsText = (key, fallback) => window.siteCms?.get(key, fallback) ?? fallbac
 const carPanel = document.querySelector("[data-car-panel]");
 const carMarkers = [...document.querySelectorAll("[data-provider]")];
 
+const carMap = document.querySelector(".car-map");
+const providerButtons = [...document.querySelectorAll("[data-provider-filter]")];
+const filterStatus = document.querySelector("[data-filter-status]");
+let selectedProvider = null;
+
+function selectProvider(provider) {
+  selectedProvider = provider;
+  carMap?.classList.toggle("has-provider-filter", Boolean(provider));
+  providerButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.providerFilter === provider));
+  });
+  carMarkers.forEach((marker) => {
+    marker.classList.toggle("is-provider-selected", marker.dataset.provider === provider);
+  });
+  if (filterStatus) {
+    filterStatus.textContent = provider
+      ? `${providerDetails[provider].name} geselecteerd. Andere aanbieders worden grijs weergegeven.`
+      : "Alle aanbieders worden in hun eigen kleur weergegeven.";
+  }
+}
+
+providerButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const provider = button.dataset.providerFilter;
+    if (!providerDetails[provider]) return;
+    selectProvider(selectedProvider === provider ? null : provider);
+  });
+});
+
 function showCarLocation(marker) {
   const provider = providerDetails[marker.dataset.provider];
   if (!provider || !carPanel) return;
