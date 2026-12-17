@@ -864,3 +864,10 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .advice-hero {
   background:radial-gradient(circle at 85% 12%,rgba(0,158,172,.75),transparent 30%),linear-gradient(125deg,#0b2530,#102f3c 54%,#005f72);
 }
+.advice-summary { display:grid; gap:0; }
+.advice-summary>span { margin-bottom:8px; }
+.advice-summary>a { display:block; padding:16px 0; border-top:1px solid rgba(255,255,255,.25); text-decoration:none; }
+.advice-summary>a:last-child { padding-bottom:0; }
+.advice-summary>a:hover strong,.advice-summary>a:focus-visible strong { text-decoration:underline; text-underline-offset:4px; }
+.advice-summary strong { font-size:clamp(1.15rem,1.7vw,1.65rem); }
+.advice-summary p { margin:6px 0 0; font-size:.94rem; line-height:1.45; }
