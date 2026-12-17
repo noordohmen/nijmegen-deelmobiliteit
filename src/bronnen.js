@@ -118,6 +118,7 @@ function renderTranscripts() {
     const prefix = `sources_transcript_${index + 1}`;
     const article = document.createElement("article");
     article.className = "transcript-card";
+    if (transcript.title === "Gemeente Nijmegen") article.id = "gemeente-nijmegen";
     const copy = document.createElement("div");
     const type = document.createElement("span");
     type.textContent = cmsText(`${prefix}_type`, transcript.type);
@@ -149,6 +150,7 @@ async function showArchive() {
   signOutButton.hidden = false;
   document.querySelector("[data-user-label]").textContent = `Ingelogd als ${email}`;
   renderTranscripts();
+  if (location.hash === "#gemeente-nijmegen") document.getElementById("gemeente-nijmegen")?.scrollIntoView();
 }
 
 async function openTranscript(transcript, button) {

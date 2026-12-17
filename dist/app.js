@@ -6,19 +6,21 @@ const points = {
   metterswane: { kicker: "", title: "Metterswane", description: "Een grote ontwikkeling aan de overkant van de straat waar deelmobiliteit eveneens onderdeel is van het mobiliteitsconcept.", tags: [], href: "./onderzoek.html#metterswane", linkLabel: "Lees over Metterswane" }
 };
 
-// Compact links to the protected transcript archive beside interview citations.
-if (document.body.matches(".research-page, .advice-page")) {
-  document.querySelectorAll(".source-citation[data-source]").forEach((citation) => {
-    if (!/transcript|uitwerking|interview|gesprek/i.test(citation.dataset.source || "") || citation.querySelector(".source-login-lock")) return;
-    const link = document.createElement("a");
-    link.className = "source-login-lock";
-    link.href = "./bronnen.html";
-    link.title = "Transcript bekijken na inloggen";
-    link.setAttribute("aria-label", "Transcript bekijken na inloggen");
-    link.textContent = "transcript";
-    citation.append(" ", link);
-  });
-}
+// Keep public policy references separate from the protected interview.
+document.querySelectorAll(".source-citation[data-source]").forEach((citation) => {
+  const source = citation.dataset.source || "";
+  const isNijmegen = /gemeente nijmegen|van altena/i.test(source + " " + citation.textContent);
+  const isInterview = /transcript|uitwerking|interview|gesprek/i.test(source);
+  const isResearchOrAdvice = document.body.matches(".research-page, .advice-page");
+  if ((!isNijmegen && !(isResearchOrAdvice && isInterview)) || citation.querySelector(".source-login-lock")) return;
+  const link = document.createElement("a");
+  link.className = "source-login-lock";
+  link.href = isNijmegen ? "./bronnen.html#gemeente-nijmegen" : "./bronnen.html";
+  link.title = isNijmegen ? "Interview met Gemeente Nijmegen bekijken na inloggen" : "Transcript bekijken na inloggen";
+  link.setAttribute("aria-label", link.title);
+  link.textContent = "transcript";
+  citation.append(" ", link);
+});
 
 const cmsText = (key, fallback) => window.siteCms?.get(key, fallback) ?? fallback;
 const cmsPointText = (id, suffix, fallback) => {
