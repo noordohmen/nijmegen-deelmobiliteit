@@ -830,3 +830,8 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .implementation-steps h3 { margin:0 0 10px; font-size:clamp(1.3rem,2vw,2rem); }
 .implementation-steps p { margin:0; max-width:900px; color:var(--ink-soft); }
 @media(max-width:700px) { .advice-final-list { grid-template-columns:1fr; } .implementation-steps { padding-left:22px; } .implementation-steps li { padding:18px; } }
+
+.project-hero,.research-hero,.advice-hero,.types-hero,.advice-hero:has(.light-button):not(:has(.advice-summary)) { min-height:78vh; align-items:center; }
+@media(max-width:680px) {
+  .project-hero,.research-hero,.advice-hero,.types-hero,.advice-hero:has(.light-button):not(:has(.advice-summary)) { min-height:78svh; padding-top:120px; padding-bottom:70px; }
+}
