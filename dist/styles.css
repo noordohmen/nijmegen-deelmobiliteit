@@ -287,7 +287,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .provider-chip.greenwheels span { background:var(--greenwheels); }
 .provider-chip.mywheels span { background:var(--mywheels); }
 .provider-chip.snappcar span { background:var(--snappcar); }
-.provider-chip.cooperative span { background:var(--cooperative); color:#312400; }
+.provider-chip.cooperative span { background:var(--cooperative); color:#fff; }
 .provider-chip:hover { transform:translateY(-1px); box-shadow:0 7px 18px rgba(0,20,30,.22); }
 .car-instruction { top:40px; right:auto; left:2vw; opacity:0; animation:interface-reveal .45s 1.18s ease-out forwards; }
 .car-location-points { position:absolute; z-index:5; inset:0; opacity:0; animation:interface-reveal .5s .95s ease-out forwards; }
@@ -296,13 +296,13 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .provider-marker.greenwheels .marker-core { background:var(--greenwheels); }
 .provider-marker.mywheels .marker-core { background:var(--mywheels); }
 .provider-marker.snappcar .marker-core { background:var(--snappcar); }
-.provider-marker.cooperative .marker-core { background:var(--cooperative); color:#312400; }
+.provider-marker.cooperative .marker-core { background:var(--cooperative); color:#fff; }
 .provider-marker.greenwheels .marker-pulse { border-color:var(--greenwheels); }
 .provider-marker.mywheels .marker-pulse { border-color:var(--mywheels); }
 .provider-marker.snappcar .marker-pulse { border-color:var(--snappcar); }
 .provider-marker.cooperative .marker-pulse { border-color:var(--cooperative); }
 .provider-marker:hover .marker-core,.provider-marker.is-active .marker-core { color:white; transform:scale(1.18); filter:brightness(.92); }
-.provider-marker.cooperative:hover .marker-core,.provider-marker.cooperative.is-active .marker-core { color:#312400; }
+.provider-marker.cooperative:hover .marker-core,.provider-marker.cooperative.is-active .marker-core { color:#fff; }
 .provider-marker.opportunity .marker-pulse { border-width:2px; border-style:dashed; }
 .marker-label.label-left { right:calc(100% + 6px); left:auto; }
 .car-info-panel h1 { font-size:clamp(1.7rem,2.7vw,2.4rem); }
