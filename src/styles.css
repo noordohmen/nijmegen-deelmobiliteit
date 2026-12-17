@@ -549,7 +549,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .metterswane-opportunity h3 { font-size:clamp(1.3rem,2vw,2rem); line-height:1.15; }
 .metterswane-opportunity p { margin-bottom:0; color:rgba(255,255,255,.78); }
 .resident-evidence { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:9vw; background:#edf2f2; }
-.resident-lead { max-width:760px; color:#566669; font-size:clamp(1.15rem,1.8vw,1.45rem); }
+.resident-lead { max-width:760px; color:#566669; font-size:inherit; }
 .resident-points { display:grid; align-content:start; gap:12px; }
 .resident-points p { display:grid; grid-template-columns:34px 1fr; gap:10px; align-self:start; min-height:0; height:max-content; margin:0; padding:10px 12px; border-radius:14px; background:white; box-shadow:0 6px 18px rgba(0,40,60,.04); color:#43575b; }
 .resident-points strong { color:var(--talis-teal); font:800 1rem/1.2 Manrope,sans-serif; }
