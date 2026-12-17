@@ -938,3 +938,8 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .survey-result-card { display:grid; grid-template-rows:subgrid; grid-row:span 3; }
 .survey-result-body { align-self:start; }
 .survey-response-count { align-self:end; }
+
+/* Match the research section background to the resident section. */
+.research-page .research-insights:not(.advice-insights) { background:#edf2f2; color:var(--ink); }
+.research-page .research-insights:not(.advice-insights) .eyebrow { color:#58676a; }
+.research-page .research-insights:not(.advice-insights) .insight-grid article { background:#213e4a; color:white; }
