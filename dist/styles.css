@@ -805,7 +805,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .advice-hero:has(.light-button):not(:has(.advice-summary)) { grid-template-columns:1fr; min-height:48vh; align-items:center; }
 .advice-hero:not(:has(.advice-summary)) .light-button { margin-top:28px; }
 .advice-final { scroll-margin-top:100px; }
-.advice-final .advice-final-content { max-width:1000px; }
+.advice-next.advice-final > .advice-final-content { width:100%; min-width:0; max-width:none; }
 .advice-final-list { display:grid; gap:12px; margin:28px 0; padding-left:24px; color:white; }
 .advice-final-list li { padding-left:5px; }
 .advice-final .advice-actions { margin-top:30px; }
