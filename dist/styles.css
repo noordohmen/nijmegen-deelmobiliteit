@@ -466,6 +466,7 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .commercial-route { background:linear-gradient(145deg,#006eaa,#064b70); }
 .cooperative-route { color:#322600; background:linear-gradient(145deg,#ffd86b,#e7aa16); }
 .route-label { margin:0 0 52px; font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; opacity:.72; }
+.mobility-route .type-number { margin-bottom:18px; }
 .mobility-route h3 { max-width:620px; font-size:clamp(1.6rem,3.4vw,3.5rem); }
 .mobility-route>p:not(.route-label) { max-width:660px; color:rgba(255,255,255,.76); }
 .cooperative-route>p:not(.route-label) { color:rgba(50,38,0,.76); }
