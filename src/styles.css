@@ -931,3 +931,5 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 
 .survey-donut .survey-slice-label { color:#fff; margin:0; font-weight:800; text-align:center; pointer-events:none; }
+
+.survey-response-count { margin:18px 0 0; padding-top:12px; border-top:1px solid #e0e8e8; color:#526467; font-size:.85rem; }
