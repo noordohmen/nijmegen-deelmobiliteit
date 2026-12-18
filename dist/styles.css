@@ -971,3 +971,25 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .other-grid,.first-use-alternatives,.smaller-provider-grid,.pros-cons,.conditions-grid,
 .evidence-balance,.survey-results-grid,.sources-layout,.resident-points,
 .how-to-share-steps,.implementation-steps,.advice-final-list { gap:var(--content-card-space); }
+
+/* Advice page: readable colour rhythm and consistent content spacing. */
+.advice-page .advice-summary h2 { margin:0; color:white; font:700 clamp(1.45rem,2.1vw,2.15rem)/1.2 Manrope,sans-serif; }
+.advice-page .advice-summary p { margin:12px 0 20px; color:rgba(255,255,255,.86); line-height:1.55; }
+.advice-page .advice-summary ul { gap:12px; }
+.advice-page .advice-insights { background:#e9f1f3; }
+.advice-page .advice-insights .insight-grid article { background:#fff; border:1px solid #cbdcde; padding:var(--content-card-space); }
+.advice-page .advice-insights .insight-grid article:nth-child(3n+2) { background:#dceef2; }
+.advice-page .advice-insights .insight-grid article:nth-child(3n) { background:#e1f1e8; }
+.advice-page .advice-insights .insight-grid article>span:first-child { margin-bottom:16px; }
+.advice-page .advice-insights .insight-grid h3 { margin:0 0 16px; }
+.advice-page .advice-insights .insight-grid p { margin:0 0 16px; }
+.advice-page .advice-insights .interview-quotes { margin:0 0 16px; }
+.advice-page .advice-insights .interview-quotes blockquote { background:rgba(255,255,255,.65); border-left-color:#168398; }
+.advice-page .implementation-steps li:nth-child(even) { background:#e2f0f3; }
+.advice-page .advice-final-list a { background:rgba(255,255,255,.08); }
+.advice-page .advice-final-list li:nth-child(even) a { background:rgba(153,231,217,.16); }
+.advice-page .section-heading.compact { margin-bottom:32px; }
+.advice-page .implementation-steps { margin-top:var(--content-card-space); }
+.advice-page .implementation-steps h3 { margin-bottom:var(--content-card-space); }
+.advice-page .advice-final-list { margin-top:var(--content-card-space); }
+.advice-page .advice-insights .source-citation { margin-top:0; }
