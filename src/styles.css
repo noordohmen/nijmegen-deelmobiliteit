@@ -956,3 +956,18 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 
 .metterswane-opportunity blockquote { margin:18px 0; }
 .metterswane-opportunity .source-citation { color:#245061; }
+
+/* Consistent spacing inside content cards and between adjacent cards. */
+:root { --content-card-space:16px; }
+.method-grid article,.insight-grid article,.advice-card,.risk-grid article,
+.implementation-grid article,.recommendation-principles article,.other-grid article,
+.first-use-alternatives article,.cooperative-card,.smaller-provider-grid article,
+.pros-cons article,.conditions-grid article,.evidence-balance article,
+.survey-result-card,.sources-layout>div,.project-stakeholder-grid .stakeholder-card,
+.metterswane-opportunity,.resident-guide-card,.how-to-share-steps li,
+.advice-final-list a,.implementation-steps li,.protected-sources,
+.resident-points p { padding:var(--content-card-space); }
+.method-grid,.insight-grid,.risk-grid,.implementation-grid,.recommendation-principles,
+.other-grid,.first-use-alternatives,.smaller-provider-grid,.pros-cons,.conditions-grid,
+.evidence-balance,.survey-results-grid,.sources-layout,.resident-points,
+.how-to-share-steps,.implementation-steps,.advice-final-list { gap:var(--content-card-space); }
