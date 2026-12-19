@@ -993,3 +993,32 @@ body.car-map-page { height:100dvh; overflow:hidden; background:#17323a; }
 .advice-page .implementation-steps h3 { margin-bottom:var(--content-card-space); }
 .advice-page .advice-final-list { margin-top:var(--content-card-space); }
 .advice-page .advice-insights .source-citation { margin-top:0; }
+
+/* Projecttijdlijn op de onderzoekspagina */
+.project-timeline { padding:clamp(64px,7vw,110px) 7vw; background:#f6f9f8; }
+.timeline-heading { max-width:820px; margin-bottom:44px; }
+.timeline-heading h2 { font-size:clamp(2.1rem,4.1vw,4.7rem); }
+.timeline-heading > p:last-child { color:#43575b; font-size:clamp(1rem,1.5vw,1.25rem); line-height:1.55; }
+.project-timeline-track { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:18px; padding:0; margin:0; list-style:none; }
+.project-timeline-step { position:relative; min-width:0; }
+.timeline-date { position:relative; padding:24px 0 18px; font-weight:800; color:#176977; font-size:.95rem; }
+.timeline-date::before { content:""; position:absolute; top:5px; left:0; width:13px; height:13px; border:3px solid #f6f9f8; border-radius:50%; background:#008c95; box-shadow:0 0 0 2px #008c95; z-index:1; }
+.timeline-date::after { content:""; position:absolute; top:11px; left:8px; width:calc(100% + 18px); height:2px; background:#86b7ba; }
+.project-timeline-step:last-child .timeline-date::after { display:none; }
+.timeline-card { height:calc(100% - 58px); overflow:hidden; border:1px solid #cfdfdf; border-radius:18px; background:white; box-shadow:0 8px 24px rgba(0,40,60,.06); }
+.timeline-card img { display:block; width:100%; aspect-ratio:8/5; object-fit:cover; background:#e1eeef; }
+.timeline-card > div { padding:18px; }
+.timeline-card h3 { margin:0 0 8px; color:#123440; font-size:1.12rem; }
+.timeline-card p { margin:0; color:#43575b; font-size:.92rem; line-height:1.5; white-space:pre-line; }
+@media (max-width:900px) {
+  .project-timeline-track { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+  .timeline-date::after { display:none; }
+  .timeline-card { height:auto; }
+}
+@media (max-width:560px) {
+  .project-timeline { padding:64px 22px; }
+  .project-timeline-track { grid-template-columns:1fr; gap:0; }
+  .project-timeline-step { padding-left:25px; padding-bottom:22px; border-left:2px solid #86b7ba; }
+  .timeline-date::before { left:-33px; }
+  .project-timeline-step:last-child { padding-bottom:0; }
+}
