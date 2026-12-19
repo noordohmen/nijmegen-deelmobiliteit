@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+  <rect width="480" height="300" fill="#e1eeef"/>
+  <rect x="194" y="92" width="92" height="70" rx="10" fill="none" stroke="#71989c" stroke-width="4"/>
+  <circle cx="220" cy="113" r="7" fill="#71989c"/>
+  <path d="m199 153 23-22 15 13 20-26 24 35" fill="none" stroke="#71989c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="240" y="201" text-anchor="middle" fill="#50777b" font-family="Arial,sans-serif" font-size="17">Foto volgt</text>
+</svg>
