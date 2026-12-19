@@ -86,7 +86,7 @@ export const DEFAULT_CMS_FIELDS = [
   field("car_map_note_v2", "Locaties deelauto’s", "Korte toelichting kaartpunten", "Locaties zijn gebaseerd op aanbiederwebsites en kunnen wijzigen. Controleer actuele locaties, prijzen en beschikbaarheid altijd in de app of op de website.", "textarea", 8),
   field("project_hero_title", "Het project", "Hoofdtitel", "Van wonen naar bereikbare mobiliteit.", "textarea", 10),
   field("project_hero_title_v2", "Het project", "Hoofdtitel · nieuwe tekst", "Deelmobiliteit aan de Van Schaeck Mathonsingel", "textarea", 11),
-  field("project_hero_intro", "Het project", "Introductie", "Talis onderzoekt hoe 140 nieuwe woningen aan de Van Schaeck Mathonsingel bereikbaar kunnen blijven met minder nadruk op de eigen auto en meer ruimte voor lopen, fietsen, openbaar vervoer en deelmobiliteit.", "textarea", 20),
+  field("project_hero_intro_v2", "Het project", "Introductie", "Voor de 140 nieuwe woningen aan de Van Schaeck Mathonsingel onderzoekt Talis waar deelauto’s het beste kunnen staan, hoeveel er nodig zijn en of bewoners bereid zijn hiervan gebruik te maken. Het doel is een passend en toegankelijk deelautoaanbod voor bewoners en de buurt.", "textarea", 20),
   field("project_fact_homes", "Het project", "Kerncijfer woningen", "140", "text", 30),
   field("project_fact_station", "Het project", "Afstand station", "circa 200 meter", "text", 40),
   field("project_fact_focus", "Het project", "Centraal uitgangspunt", "betaalbaar en bereikbaar", "text", 50),
