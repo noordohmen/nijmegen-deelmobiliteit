@@ -7,6 +7,7 @@ export const DEFAULT_CMS_FIELDS = [
   field("research_timeline_sep_title", "Onderzoek · Projecttijdlijn", "1 september · Titel", "Projectstart", "text", 9011),
   field("research_timeline_sep_body_v2", "Onderzoek · Projecttijdlijn", "1 september · Toelichting", "September stond in het teken van ons vooronderzoek. We deden uitgebreid deskresearch naar deelmobiliteit en de projectlocatie. Op 23 september gingen we voor het eerst met Talis in gesprek over de opdracht.", "textarea", 9012),
   field("research_timeline_sep_image_v2", "Onderzoek · Projecttijdlijn", "1 september · Foto", "./assets/projectstart-september.jpg", "image", 9013),
+  field("research_timeline_sep_caption", "Onderzoek · Projecttijdlijn", "1 september · Fotobijschrift", "Foto voor het Talis-gebouw dat wordt gesloopt voor de nieuwbouw aan de Van Schaeck Mathonsingel.", "text", 9014),
   field("research_timeline_okt_date", "Onderzoek · Projecttijdlijn", "Oktober · Datum", "Oktober", "text", 9020),
   field("research_timeline_okt_title", "Onderzoek · Projecttijdlijn", "Oktober · Titel", "Oktober", "text", 9021),
   field("research_timeline_okt_body", "Onderzoek · Projecttijdlijn", "Oktober · Toelichting", "Activiteiten en foto’s volgen.", "textarea", 9022),
