@@ -1041,3 +1041,24 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   .research-page h2,.research-page h3 { overflow-wrap:break-word; }
   .research-page .metterswane-opportunity { padding:22px; }
 }
+
+/* The map scrolls independently of its controls on narrow screens. */
+.car-map-scroll { position:absolute; inset:0; overflow:hidden; }
+@media(max-width:680px) {
+  .car-map-scroll { overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#a4edf1 #17323a; }
+  .car-map-scroll .car-map-canvas { position:relative; inset:auto; width:max(100%,calc(100dvh * 1.7778)); height:100%; }
+  .car-map-scroll .talis-location-pin { left:35.5%; }
+  .home .map-home { min-height:100dvh; height:auto; display:flex; flex-direction:column; }
+  .home .home-intro { position:relative; inset:auto; width:auto; margin:94px 22px 18px; transform:none; }
+  .home .map-home .map-points { position:relative; inset:auto; display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:auto 14px 54px; }
+  .home .map-home .map-marker { position:relative; inset:auto; transform:none; height:auto; }
+  .home .map-home .location-pin { left:45.5%; top:63%; }
+  .home .map-home.panel-open .home-intro,.home .map-home.car-mode .home-intro,.home .map-home.explore-mode .home-intro { opacity:1; pointer-events:auto; transform:none; }
+  .home .map-home.panel-open .map-points,.home .map-home.car-mode .map-points,.home .map-home.explore-mode .map-points { opacity:1; pointer-events:auto; }
+}
+.map-scroll-control { display:none; }
+@media(max-width:680px) {
+  .map-scroll-control { position:absolute; z-index:9; right:12px; bottom:52px; left:12px; display:flex; align-items:center; gap:10px; padding:7px 12px; border-radius:12px; background:#123440; color:white; font-size:.72rem; }
+  .map-scroll-control input { flex:1; min-width:0; accent-color:#a4edf1; }
+  .car-map-disclaimer { bottom:8px; padding:4px 8px; }
+}

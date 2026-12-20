@@ -6,8 +6,8 @@
     <meta name="description" content="Indicatieve kaart met deelauto's van Greenwheels, MyWheels, SnappCar en buurtcoöperaties rond Bottendaal en station Nijmegen." />
     <meta name="theme-color" content="#0072b2" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261219-mobiel-tijdlijn" />
-    <script src="./deelautos.js?v=20261217-witte-b" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261220-mobile-maps" />
+    <script src="./deelautos.js?v=20261220-scroll" defer></script>
     <script type="module" src="./cms.js?v=20261217-heading-punctuation"></script>
     <title>Locaties deelauto’s | Deelmobiliteit Nijmegen</title>
   </head>
@@ -28,7 +28,7 @@
     </header>
 
     <main class="car-map" id="deelautokaart">
-      <div class="car-map-canvas" data-map-canvas>
+      <div class="car-map-scroll" tabindex="0" aria-label="Kaart zijwaarts verschuiven"><div class="car-map-canvas" data-map-canvas>
         <img class="map-image" src="./assets/deelautos-kaart-uitgezoomd.png" data-cms-key="car_map_background_image_v3" data-cms-attr="src" alt="Uitgezoomde illustratieve kaart van Nijmegen met de aangeduide deelautolocaties" />
         <div class="car-map-shade" aria-hidden="true"></div>
         <div class="map-scan" aria-hidden="true"></div>
@@ -66,6 +66,8 @@
         </div>
       </div>
 
+      </div>
+      <label class="map-scroll-control">Verschuif de kaart <input type="range" min="0" max="100" value="0" aria-label="Horizontale positie van de kaart" /></label>
       <section class="provider-dock" aria-label="Kies een aanbieder op de kaart">
         <p>Bekijk per aanbieder</p>
         <div>

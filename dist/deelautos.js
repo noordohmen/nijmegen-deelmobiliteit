@@ -99,3 +99,18 @@ menuButton?.addEventListener("click", () => {
   nav?.classList.toggle("is-open", !isOpen);
   menuButton.querySelector(".sr-only").textContent = isOpen ? "Menu openen" : "Menu sluiten";
 });
+
+const mapScroller = document.querySelector(".car-map-scroll");
+const mapSlider = document.querySelector(".map-scroll-control input");
+if (mapScroller && mapSlider) {
+  const syncMapSlider = () => {
+    const range = mapScroller.scrollWidth - mapScroller.clientWidth;
+    mapSlider.value = range > 0 ? String(100 * mapScroller.scrollLeft / range) : "0";
+  };
+  mapSlider.addEventListener("input", () => {
+    mapScroller.scrollLeft = Number(mapSlider.value) / 100 * (mapScroller.scrollWidth - mapScroller.clientWidth);
+  });
+  mapScroller.addEventListener("scroll", syncMapSlider, { passive:true });
+  window.addEventListener("resize", syncMapSlider);
+  syncMapSlider();
+}
