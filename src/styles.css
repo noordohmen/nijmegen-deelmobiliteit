@@ -1062,3 +1062,12 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   .map-scroll-control input { flex:1; min-width:0; accent-color:#a4edf1; }
   .car-map-disclaimer { bottom:8px; padding:4px 8px; }
 }
+
+/* White advice cards with clearly separated interview quotations. */
+.advice-page .advice-insights .insight-grid article,
+.advice-page .advice-insights .insight-grid article:nth-child(n) { background:#fff; }
+.advice-page .advice-insights .interview-quotes blockquote { background:#f3f8f8; }
+@media(max-width:680px) {
+  .home .home-intro .primary-button { position:relative; top:5dvh; }
+  .car-map-scroll .talis-location-pin { left:38.5%; }
+}
